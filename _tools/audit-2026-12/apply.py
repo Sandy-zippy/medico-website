@@ -146,10 +146,29 @@ STRIP = '''<section class="mx-group" aria-labelledby="mx-group-h"><div class="mx
 <li><a href="{B}/maintenance/"><b>Maintenance</b><span>Repairs and changes after handover, from the team that built it.</span></a></li>
 </ul></div></section>'''.replace('{B}', B)
 
+def fix_proof(s):
+    # testimonials: lead with named clinics, drop the price quote and the unnamed one
+    p0 = s.find('<section class="proof'); p1 = s.find('<div class="pf-clients"', p0)
+    if p0 > 0:
+        sec = s[p0:p1]
+        figs = list(re.finditer(r'<figure class="pf-q.*?</figure>', sec, re.S))
+        keep = [f for f in figs if ('Dr. Chiam' not in f.group(0) and 'Dr. CY' not in f.group(0))]
+        if len(keep) != len(figs):
+            order = sorted(keep, key=lambda f: 0 if 'Nibber' in f.group(0) else 1 if 'Petreman' in f.group(0) else 2)
+            body = ' '.join(f.group(0) for f in order)
+            sec = sec[:figs[0].start()] + body + sec[figs[-1].end():]
+            sec = sec.replace('style="--n:5"', f'style="--n:{len(keep)}"')
+            bar = re.search(r'<div class="pf-bar" aria-hidden="true" (data-astro-cid-\w+)>.*?</div>', sec, re.S)
+            if bar:
+                c = bar.group(1)
+                sec = sec[:bar.start()] + f'<div class="pf-bar" aria-hidden="true" {c}>' + ''.join(f'<i {c}><b {c}></b></i>' for _ in keep) + '</div>' + sec[bar.end():]
+            s = s[:p0] + sec + s[p1:]
+    return s
+
 def fix_home(s):
     # hero line
-    s = s.replace('Medical, Dental, Optometry, Pharmacy and Veterinary clinics, from empty unit to open doors.',
-                  'Medical, dental, optometry, pharmacy and veterinary clinics, from empty unit to open doors. Then equipment, marketing and maintenance from the same group.')
+    s = re.sub(r'(Medical, Dental, Optometry, Pharmacy and Veterinary clinics, from empty unit to open doors\.)(?! Then)',
+               r'\1 Then Equipment, Marketing and Maintenance from the same group.', s)
     # one-group strip after the 3D hero
     if 'class="mx-group"' not in s:
         s = s.replace('<section class="tunnel tone-light"', STRIP + '  <section class="tunnel tone-light"', 1)
@@ -195,22 +214,7 @@ def fix_home(s):
         sec = sec.replace(f'{B}/portfolio-2/icollab-healthcare-surrey-bc/', f'{B}/portfolio-2/harvard-place-medical-clinic/')
         sec = sec.replace('See every photo of My Health Centre', 'See every photo of Harvard Place')
         s = s[:w0] + sec + s[w1:]
-    # testimonials: lead with named clinics, drop the price quote and the unnamed one
-    p0 = s.find('<section class="proof'); p1 = s.find('<div class="pf-clients"', p0)
-    if p0 > 0:
-        sec = s[p0:p1]
-        figs = list(re.finditer(r'<figure class="pf-q.*?</figure>', sec, re.S))
-        keep = [f for f in figs if ('Dr. Chiam' not in f.group(0) and 'Dr. CY' not in f.group(0))]
-        if len(keep) != len(figs):
-            order = sorted(keep, key=lambda f: 0 if 'Nibber' in f.group(0) else 1 if 'Petreman' in f.group(0) else 2)
-            body = ' '.join(f.group(0) for f in order)
-            sec = sec[:figs[0].start()] + body + sec[figs[-1].end():]
-            sec = sec.replace('style="--n:5"', f'style="--n:{len(keep)}"')
-            bar = re.search(r'<div class="pf-bar" aria-hidden="true" (data-astro-cid-\w+)>.*?</div>', sec, re.S)
-            if bar:
-                c = bar.group(1)
-                sec = sec[:bar.start()] + f'<div class="pf-bar" aria-hidden="true" {c}>' + ''.join(f'<i {c}><b {c}></b></i>' for _ in keep) + '</div>' + sec[bar.end():]
-            s = s[:p0] + sec + s[p1:]
+    s = fix_proof(s)
     # clients: real clients only
     t0 = s.find('<ul class="pf-track"'); t1 = s.find('</ul>', t0)
     if t0 > 0 and 'College of Dental Surgeons' in s[t0:t1]:
@@ -343,6 +347,68 @@ def import_cleanrooms():
         s = s.replace('"author":{"@type":"Person","name":"Dal Riarh"}', '"author":{"@id":"https://www.medicoconstruction.com/#org"}')
         write(p, s)
 
+
+# ---------------------------------------------------------------- category capitals (Dal: clinic types and services always start with a capital)
+CAT_WORDS = ['dental','optometry','veterinary','vet','physio','physiotherapy','pediatrics','pediatric','chiropractic',
+             'naturopathy','naturopathic','ophthalmology','dermatology','audiology','pharmacy','pharmacies','millwork']
+CAT_MULTI = {'med spa':'Med Spa','med spas':'Med Spas','eye care':'Eye Care','clean rooms':'Clean Rooms','clean room':'Clean Room',
+             'cleanrooms':'Cleanrooms','cleanroom':'Cleanroom','compounding labs':'Compounding Labs','compounding lab':'Compounding Lab',
+             'Compounding labs':'Compounding Labs','Compounding lab':'Compounding Lab','Clean rooms':'Clean Rooms','Clean room':'Clean Room','Eye care':'Eye Care'}
+CAT_RE = re.compile(r'\b(' + '|'.join(CAT_WORDS) + r')\b')
+MULTI_RE = re.compile(r'\b(' + '|'.join(CAT_MULTI) + r')\b')
+MED_RE = re.compile(r'\bmedical(?=(?: |-)(?:clinics?|practices?|offices?|labs?|projects?|construction)\b|,\s|\s(?:and|or)\s(?:[Dd]ental|[Oo]ptometry|[Pp]harmacy|[Vv]eterinary))')
+SERVICE_LISTS = [
+    ('Then equipment, marketing and maintenance from the same group.', 'Then Equipment, Marketing and Maintenance from the same group.'),
+    ('Design and construction come first.', 'Design and Construction come first.'),
+    
+    ('Planning, design and construction under one roof.', 'Planning, Design and Construction under one roof.'),
+    ('Planning, design and construction under one firm.', 'Planning, Design and Construction under one firm.'),
+    ('What construction covers', 'What Construction covers'),
+    ('What design covers', 'What Design covers'),
+    ('Why design and build together', 'Why Design and Build together'),
+    ('or start with <a href="/medico-website/design/">design</a>', 'or start with <a href="/medico-website/design/">Design</a>'),
+    ('>telehealth and equipment integration</a>', '>Telehealth and Equipment Integration</a>'),
+    ('When equipment opens?', 'When Equipment opens?'),
+    ('Want to hear when equipment opens?', 'Want to hear when Equipment opens?'),
+    ('See our marketing studio work', 'See our Marketing studio work'),
+    ('<span data-astro-cid-aadlzisc>construction </span>', '<span data-astro-cid-aadlzisc>Construction </span>'),
+]
+
+
+LABEL_FIX = [('Med spa','Med Spa'),('Architectural design','Architectural Design'),('Interior design','Interior Design'),
+    ('CSA Z8000 standard','CSA Z8000 Standard'),('Construction management','Construction Management'),('Exam room','Exam Room'),
+    ('Clinical work area','Clinical Work Area'),('Staff room','Staff Room'),('Client move-in','Client Move-In'),
+    ('Virtual Walk-throughs','Virtual Walk-Throughs'),('Sub-trade Management','Sub-Trade Management'),
+    
+    ('Babylon By Telus Health','Babylon by TELUS Health'),('Design of substructures and superstructures','Design of Substructures and Superstructures')]
+
+def _case_text(t):
+    t = MULTI_RE.sub(lambda m: CAT_MULTI[m.group(1)], t)
+    t = CAT_RE.sub(lambda m: m.group(1)[0].upper() + m.group(1)[1:], t)
+    t = MED_RE.sub('Medical', t)
+    return t
+
+def fix_case(s):
+    out, pos, skip = [], 0, None
+    for m in re.finditer(r'<[^>]+>', s):
+        text = s[pos:m.start()]
+        out.append(text if skip else _case_text(text))
+        tag = m.group(0)
+        low = tag[:8].lower()
+        if low.startswith(('<script', '<style')): skip = True
+        elif low.startswith(('</script', '</style')): skip = None
+        if not skip and tag.lower().startswith('<meta') and re.search(r'name="description"|property="og:(title|description)"|name="twitter:(title|description)"', tag):
+            tag = re.sub(r'content="([^"]*)"', lambda c: 'content="' + _case_text(c.group(1)) + '"', tag)
+        out.append(tag); pos = m.end()
+    out.append(s[pos:])
+    s = ''.join(out)
+    for a, b in SERVICE_LISTS:
+        s = s.replace(a, b)
+    for a, b in LABEL_FIX:
+        s = re.sub(r'>(\s*)' + re.escape(a) + r'(?=[\s<,.])', lambda m: '>' + m.group(1) + b, s)
+        s = s.replace(f'<title>{a}', f'<title>{b}')
+    return s
+
 # ---------------------------------------------------------------- run
 def main():
     import_cleanrooms()
@@ -361,6 +427,8 @@ def main():
         if p == 'about-us/index.html': s = fix_about(s)
         if p.startswith('pharmacy-clean-rooms/'):
             s = s.replace('Base.astro_astro_type_script_index_0_lang.BwoYbP8k.js', 'Base.astro_astro_type_script_index_0_lang._uM7CkEO.js')
+        if '<section class="proof' in s: s = fix_proof(s)
+        s = fix_case(s)
         if s != s0:
             write(p, s); n += 1
     print('pages changed:', n)
