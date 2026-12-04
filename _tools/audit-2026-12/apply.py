@@ -371,7 +371,6 @@ SERVICE_LISTS = [
     ('When equipment opens?', 'When Equipment opens?'),
     ('Want to hear when equipment opens?', 'Want to hear when Equipment opens?'),
     ('See our marketing studio work', 'See our Marketing studio work'),
-    ('<span data-astro-cid-aadlzisc>construction </span>', '<span data-astro-cid-aadlzisc>Construction </span>'),
 ]
 
 
@@ -386,15 +385,20 @@ def _case_text(t):
     t = MULTI_RE.sub(lambda m: CAT_MULTI[m.group(1)], t)
     t = CAT_RE.sub(lambda m: m.group(1)[0].upper() + m.group(1)[1:], t)
     t = MED_RE.sub('Medical', t)
+    # rules file: never "Vet" or "Physio" on screen; clinic names (Marine Drive Vet Clinic) keep theirs
+    t = re.sub(r'(?<!Drive )\bVets?\b', 'Veterinary', t)
+    t = re.sub(r'\bPhysio\b', 'Physiotherapy', t)
     return t
 
 def fix_case(s):
-    out, pos, skip = [], 0, None
+    out, pos, skip, quote = [], 0, None, False
     for m in re.finditer(r'<[^>]+>', s):
         text = s[pos:m.start()]
-        out.append(text if skip else _case_text(text))
+        out.append(text if (skip or quote) else _case_text(text))
         tag = m.group(0)
-        low = tag[:8].lower()
+        low = tag[:12].lower()
+        if low.startswith('<blockquote'): quote = True
+        elif low.startswith('</blockquote'): quote = False
         if low.startswith(('<script', '<style')): skip = True
         elif low.startswith(('</script', '</style')): skip = None
         if not skip and tag.lower().startswith('<meta') and re.search(r'name="description"|property="og:(title|description)"|name="twitter:(title|description)"', tag):
