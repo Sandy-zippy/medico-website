@@ -1,0 +1,40 @@
+/* Audit fixes, 4 Dec 2026. Brand label font, one-group strip, new menu, new service pages. */
+@font-face{font-family:Michroma;src:url(/medico-website/fonts/michroma.woff2) format("woff2");font-weight:400;font-display:swap}
+
+/* Brand font (Michroma, the logo's face) for small labels only. Reading text stays Inter Tight + Inter. */
+.mx-label,.mx-kick,.ab-kick,.sv-kick,.pi-kick,.pfh-kick,.bf-kick{font-family:Michroma,var(--display),sans-serif!important;font-weight:400!important;font-size:.75rem!important;line-height:1.5!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+
+/* Menu */
+.mx-soon{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#1a73bb1a;color:#0c4379;font:600 .6875rem/1.4 var(--display);letter-spacing:.02em;font-style:normal;vertical-align:middle}
+.nav-links .sub{min-width:250px}
+@media(min-width:1024px) and (max-width:1279px){.nav-links a{padding:10px 9px!important;font-size:.875rem!important}.nav-phone{display:none!important}}
+.sheet ul a .mx-soon{font-size:.75rem}
+
+/* One-group strip on the home page */
+.mx-group{position:relative;z-index:5;background:var(--mist,#f1f5f8);padding:clamp(56px,8vw,112px) 0}
+.mx-in{max-width:var(--container,1280px);margin:0 auto;padding-inline:var(--gutter,24px)}
+.mx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.mx-head .mx-kick{grid-column:1/-1;margin:0;color:var(--primary,#1a73bb)}
+.mx-head h2{margin:0;font:600 clamp(2rem,4.2vw,3.5rem)/1.04 var(--display);letter-spacing:-.035em;color:var(--ink,#0d1b2e)}
+.mx-lead{margin:0;font-size:clamp(1.0625rem,1.4vw,1.1875rem);line-height:1.6;color:var(--body,#2d3846);max-width:46ch}
+.mx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mx-grid li:first-child,.mx-grid li:nth-child(2){grid-column:span 2}
+.mx-grid a{display:flex;flex-direction:column;gap:10px;height:100%;padding:22px 22px 24px;border-radius:var(--r-md,12px);background:#fff;border:1px solid var(--line,#e2e6eb);color:var(--body,#2d3846);text-decoration:none;transition:border-color .2s,transform .2s}
+.mx-grid a:hover{border-color:var(--primary,#1a73bb);transform:translateY(-2px)}
+.mx-grid b{font:600 1.375rem/1.15 var(--display);letter-spacing:-.02em;color:var(--ink,#0d1b2e)}
+.mx-grid li:first-child b,.mx-grid li:nth-child(2) b{font-size:clamp(1.5rem,2.4vw,2rem)}
+.mx-grid li:first-child a{background:var(--primary,#1a73bb);border-color:var(--primary,#1a73bb);color:#e8f2fb}
+.mx-grid li:first-child b{color:#fff}
+.mx-grid span{font-size:.9375rem;line-height:1.5}
+@media(max-width:899px){.mx-head{grid-template-columns:minmax(0,1fr)}.mx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mx-grid{grid-template-columns:minmax(0,1fr)}.mx-grid li:first-child,.mx-grid li:nth-child(2){grid-column:auto}}
+
+/* Footer services column */
+.ft-nav .ft-svc a{color:var(--fg,#0d1b2e)}
+
+/* New service pages */
+.mx-page ul{padding-left:1.2em;margin:0 0 1.2em}
+.mx-page li{margin-bottom:.4em}
+.mx-note{display:inline-block;padding:10px 16px;border-radius:12px;background:#1a73bb14;color:#0c4379}
+.page-body>*,.page-body .rail{min-width:0}
+.page-body .rail{grid-template-columns:minmax(0,1fr)}.page-body .rail .toc a{overflow-wrap:anywhere}
