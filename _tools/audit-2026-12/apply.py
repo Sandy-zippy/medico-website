@@ -12,7 +12,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 os.chdir(ROOT)
 B = '/medico-website'
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSS_LINK = f'<link rel="stylesheet" href="{B}/audit-fixes.css?v=3">'
+CSS_LINK = f'<link rel="stylesheet" href="{B}/audit-fixes.css?v=4">'
 
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): open(p, 'w', encoding='utf-8').write(s)
@@ -49,6 +49,7 @@ FOOT_SERVICES = ('<ul class="ft-svc"><li><a href="{B}/construction/">Constructio
                  '<li><a href="{B}/maintenance/">Maintenance</a></li></ul>').replace('{B}', B)
 
 def fix_chrome(s):
+    s = re.sub(r'audit-fixes\.css\?v=\d+', 'audit-fixes.css?v=4', s)
     m = re.search(r'<nav aria-label="Main" class="nav-links" (data-astro-cid-\w+)>.*?</nav>', s, re.S)
     if m:
         c = m.group(1)
@@ -169,6 +170,8 @@ def fix_home(s):
     # hero line
     s = re.sub(r'(Medical, Dental, Optometry, Pharmacy and Veterinary clinics, from empty unit to open doors\.)(?! Then)',
                r'\1 Then Equipment, Marketing and Maintenance from the same group.', s)
+    s = s.replace('>For clinic owners building or renovating in BC and Alberta</p>', '>For clinic owners in BC and Alberta</p>')
+    s = s.replace('>100+ Healthcare Projects Across BC And Alberta</li>', '>100+ Healthcare Projects</li>')
     # one-group strip after the 3D hero
     if 'class="mx-group"' not in s:
         s = s.replace('<section class="tunnel tone-light"', STRIP + '  <section class="tunnel tone-light"', 1)
