@@ -64,3 +64,8 @@
   .hero3 .hero-copy h1{margin-bottom:16px!important}
   .hero3 .hero-copy .sub{margin-bottom:24px!important}
 }
+/* hero v3 (4 Dec): LP headline weight + banner-style ICP callout */
+.hero3 .hero-copy h1{font-weight:620!important;letter-spacing:-.02em!important}
+.hero3 .hero-copy .callout{display:inline-flex!important;align-items:center;gap:10px;padding:8px 14px!important;border:1px solid rgb(26 115 187 / .55);background:rgb(26 115 187 / .18);border-radius:999px;color:#fff!important;width:auto!important}
+.hero3 .hero-copy .callout:before{content:"";width:6px;height:6px;border-radius:50%;background:#4aa3ef;flex:none}
+@media(max-width:480px){.hero3 .hero-copy .callout{padding:6px 11px!important;gap:8px;font-size:.625rem!important;letter-spacing:.04em!important;white-space:nowrap}}

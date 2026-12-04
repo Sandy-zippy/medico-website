@@ -12,7 +12,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 os.chdir(ROOT)
 B = '/medico-website'
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSS_LINK = f'<link rel="stylesheet" href="{B}/audit-fixes.css?v=4">'
+CSS_LINK = f'<link rel="stylesheet" href="{B}/audit-fixes.css?v=5">'
 
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): open(p, 'w', encoding='utf-8').write(s)
@@ -49,7 +49,7 @@ FOOT_SERVICES = ('<ul class="ft-svc"><li><a href="{B}/construction/">Constructio
                  '<li><a href="{B}/maintenance/">Maintenance</a></li></ul>').replace('{B}', B)
 
 def fix_chrome(s):
-    s = re.sub(r'audit-fixes\.css\?v=\d+', 'audit-fixes.css?v=4', s)
+    s = re.sub(r'audit-fixes\.css\?v=\d+', 'audit-fixes.css?v=5', s)
     m = re.search(r'<nav aria-label="Main" class="nav-links" (data-astro-cid-\w+)>.*?</nav>', s, re.S)
     if m:
         c = m.group(1)
@@ -167,11 +167,13 @@ def fix_proof(s):
     return s
 
 def fix_home(s):
-    # hero line
-    s = re.sub(r'(Medical, Dental, Optometry, Pharmacy and Veterinary clinics, from empty unit to open doors\.)(?! Then)',
-               r'\1 Then Equipment, Marketing and Maintenance from the same group.', s)
-    s = s.replace('>For clinic owners building or renovating in BC and Alberta</p>', '>For clinic owners in BC and Alberta</p>')
-    s = s.replace('>100+ Healthcare Projects Across BC And Alberta</li>', '>100+ Healthcare Projects</li>')
+    # hero copy (Sandy 4 Dec: client POV, short, LP voice)
+    c = 'data-astro-cid-j7pv25f6'
+    s = re.sub(r'(<p class="callout" '+c+r'>)[^<]*(</p>)', r'\1Building or renovating a clinic?\2', s, count=1)
+    s = re.sub(r'(<h1 id="hero-h" class="t-display" '+c+r'>)[^<]*(</h1>)', r'\1Stop juggling designers, permits and contractors.\2', s, count=1)
+    s = re.sub(r'(<p class="t-lg sub" '+c+r'>)[^<]*(</p>)', r'\1One healthcare team designs, permits and builds your clinic, from empty unit to first patient.\2', s, count=1)
+    s = re.sub(r'(<ul class="proof" aria-label="Proof" '+c+r'>).*?(</ul>)',
+               r'\1 <li '+c+r'>100+ Healthcare Projects</li><li '+c+r'>15+ Years</li><li '+c+r'>Only Healthcare</li> \2', s, 1, flags=re.S)
     # one-group strip after the 3D hero
     if 'class="mx-group"' not in s:
         s = s.replace('<section class="tunnel tone-light"', STRIP + '  <section class="tunnel tone-light"', 1)
