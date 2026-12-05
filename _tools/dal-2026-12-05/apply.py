@@ -8,7 +8,7 @@ import glob, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 os.chdir(ROOT)
 B = '/medico-website'
-CSS_LINK = f'<link rel="stylesheet" href="{B}/dal-fixes.css?v=1">'
+CSS_LINK = f'<link rel="stylesheet" href="{B}/dal-fixes.css?v=2">'
 count = {}
 
 def sub(s, old, new, label, regex=False, n=0):
@@ -16,21 +16,26 @@ def sub(s, old, new, label, regex=False, n=0):
     if t != s: count[label] = count.get(label, 0) + 1
     return t
 
-# Dal's "keep" list, logos from the old site (1:54:37). His "add" list has no logo files yet.
+# Dal's "keep" list, logos from the old site (1:54:37), then his "add" list (1:55:38), logos from each company's own site.
+# De Novo Home Health and Wellness: no website or logo found yet.
 LOGOS = [('pure-integrative-pharmacy.svg', 'Pure Integrative Pharmacy'), ('telus-health.svg', 'TELUS Health'),
          ('fraser-health.svg', 'Fraser Health'), ('island-health.svg', 'Island Health'),
          ('coastal-care-pharmacy.png', 'Coastal Care Pharmacy'), ('health-canada.png', 'Health Canada'),
          ('lark-group.png', 'Lark Group of Companies'), ('abvma.svg', 'Alberta Veterinary Medical Association'),
          ('alberta-college-of-pharmacy.svg', 'Alberta College of Pharmacy'),
          ('college-of-pharmacists-bc.svg', 'College of Pharmacists of British Columbia'),
-         ('cpsbc.svg', 'College of Physicians and Surgeons of British Columbia')]
+         ('cpsbc.svg', 'College of Physicians and Surgeons of British Columbia'),
+         ('jim-pattison-group.png', 'The Jim Pattison Group'), ('tlc-medical.svg', 'TLC Medical'),
+         ('pharmachoice.svg', 'PharmaChoice'), ('integra-eyecare.png', 'Integra Eyecare Centre'),
+         ('cpri.png', 'CPRI Medical and Rehab')]
+MONO = {'integra-eyecare.png'}  # their only logo file is white; show it in black
 
 def clients(s):
     m = re.search(r'<ul class="pf-track" data-marquee (data-astro-cid-\w+)>.*?</ul> </div> <ul class="sr-only"[^>]*>.*?</ul>', s, re.S)
-    if not m or 'img/clients/' in m.group(0): return s
+    if not m or 'jim-pattison-group' in m.group(0): return s
     c = m.group(1)
     li = lambda f, a, hid: (f'<li{" aria-hidden=\"true\"" if hid else ""} {c}><span class="pf-logo" {c}>'
-                            f'<img src="{B}/img/clients/{f}" alt="{"" if hid else a}" loading="lazy" decoding="async"></span></li>')
+                            f'<img src="{B}/img/clients/{f}"{" style=\"filter:brightness(0)\"" if f in MONO else ""} alt="{"" if hid else a}" loading="lazy" decoding="async"></span></li>')
     new = (f'<ul class="pf-track" data-marquee {c}>' + ''.join(li(f, a, 0) for f, a in LOGOS)
            + ''.join(li(f, a, 1) for f, a in LOGOS) + ' </ul> </div> <ul class="sr-only">'
            + ''.join(f'<li>{a}</li>' for _, a in LOGOS) + '</ul>')
@@ -46,6 +51,8 @@ def srcset(base, ws): return ', '.join(f'{I}{base}-{w}.avif {w}w' for w in ws)
 def jpg(base, ws): return f'{I}{base}-{min(ws[-1], 1440)}.jpg'
 # old image base, new image base, new widths, old caption, new caption
 SWAPS = [
+    ('2024/08/Harvard-Place-Medical-Clinic-03', '2026/11/freya/freya-medical-surrey-6', W4,
+     'Harvard Place Medical Clinic, Vancouver, BC', 'Freya Medical, Surrey, BC'),
     ('2026/02/Meadowcure-3-1', '2021/09/Coastal_care_pharmacy_10-1', W5,
      'Meadowcure Pharmacy + Coffee, Victoria, BC', 'Coastal Care Pharmacy, Surrey, BC'),
     ('2024/10/coquitlam-animal-hospital-03', '2026/05/Woodland-veterinary-04', W5,
@@ -136,6 +143,130 @@ def drop_closed_testimonial(s):
         s = s[:a] + s[b:]
     return s
 
+# ---- Full-site audit, 5 Dec (Sandy: "every page, don't skip one thing") ----
+CLOSED = {'crescent-health-clinic': ('2026/11/freya/freya-medical-surrey-6', W4, 'freya-medical-surrey-bc', 'Freya Medical', "Women's Health Clinic, Surrey, BC"),
+          'cur-laser-and-skin-west-vancouver-bc': ('2026/11/vida/vida-medical-clinic-vancouver-3', W4, 'vida-medical-clinic-vancouver-bc', 'Vida Medical Clinic', 'Family Medical Clinic, Vancouver, BC')}
+STUBS = {'portfolio-2/crescent-health-clinic/index.html': f'{B}/portfolio/',
+         'portfolio-2/cur-laser-and-skin-west-vancouver-bc/index.html': f'{B}/portfolio/',
+         'portfolio-2/pulse-pharmacy-surrey-bc-2/index.html': f'{B}/portfolio-2/pulse-medical-clinic-surrey-bc/',
+         'portfolio-category/naturopathy/index.html': f'{B}/portfolio/'}
+def stub(url): return (f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title>'
+                       f'<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}"><a href="{url}">Moved here</a>\n')
+# photos of the two closed clinics used elsewhere -> newer builds (image base, widths, name for captions)
+FR = lambda n: (f'2026/11/freya/freya-medical-surrey-{n}', W4, 'Freya Medical, Surrey, BC')
+VI = lambda n: (f'2026/11/vida/vida-medical-clinic-vancouver-{n}', W4, 'Vida Medical Clinic, Vancouver, BC')
+GO = lambda n: (f'2026/11/goshen/goshen-port-moody-{n}', W4, 'Goshen Pharmacy, Port Moody, BC')
+SH = lambda n, ws=W4: (f'2026/02/Shangyee-Wellness-{n}', ws, 'Shangyee Wellness, Vancouver, BC')
+CUR_PICS = {'01': FR(6), '02': FR(2), '04': VI(3), '05': GO('04056'), '07': GO('03882'), '08': ('2026/05/Woodland-veterinary-21', W5, 'Woodland Veterinary Clinic, Vancouver, BC'),
+            '12': VI(8), '16': SH('04-1'), '21': SH('05-1', [480, 960, 1440]), '22': SH('08-1'), '29': FR(15)}
+CRES_ROT = [SH('01-1'), SH('04-1'), SH('08-1'), SH('09-1'), SH('10')]
+CLOSED_CAPS = [r'CüR Laser (?:and|&amp;) Skin(?:, West Vancouver,? BC)?', r'Crescent Health Clinic(?:, South Surrey,? BC)?']
+
+def closed_pics(s):
+    def one(m):
+        pic = m.group(0)
+        c = re.search(r'/img/2023/05/Cur-Laser-and-Skin-Park-Royal-(\d+)-', pic)
+        k = re.search(r'/img/2021/09/Crescent-Health-Clinic_(\d+)', pic)
+        if not (c or k): return pic
+        base, ws, name = CUR_PICS.get(c.group(1), VI(3)) if c else CRES_ROT[int(k.group(1)) % len(CRES_ROT)]
+        pic = re.sub(r'srcset="[^"]*"', f'srcset="{srcset(base, ws)}"', pic, count=1)
+        pic = re.sub(r'src="[^"]*"', f'src="{jpg(base, ws)}"', pic, count=1)
+        pic = re.sub(r' width="\d+" height="\d+"', ' width="1440" height="960"', pic, count=1)
+        for rx in CLOSED_CAPS: pic = re.sub(rx, name.split(',')[0], pic)
+        return pic + f'<!--cap:{name}-->'
+    t = re.sub(r'<picture\b.*?</picture>', one, s, flags=re.S)
+    # caption right after a swapped photo (within 300 chars) names the new clinic
+    def cap(m):
+        name = m.group(1); rest = m.group(2)
+        for rx in CLOSED_CAPS: rest = re.sub(rx, name, rest, count=1)
+        return rest
+    t = re.sub(r'<!--cap:([^>]*)-->(.{0,300})', cap, t, flags=re.S)
+    if t != s: count['closed clinics: photos swapped'] = count.get('closed clinics: photos swapped', 0) + 1
+    return t
+
+def drop_cards(s, slug):
+    h = f'href="{B}/portfolio-2/{slug}/"'
+    t = s
+    t = re.sub(r'<div class="pg-it"(?:(?!<div class="pg-it").)*?' + re.escape(h) + r'.*?</a> </div>', '', t, flags=re.S)  # projects grid
+    t = re.sub(r'<a class="pcard[^"]*" ' + re.escape(h) + r'.*?</a>\s?', '', t, flags=re.S)                          # "See it built" cards
+    t = re.sub(r'<li\b[^>]*>(?:(?!</li>|<li\b).)*?' + re.escape(h) + r'(?:(?!</li>).)*?</li>', '', t, flags=re.S)    # list cards
+    t = re.sub(r'<figure\b(?:(?!</figure>|<figure\b).)*?' + re.escape(h) + r'.*?</figure>', '', t, flags=re.S)       # blog photo figures
+    t = re.sub(r'\{"@type":"CreativeWork","name":"[^"]*","url":"[^"]*/portfolio-2/' + slug + r'/"\},?', '', t)       # structured data
+    if t != s: count['closed/duplicate project cards removed'] = count.get('closed/duplicate project cards removed', 0) + 1
+    return t
+
+def next_project(s):
+    for slug, (base, ws, new, name, meta) in CLOSED.items():
+        m = re.search(r'<a class="nx-a" href="' + B + '/portfolio-2/' + slug + r'/".*?</a>', s, re.S)
+        if not m: continue
+        a = m.group(0).replace(f'/portfolio-2/{slug}/', f'/portfolio-2/{new}/').replace(f'pf-{slug}', f'pf-{new}')
+        a = re.sub(r'srcset="[^"]*"', f'srcset="{srcset(base, ws)}"', a, count=1)
+        a = re.sub(r'src="[^"]*"', f'src="{jpg(base, ws)}"', a, count=1)
+        a = re.sub(r' alt="[^"]*"', f' alt="{name}, finished interior"', a, count=1)
+        a = re.sub(r' width="\d+" height="\d+"', ' width="1440" height="960"', a, count=1)
+        cid = (re.search(r' data-astro-cid-\w+', a) or [''])[0]
+        a = re.sub(r'(<span class="nx-name"[^>]*>).*?(</span> <span class="nx-cta")',
+                   lambda k: k.group(1) + ''.join(f'<span class="nx-line"{cid}><span{cid}>{w}</span></span>' for w in name.split()) + k.group(2), a, count=1, flags=re.S)
+        a = re.sub(r'(<span class="nx-cta"[^>]*>)[^<]*', lambda k: k.group(1) + meta.replace("'", '&#39;') + ' ', a, count=1)
+        s = s[:m.start()] + a + s[m.end():]
+        count['next project: closed clinic replaced'] = count.get('next project: closed clinic replaced', 0) + 1
+    return s
+
+KEEP_HVAC = re.compile(r'HVAC (?:and Pass-Through )?[Uu]pgrade|CIVA HVAC|Table 1 for HVAC|Richmond HVAC')
+HVAC_FIX = [('Need Its Own HVAC?', 'Need Its Own Mechanical System?'), ('Why Does HVAC Take', 'Why Do Mechanical Systems Take'),
+            ('It depends mostly on HVAC,', 'It depends mostly on the mechanical work,'), ('HVAC is often', 'Mechanical work is often'),
+            ("centre's HVAC was", "centre's mechanical work was"), ('proves the HVAC, controls', 'proves the mechanical systems, controls'),
+            ('HVAC (heating, ventilation, and air conditioning) systems', 'mechanical (heating, ventilation and air conditioning) systems'),
+            ('energy-efficient HVAC', 'energy-efficient mechanical')]
+def words(s):
+    def txt(m):
+        seg = m.group(0)
+        if 'HVAC' in seg and not KEEP_HVAC.search(seg):
+            for a, b in HVAC_FIX: seg = seg.replace(a, b)
+            seg = re.sub(r'(^|[.?!]\s+|>\s*|\d\.\s)HVAC\b', lambda k: k.group(1) + 'Mechanical', seg)
+            seg = re.sub(r'\bHVAC\b', 'mechanical', seg)
+        seg = seg.replace('external venting', 'external exhaust')
+        return seg
+    # text nodes only, never inside script or style
+    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', s, flags=re.S)
+    t = ''.join(x if x.startswith(('<script', '<style')) else re.sub(r'>[^<]+<', txt, x) for x in parts)
+    t = t.replace('We only build clinics.', 'We only build healthcare.')
+    t = re.sub(r'(only (?:</span>)?<span class="w"[^>]*>build (?:</span>)?<span class="w"[^>]*>)clinics\. ', r'\1healthcare. ', t)
+    t = t.replace('under the BC Building Code', 'under the building code').replace('meet BC Building Code accessibility', 'meet building code accessibility')
+    if t != s: count['wording: mechanical not HVAC, healthcare, building code'] = count.get('wording: mechanical not HVAC, healthcare, building code', 0) + 1
+    return t
+
+def phones(s):
+    t = re.sub(r'\s?<a class="sx-tel" href="tel:\+16046444120".*?</a>', '', s, flags=re.S)          # service page heroes
+    t = re.sub(r'<li[^>]*><span class="ct-k"[^>]*>Call</span>\s?<a class="ct-big" href="tel:\+16046444120".*?</li>\s?', '', t, flags=re.S)  # contact page
+    if t != s: count['604: phone CTA removed (offices list kept)'] = count.get('604: phone CTA removed (offices list kept)', 0) + 1
+    return t
+
+def audit(p, s):
+    if p in STUBS:
+        if s != stub(STUBS[p]): count['closed/duplicate project page -> redirect'] = count.get('closed/duplicate project page -> redirect', 0) + 1
+        return stub(STUBS[p])
+    if 'http-equiv="refresh"' in s[:600]: return s
+    s = next_project(s)
+    # Dal: Meadowcure reads as a coffee shop, so it leaves the "See it built" carousels (grid and its own page keep it)
+    mc = f'href="{B}/portfolio-2/meadowcure-pharmacy-coffee-victoria-bc/"'
+    t2 = re.sub(r'<a class="pcard[^"]*" ' + re.escape(mc) + r'.*?</a>\s?', '', s, flags=re.S)
+    if t2 != s: count['Meadowcure out of featured carousels'] = count.get('Meadowcure out of featured carousels', 0) + 1; s = t2
+    both = f'{B}/portfolio-2/pulse-medical-clinic-surrey-bc/"' in s
+    for slug in list(CLOSED) + (['pulse-pharmacy-surrey-bc-2'] if both else []):
+        s = drop_cards(s, slug)
+    s = s.replace(f'{B}/portfolio-2/pulse-pharmacy-surrey-bc-2/', f'{B}/portfolio-2/pulse-medical-clinic-surrey-bc/')
+    s = s.replace(f'{B}/portfolio-category/naturopathy/', f'{B}/portfolio-2/shangyee-wellness-vancouver-bc/')
+    # project counts follow the cards that are left
+    n = s.count('class="pg-it"')
+    if n:
+        s = re.sub(r'(<b data-pg-n[^>]*>)\d+(</b>)', lambda k: k.group(1) + str(n) + k.group(2), s)
+        s = re.sub(r'(<h1 class="pfh-h1[^>]*>)\d+( [A-Za-z ]+ projects?, finished\.)', lambda k: k.group(1) + str(n) + k.group(2), s)
+    s = closed_pics(s)
+    s = words(s)
+    s = phones(s)
+    return s
+
 def page(p, s):
     # every page
     s = sub(s, r'<a class="nav-phone" href="tel:\+16046444120" (data-astro-cid-\w+)>604-644-4120</a>',
@@ -151,6 +282,8 @@ def page(p, s):
     s = sub(s, '>Planning to keys. One contract.<', '>From first sketch to first patient. One fixed price contract.<', 'process heading')
     s = sub(s, '>One clinic, door to door.<', '>Every room, built by one team.<', 'walk-through heading')
     s = clients(s)
+    s = audit(p, s)
+    if 'http-equiv="refresh"' in s[:600]: return s
     s = form_shots(s)
     s = drop_closed_testimonial(s)
     if p == 'index.html':
