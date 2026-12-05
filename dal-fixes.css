@@ -1,0 +1,10 @@
+/* Dal's review, 5 Dec 2026. Applied by _tools/dal-2026-12-05/apply.py */
+/* phone form: every clinic type on one line (Dal, 2:04) */
+@media (max-width: 520px) {
+  .cf .cf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cf .cf-chip { white-space: nowrap; font-size: .9375rem; }
+}
+/* Our clients: authority logos only, no clinic names (Dal, 1:54) */
+.pf-clients .pf-logo { width: clamp(120px, 11vw, 180px); }
+/* tall logos (Island Health, ABVMA) stay inside the tile */
+.pf-clients .pf-logo img { max-height: calc(clamp(64px, 6vw, 100px) - 20px); max-width: 100%; }
