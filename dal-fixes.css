@@ -8,3 +8,7 @@
 .pf-clients .pf-logo { width: clamp(120px, 11vw, 180px); }
 /* tall logos (Island Health, ABVMA) stay inside the tile */
 .pf-clients .pf-logo img { max-height: calc(clamp(64px, 6vw, 100px) - 20px); max-width: 100%; }
+/* walk-through: photos looked too zoomed in (Dal, 1:52); cap the scroll zoom */
+.walk .wk-img img { transform: scale(min(var(--z, 1), 1.04)) !important; }
+/* phone hero ran 10px past the screen edge (sideways scroll at 390px); clip keeps sticky sections working */
+html, body { overflow-x: clip; }

@@ -8,7 +8,7 @@ import glob, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 os.chdir(ROOT)
 B = '/medico-website'
-CSS_LINK = f'<link rel="stylesheet" href="{B}/dal-fixes.css?v=2">'
+CSS_LINK = f'<link rel="stylesheet" href="{B}/dal-fixes.css?v=3">'
 count = {}
 
 def sub(s, old, new, label, regex=False, n=0):
@@ -29,6 +29,23 @@ LOGOS = [('pure-integrative-pharmacy.svg', 'Pure Integrative Pharmacy'), ('telus
          ('pharmachoice.svg', 'PharmaChoice'), ('integra-eyecare.png', 'Integra Eyecare Centre'),
          ('cpri.png', 'CPRI Medical and Rehab')]
 MONO = {'integra-eyecare.png'}  # their only logo file is white; show it in black
+
+# Dal 1:52: walk-through photos too zoomed in (portrait hallway in a landscape frame), washroom shows a garbage can.
+WALK = [('15', '03', 'Hallway to the exam rooms at Harvard Place Medical Clinic', 'Waiting room at Harvard Place Medical Clinic', 'Hallway', 'Waiting Room'),
+        ('18', '08', 'Accessible washroom at Harvard Place Medical Clinic', 'Built-in supply cabinets at Harvard Place Medical Clinic', 'Washroom', 'Supply Station')]
+def walk(s):
+    i = s.find('<section class="walk"')
+    if i < 0: return s
+    j = s.find('</section>', i); t = s[i:j]
+    for old, new, alt0, alt1, lab0, lab1 in WALK:
+        m = re.search(r'<li class="wk-room"(?:(?!</li>).)*?Harvard-Place-Medical-Clinic-' + old + r'-.*?</li>', t, re.S)
+        if not m: continue
+        li = m.group(0).replace(f'Harvard-Place-Medical-Clinic-{old}-', f'Harvard-Place-Medical-Clinic-{new}-').replace(alt0, alt1)
+        li = li.replace('width="2731" height="4096"', 'width="4096" height="2731"')
+        li = re.sub(r'(<p class="wk-card"[^>]*>)' + re.escape(lab0) + r'(?=<|\s)', lambda k: k.group(1) + lab1, li)
+        t = t[:m.start()] + li + t[m.end():]
+        count['walk-through photo swapped'] = count.get('walk-through photo swapped', 0) + 1
+    return s[:i] + t + s[j:]
 
 def clients(s):
     m = re.search(r'<ul class="pf-track" data-marquee (data-astro-cid-\w+)>.*?</ul> </div> <ul class="sr-only"[^>]*>.*?</ul>', s, re.S)
@@ -282,6 +299,7 @@ def page(p, s):
     s = sub(s, '>Planning to keys. One contract.<', '>From first sketch to first patient. One fixed price contract.<', 'process heading')
     s = sub(s, '>One clinic, door to door.<', '>Every room, built by one team.<', 'walk-through heading')
     s = clients(s)
+    s = walk(s)
     s = audit(p, s)
     if 'http-equiv="refresh"' in s[:600]: return s
     s = form_shots(s)
