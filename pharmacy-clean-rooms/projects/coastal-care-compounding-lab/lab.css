@@ -801,3 +801,9 @@ main .lx-pin-scope h2{color:#0c2a48}
 .lx-who-l{grid-column:1/-1;margin-top:14px!important;color:#0c2a48;font-size:1.0625rem}
 .lx-who-cta{grid-column:1/-1;justify-self:start;margin-top:10px;padding:12px 20px;border-radius:999px;background:var(--primary,#1a73bb);color:#fff!important;font-weight:600;text-decoration:none}
 main .lx-voice .lx-quote blockquote p{color:#0c2a48!important;opacity:1!important}
+/* round 24 */
+.lx-voice-grid{grid-template-columns:1fr!important;justify-items:center}
+.lx-who{max-width:560px;width:100%}
+.lx-pin-press{height:260vh}.lx-pin-route{height:240vh}.lx-pin-scope{height:330vh}.lx-pin-again{height:200vh}
+.lx-bleed img{object-position:30% 40%!important}
+@media (min-width:600px) and (max-width:959px){.lx-hero-in h1{font-size:3.5rem}}
