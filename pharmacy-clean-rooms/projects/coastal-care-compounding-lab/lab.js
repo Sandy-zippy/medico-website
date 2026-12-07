@@ -11,7 +11,7 @@ function once(el, fn, margin = '0px 0px -15% 0px') {
 
 // lazy 3D scenes (labfx.js); each falls back to the drawn SVG when WebGL is missing
 let FX = null;
-const fx = () => (FX = FX || import('./labfx.js?v=21'));
+const fx = () => (FX = FX || import('./labfx.js?v=22'));
 const fxApi = {};
 function lazy3d(sel, name, wrapSel) {
   const el = document.querySelector(sel);
