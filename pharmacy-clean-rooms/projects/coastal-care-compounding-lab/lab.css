@@ -614,7 +614,6 @@ main [class^="lx-"] h3{letter-spacing:-.012em!important}
 .lx-faq details[open]::details-content{height:auto;opacity:1}
 .cf-shot img{animation:lx-push linear both;animation-timeline:view();animation-range:entry 0% cover 60%;transform-origin:50% 60%}
 @media (prefers-reduced-motion:reduce){.lx-bleed picture,.cf-shot img{animation:none}.lx-faq details::details-content{transition:none}}
-@media (min-width:1200px){.lx-lessons .lx-pkg-k{display:none!important}}
 /* one night stage for every 3D scene */
 .lx-stage.is-3d,.lx-cutwrap.has-3d{background:radial-gradient(120% 90% at 50% 35%,#17466f 0%,#0d2b4a 55%,#081d33 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 40px 80px -50px rgba(8,29,51,.8)!important}
 .lx-cutwrap.has-3d,.lx-cutwrap.has-3d [data-scdesc],.lx-cutwrap.has-3d [data-scdesc] b,.lx-cutwrap.has-3d .lx-key span{color:#fff!important}
@@ -647,3 +646,16 @@ main [id]{scroll-margin-top:110px}
 @media (max-width:599px){.lx-press{padding-bottom:40px!important}}
 @media (max-width:599px){.lx-hero .lx-h1{margin-top:0!important}.lx-ctas{margin-top:24px!important}.lx-hero-in{margin-top:-90px!important}}
 @media (max-width:599px){.lx-bleed img{object-position:88% 40%!important}}
+/* round 18 */
+@media (min-width:1200px){
+ .lx-lessons .lx-lesson>.lx-pkg,.lx-lessons .lx-lesson>.lx-shrink,.lx-lessons .lx-lesson>.lx-sched{height:auto!important;flex:1 1 auto!important;justify-content:flex-start}
+ .lx-lessons .lx-lesson>div:first-child{min-height:9.5em!important}
+ .lx-shrink .lx-stat,.lx-shrink p{margin-bottom:0}
+}
+.lx-again-head,.lx-press-head,.lx-route-head{align-items:start!important}
+@media (min-width:960px){.lx-again-head{align-items:start!important}}
+@media (min-width:600px) and (max-width:959px){.cf-bar,.cf-count{max-width:none!important;width:100%!important}}
+@media (max-width:420px){.cf-chip{font-size:.8125rem!important;padding-left:10px!important;padding-right:10px!important}}
+.lx-bleed img{object-position:82% 35%}
+.lx-twohead,.lx-scope-head{align-items:start!important}
+@media (min-width:1200px){.lx-lessons .lx-lesson>.lx-shrink,.lx-lessons .lx-lesson>.lx-sched{justify-content:center!important}}
