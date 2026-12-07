@@ -48,7 +48,7 @@ function makeStage(stage, { reduced, corners, view }) {
       s.place(s.theta, s.phi, d); camera.updateMatrixWorld();
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
       corners.forEach((c) => { v3.copy(c).project(camera); x0 = Math.min(x0, v3.x); x1 = Math.max(x1, v3.x); y0 = Math.min(y0, v3.y); y1 = Math.max(y1, v3.y); });
-      if (x1 - x0 < 1.84 && y1 - y0 < 1.7) { s.fit = d; ox = ((x0 + x1) / 2) * w / 2; oy = -((y0 + y1) / 2) * h / 2; break; }
+      if (x1 - x0 < 1.9 && y1 - y0 < 1.8) { s.fit = d; ox = ((x0 + x1) / 2) * w / 2; oy = -((y0 + y1) / 2) * h / 2; break; }
     }
     camera.setViewOffset(w, h, ox, oy, w, h);
   };
@@ -252,7 +252,7 @@ export function building(stage, { reduced = false } = {}) {
 
   // existing building (not ours): back wall, side walls cut low, roof as glass, mezzanine deck
   const bldg = new THREE.Group(); bldg.userData.edge = greyE; scene.add(bldg);
-  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, shellMat);
+  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 1 }));
   box(bldg, 22, 100, 40, 470, -DEPTH / 2, DEPTH / 2, glass);
   box(bldg, 1160, 100, 1178, 470, -DEPTH / 2, DEPTH / 2, glass);
   box(bldg, 40, 92, 1160, 100, -DEPTH / 2, DEPTH / 2, glass);
