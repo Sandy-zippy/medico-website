@@ -202,7 +202,7 @@ export function route(stage, { reduced = false } = {}) {
     const want = st === 3 ? ['1', '2', '3', '4', '5'] : LIT[st].slice(0, 1 + Math.floor(pe * (LIT[st].length - 1) + 0.15));
     tiles.forEach((t) => {
       const on = want.includes(t.userData.id);
-      const target = on ? roomColour(t.userData.id) : C('#eef2f6');
+      const target = on ? roomColour(t.userData.id) : C('#eef2f6').lerp(roomColour(t.userData.id), PA[t.userData.id] && RNAME[t.userData.id] ? 0.18 : 0);
       t.material.color.lerp(target, 0.08);
       t.material.emissive.copy(on ? roomColour(t.userData.id) : C('#000000')); t.material.emissiveIntensity = on ? 0.18 : 0;
     });
@@ -330,8 +330,9 @@ export function building(stage, { reduced = false } = {}) {
       m.color.lerp(C(sel === k ? '#1a73bb' : '#8fb8de'), 0.12);
     });
     // narrow screens: move in on the selected part
-    const t = sel && s.narrow ? tags.find((x) => x.k === sel).c : s.target;
-    tg.lerp(t, 0.08); zoomK += ((sel && s.narrow ? 1 : 0) - zoomK) * 0.08;
+    const close = sel && stage.clientWidth < 600;
+    const t = close ? tags.find((x) => x.k === sel).c : s.target;
+    tg.lerp(t, 0.08); zoomK += ((close ? 1 : 0) - zoomK) * 0.08;
     const sway = reduced || s.drag ? 0 : Math.sin(now / 3000) * 0.06;
     s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4, s.phi + s.dPhi, s.fit * (1 - 0.4 * zoomK), tg);
     return intro < 1;

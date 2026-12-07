@@ -369,3 +369,8 @@ html.lx-cta-on .nav-btn,html.lx-cta-on .ft-top .btn,html.lx-foot-on .nav-btn{opa
 .ft-offices>li{transition-delay:0s!important}
 .lx-hero{padding-bottom:clamp(32px,4vh,56px)}
 @media (min-width:720px){.lx-hero{padding-top:clamp(120px,14vh,170px)}.lx-block{margin-top:clamp(40px,6vh,72px)}}
+.lx-where span{white-space:nowrap}
+.lx-rsteps button{opacity:.72}
+.lx-more p:last-child{margin-top:var(--s-6)}
+.lx-bleed figcaption{position:absolute;right:16px;bottom:12px;font-size:.8125rem;color:rgba(255,255,255,.8);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media (max-width:719px){.lx-bleed figcaption{bottom:auto;top:calc(min(58vh,480px) - 110px)}}
