@@ -624,3 +624,14 @@ main [class^="lx-"] h3{letter-spacing:-.012em!important}
 .lx-cutwrap.has-3d .lx-tabs .lx-sc[aria-pressed="true"]{border-top-color:#5aa9ec!important}
 .lx-cutwrap.has-3d .lx-key .k-pod::before{background:#9fb2c6;border-color:#cfd9e3}
 .lx-cutwrap.has-3d .lx-key .k-ours::before{background:#2f86d6;border-color:#7cc4ff}
+/* round 16 */
+.lx-lessons{background:linear-gradient(rgba(143,201,245,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(143,201,245,.035) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(120% 90% at 50% 20%,#123d66 0%,#0d2b4a 55%,#081d33 100%)!important}
+.cf h2{font-size:var(--fs-h2)!important;line-height:1.05!important;max-width:none!important}
+.cf-side>*{max-width:none}
+@media (min-width:600px) and (max-width:959px){.lx-prog-grid{grid-template-columns:1fr!important}.lx-shot-now{position:relative!important;top:auto!important}.lx-shot-now img{aspect-ratio:16/9;object-fit:cover}}
+@media (max-width:1023px){#lx-scope-h .ln{display:inline}}
+@media (max-width:759px){.lx-btags .lx-tag{transition:none}}
+@media (max-width:599px){.lx-hero .lx-h1{font-size:2.5rem}.lx-bleed{height:min(50vh,400px)}}
+.lx-press-side .lx-iso{display:none!important}
+.lx-room{padding-top:10px!important;padding-bottom:10px!important}
+.lx-note:empty{display:none}
