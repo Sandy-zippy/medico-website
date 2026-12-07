@@ -133,7 +133,10 @@ def rooms(s):
 
 COLLAGE = [('Pulse Medical Clinic', 'Surrey, BC', 'Axis Primary Care', 'Surrey, BC', 'img/2021/09/Axis_care_clinic_03-1'),
            ('Optima Pharmacy', 'Surrey, BC, 1,450 sq ft', 'Mishe Optometry', 'Surrey, BC', 'img/2023/05/mishe-optometry-30'),
-           ('Coquitlam Animal Hospital - Coquitlam', 'Coquitlam, BC, 3,229 sq ft', 'Legend Physiotherapy and Wellness', 'Surrey, BC', 'img/2022/08/legend-physiotherapy-02')]
+           ('Coquitlam Animal Hospital - Coquitlam', 'Coquitlam, BC, 3,229 sq ft', 'Legend Physiotherapy and Wellness', 'Surrey, BC', 'img/2022/08/legend-physiotherapy-02'),
+           # Dal 5 Dec: no coffee bar next to pharmacy, no Smile Plus front desk -> Dal's own picks for these two types
+           ('Meadowcure Pharmacy + Coffee', 'Victoria, BC, 2,854 sq ft', 'Coastal Care Pharmacy', 'Surrey, BC', 'img/2021/09/Coastal_care_pharmacy_06-1'),
+           ('Smile Plus Dentistry', 'Surrey, BC, 2,840 sq ft', 'Chilliwack Dental', 'Chilliwack, BC', 'img/2021/09/sd_3')]
 def collage(s):
     for old, oplace, new, place, photo in COLLAGE:
         def fix(m):
@@ -508,6 +511,9 @@ for path in sorted(glob.glob('**/*.html', recursive=True)):
     if path == 'index.html': s = find_a_clinic(s); s = rooms(s)
     if path == LAB: s = sub(s, 'lab.css?v=1"', 'lab.css?v=3"', 'lab page: css version')
     if 'tn-card' in s: s = collage(s)
+    if path == 'index.html':  # Dal 5 Dec: Smile Plus front desk out of every home photo -> Chilliwack Dental exam room
+        s = sub(s, r'<picture(?:(?!</picture>).)*WhatsApp-Image-2026-03-01-at-01\.06\.21-1.*?</picture>',
+                lambda m: repic(m.group(0), 'img/2021/09/sd_3'), 'home: Smile Plus front desk thumbs out', regex=True, flags=re.S)
     if path == 'marketing/index.html': s = marketing(s)
     if path == 'telehealth-equipment-integration/index.html': s = telehealth(s)
     if path == 'portfolio/index.html': s = projects(s)  # newest first kept (Sandy 7 Dec 13:43Z); only the lab card moves up
@@ -515,6 +521,10 @@ for path in sorted(glob.glob('**/*.html', recursive=True)):
     if path == 'sectors/index.html': s = sectors(s)
     if path == 'testimonials/index.html': s = testimonials_page(s)
     s = offer_words(s)
+    # Dal 5 Dec: the Meadowcure coffee-bar shot (3-1) never stands for a pharmacy; use its pharmacy counter (8-1).
+    # Meadowcure's own project page keeps its full gallery.
+    if path != 'portfolio-2/meadowcure-pharmacy-coffee-victoria-bc/index.html' and '/img/2026/02/Meadowcure-3-1-' in s:
+        s = s.replace('/img/2026/02/Meadowcure-3-1-', '/img/2026/02/Meadowcure-8-1-'); count['Meadowcure coffee shot -> pharmacy counter'] = count.get('Meadowcure coffee shot -> pharmacy counter', 0) + 1
     if s != s0:
         with open(path, 'w', encoding='utf-8') as f: f.write(s)
 
