@@ -23,6 +23,22 @@ function zoom(svg, to, ms = 900) {
   svg._z = requestAnimationFrame(step);
 }
 
+// lazy 3D scenes (labfx.js); each falls back to the drawn SVG when WebGL is missing
+let FX = null;
+const fx = () => (FX = FX || import('./labfx.js?v=1'));
+const fxApi = {};
+function lazy3d(sel, name, wrapSel) {
+  const el = document.querySelector(sel);
+  if (!el) return;
+  once(el, async () => {
+    try {
+      const mod = await fx();
+      const api = mod[name](el, { reduced: RM });
+      if (api) { fxApi[name] = api; el.closest(wrapSel).classList.add('has-3d'); if (fxApi[name + 'Ready']) fxApi[name + 'Ready'](); }
+    } catch (e) { console.warn('3D scene unavailable', e); }
+  }, '0px 0px 30% 0px');
+}
+
 function route() {
   const wrap = document.querySelector('[data-route]');
   if (!wrap) return;
@@ -33,7 +49,10 @@ function route() {
     st = i; wrap.dataset.st = String(i);
     btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     dots.forEach(({ d, e }) => { d.setAttribute('cx', e[i + 1][0]); d.setAttribute('cy', e[i + 1][1]); });
+    if (fxApi.route) fxApi.route.stage(i);
   };
+  fxApi.routeReady = () => { if (RM) fxApi.route.all(); else if (st >= 0) fxApi.route.stage(st); };
+  lazy3d('[data-r3d]', 'route', '.lx-planwrap');
   btns.forEach((b, k) => b.addEventListener('click', () => { if (timer) { clearInterval(timer); timer = null; } set(k); }));
   if (RM) { wrap.dataset.st = 'all'; return; }
   once(wrap, () => { set(0); timer = setInterval(() => set((st + 1) % 3), 4200); }, '0px 0px -30% 0px');
@@ -52,6 +71,7 @@ function scope() {
     btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === k)));
     const b = btns.find((x) => x.dataset.part === k);
     if (desc) desc.innerHTML = b ? `<b>${b.textContent}.</b> ${b.dataset.what}` : intro;
+    if (fxApi.building) { fxApi.building.show(k); return; }
     if (innerWidth < 960) {
       if (!k) { zoom(svg, [0, 0, 1200, 540]); return; }
       const bb = svg.querySelector(`.ours[data-part="${k}"]`).getBBox();
@@ -68,6 +88,7 @@ function scope() {
     }
   };
   const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+  lazy3d('[data-b3d]', 'building', '.lx-cutwrap');
   btns.forEach((b) => {
     b.addEventListener('click', () => { stop(); pinned = pinned === b.dataset.part ? null : b.dataset.part; show(pinned); });
     b.addEventListener('mouseenter', () => { stop(); show(b.dataset.part); });
@@ -84,6 +105,14 @@ function scope() {
 function split() {
   const el = document.querySelector('[data-split]');
   if (el) once(el, () => el.classList.add('in'), '0px 0px -25% 0px');
+  document.querySelectorAll('[data-fxin]').forEach((f) => once(f, () => {
+    f.classList.add('in');
+    const n = f.querySelector('[data-to]');
+    if (!n) return;
+    const to = +n.dataset.to, t0 = performance.now();
+    const step = (now) => { const k = RM ? 1 : Math.min(1, (now - t0 - 300) / 1400); n.textContent = (Math.max(0, k) * to).toFixed(1); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, '0px 0px -25% 0px'));
 }
 
 function model() {
@@ -101,7 +130,7 @@ function model() {
   rooms.forEach((b) => b.addEventListener('click', () => select(b.dataset.room)));
   once(stage, async () => {
     try {
-      const mod = await import('./lab3d.js?v=1');
+      const mod = await import('./lab3d.js?v=2');
       api = await mod.start(stage, { reduced: RM, onPick: select });
     } catch (e) { console.warn('3D model unavailable', e); }
   }, '0px 0px 25% 0px');
