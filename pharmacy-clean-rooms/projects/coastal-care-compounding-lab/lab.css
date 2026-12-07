@@ -745,8 +745,6 @@ main .lx-pin .lx-again-copy h2{color:#fff}
 .lx-pin-scope .lx-beats li{padding-top:5px;padding-bottom:5px}
 /* vary the rhythm: route scene puts the model first */
 @media (min-width:960px){
- .lx-pin-route .lx-pin-in{grid-template-columns:minmax(0,1.5fr) minmax(0,.78fr)}
- .lx-pin-route .lx-pin-copy{order:2}
  .lx-pin-again .lx-again-in{grid-template-columns:auto auto;justify-content:center;gap:clamp(40px,6vw,96px)}
  .lx-pin-again h2{font-size:clamp(2.5rem,4.4vw,4rem);max-width:10ch}
 }
@@ -766,3 +764,7 @@ main .lx-pin .lx-again-copy h2{color:#fff}
 .lx-pkg-k{display:none!important}
 .lx-bleed img{object-position:60% 12%!important}
 .lx-bleed img{object-position:40% 30%!important}@media (max-width:599px){.lx-bleed img{object-position:35% 35%!important}}
+
+/* Footer offices: no slide-in offset, so the 2x2 grid lines up even while it fades in */
+.ft-offices li{transform:none!important}
+@media (min-width:760px){.ft-offices li:nth-child(odd){padding-left:0!important;border-left:0!important}}
