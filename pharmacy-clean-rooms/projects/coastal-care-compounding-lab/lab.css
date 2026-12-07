@@ -659,3 +659,7 @@ main [id]{scroll-margin-top:110px}
 .lx-bleed img{object-position:82% 35%}
 .lx-twohead,.lx-scope-head{align-items:start!important}
 @media (min-width:1200px){.lx-lessons .lx-lesson>.lx-shrink,.lx-lessons .lx-lesson>.lx-sched{justify-content:center!important}}
+.lx-cap{margin-top:10px;font-size:.875rem;color:var(--muted)}
+.lx-again-pair figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.lx-rsteps button:not([aria-pressed="true"]) *{color:#475569}
+.lx-shot{position:relative}.lx-shot .lx-cap{position:absolute;left:14px;bottom:14px;right:auto;margin:0;padding:6px 12px;border-radius:999px;background:rgba(8,29,51,.78);color:#fff;font:600 .8125rem/1.2 var(--display);backdrop-filter:blur(6px);z-index:2}
