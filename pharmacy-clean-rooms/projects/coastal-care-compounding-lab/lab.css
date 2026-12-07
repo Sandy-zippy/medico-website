@@ -735,3 +735,34 @@ main .lx-pin .lx-again-copy h2{color:#fff}
 .lx-pin .lx-stage.is-3d,.lx-pin .lx-cutwrap.has-3d,.lx-pin .lx-planwrap.has-3d{background:transparent!important;box-shadow:none!important}
 @media (max-width:959px){main .lx-pin .lx-key,main .lx-pin .lx-note{display:none}}
 .lx-pin .lx-cutwrap .lx-cutscroll,.lx-pin .lx-cutwrap.has-3d .lx-cutscroll{aspect-ratio:auto!important;width:100%;height:100%}
+
+/* round 21: judge fixes */
+.lx-now .lx-shot-now{position:relative!important;top:auto!important}
+.lx-now .lx-prog-grid{align-items:center!important}
+.lx-now{padding-bottom:clamp(56px,7vw,104px)!important;overflow:hidden}
+/* inactive steps show their title only */
+.lx-beats li:not(.on) span{display:none}
+.lx-pin-scope .lx-beats li{padding-top:5px;padding-bottom:5px}
+/* vary the rhythm: route scene puts the model first */
+@media (min-width:960px){
+ .lx-pin-route .lx-pin-in{grid-template-columns:minmax(0,1.5fr) minmax(0,.78fr)}
+ .lx-pin-route .lx-pin-copy{order:2}
+ .lx-pin-again .lx-again-in{grid-template-columns:auto auto;justify-content:center;gap:clamp(40px,6vw,96px)}
+ .lx-pin-again h2{font-size:clamp(2.5rem,4.4vw,4rem);max-width:10ch}
+}
+/* tablet: its own scale */
+@media (min-width:600px) and (max-width:959px){
+ .lx-pin-in{padding:110px 40px 32px;gap:20px}
+ main .lx-pin h2,main .lx-pin-scope h2{font-size:2.5rem;max-width:16ch}
+ .lx-beats b{font-size:1.5rem}.lx-beats span{font-size:1.0625rem}
+}
+/* phone and tablet: model sits right under the copy, sized to what is left of the screen */
+@media (max-width:959px){
+ main .lx-pin .lx-key,main .lx-pin .lx-note{display:none!important}
+ .lx-pin-in{grid-template-rows:auto 1fr;align-content:stretch}
+ .lx-pin .lx-stage,.lx-pin .lx-planwrap,.lx-pin .lx-cutwrap{height:auto;min-height:0;max-height:100%;align-self:stretch}
+}
+/* lessons: diagram labels only, no lists */
+.lx-pkg-k{display:none!important}
+.lx-bleed img{object-position:60% 12%!important}
+.lx-bleed img{object-position:40% 30%!important}@media (max-width:599px){.lx-bleed img{object-position:35% 35%!important}}

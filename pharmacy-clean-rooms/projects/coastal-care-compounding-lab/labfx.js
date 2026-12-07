@@ -188,7 +188,8 @@ export function route(stage, { reduced = false } = {}) {
     if (s.started && intro < 1) { if (i0 === null) i0 = now; intro = Math.min(1, (now - i0) / 1800); }
     const k = ease(intro);
     const sway = reduced ? 0 : Math.sin(now / 2600) * 0.05;
-    s.place(s.theta * k + (1 - k) * (s.theta - 0.5) + s.dTheta + sway, 0.2 + (s.phi - 0.2) * k + s.dPhi, s.fit);
+    const dl = ext !== null ? ext : 1;
+    s.place(s.theta * k + (1 - k) * (s.theta - 0.5) + s.dTheta + sway + (ext !== null ? (dl - 0.5) * 0.7 : 0), 0.2 + (s.phi - 0.2) * k + s.dPhi - (ext !== null ? (1 - dl) * 0.35 : 0), s.fit * (ext !== null ? 1.15 - 0.15 * dl : 1));
     // walker progress
     let p = 1;
     if (ext !== null && st < 3) { st = Math.min(2, Math.floor(ext * 3)); p = Math.max(0, Math.min(1, (ext * 3 - st) * 1.3)); }
@@ -362,7 +363,7 @@ export function building(stage, { reduced = false } = {}) {
     const t = close ? tags.find((x) => x.k === sel).c : s.target;
     tg.lerp(t, 0.08); zoomK += ((close ? 1 : 0) - zoomK) * 0.08;
     const sway = reduced ? 0 : Math.sin(now / 3000) * 0.06;
-    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4, s.phi + s.dPhi, s.fit * (ext !== null ? 1.05 : 1) * (1 - 0.22 * zoomK), tg);
+    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4 + (ext !== null ? (0.5 - ext) * 0.7 : 0), s.phi + s.dPhi + (ext !== null ? (0.5 - ext) * 0.25 : 0), s.fit * (ext !== null ? 1.3 - 0.25 * ext : 1) * (1 - 0.22 * zoomK), tg);
     return intro < 1 || Math.abs(pull[sel] - 1) > 0.01 || !!sel;
   };
   tg.copy(s.target);
