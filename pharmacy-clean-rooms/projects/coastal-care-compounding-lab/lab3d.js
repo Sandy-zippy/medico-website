@@ -76,16 +76,27 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
   const edgeGeo = new THREE.EdgesGeometry(unit);
   const meshes = [];
   const mats = {};
-  PARTS.forEach(([id, x1, y1, x2, y2]) => {
+  // room 6 is one L-shaped room on M150: draw it as one solid, not two boxes
+  const g6 = GAP / 2, L6 = [[178, 403], [362, 403], [362, 612], [510, 612], [510, 830], [178, 830]];
+  const sh = new THREE.Shape(L6.map(([x, y]) => new THREE.Vector2(X(x) + (x === 178 ? g6 : -g6), -(Z(y) + (y === 403 || y === 612 ? g6 : -g6)))));
+  const lGeo = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }); lGeo.rotateX(-Math.PI / 2);
+  PARTS.forEach(([id, x1, y1, x2, y2], idx) => {
     const mat = mats[id] || (mats[id] = new THREE.MeshStandardMaterial({ color: colour(PA[id]), roughness: 0.55, metalness: 0.02 }));
-    const m = new THREE.Mesh(unit, mat);
+    if (id === '6' && idx > 0) return;
+    const isL = id === '6';
+    const m = new THREE.Mesh(isL ? lGeo : unit, mat);
+    if (isL) { m.position.set(0, BASE, 0); m.castShadow = m.receiveShadow = true; m.userData.id = id;
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(lGeo), new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9 })));
+      scene.add(m); meshes.push(m); return; }
     m.scale.set(X(x2) - X(x1) - GAP, 1, Z(y2) - Z(y1) - GAP);
     m.position.set((X(x1) + X(x2)) / 2, BASE, (Z(y1) + Z(y2)) / 2);
     m.castShadow = m.receiveShadow = true; m.userData.id = id;
     m.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: PA[id] > 0 ? 0.9 : 0.35 })));
     scene.add(m); meshes.push(m);
   });
-  const top = (id, e) => (id === 'out' ? 0 : PA[id] * K * e);
+  let ext = null;                                   // scroll progress when the section is pinned (0..1)
+  const cl = (v) => Math.max(0, Math.min(1, v));
+  const top = (id, e) => (id === 'out' ? 0 : PA[id] * K * (ext === null ? e : ease(cl(PA[id] > 0 ? ext * 3.2 : ext * 3 - 1.05))));
 
   // tags
   const tags = {};
@@ -146,7 +157,7 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
 
   // state
   let e = reduced ? 1 : 0, t0 = null, started = reduced, visible = false, sel = null, hover = null;
-  let drag = null, dTheta = 0, dPhi = 0;
+  let dTheta = 0; const dPhi = 0;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function pick(ev) {
     const r = canvas.getBoundingClientRect();
@@ -155,22 +166,18 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
     const hit = ray.intersectObjects(meshes, false)[0];
     return hit ? hit.object.userData.id : null;
   }
-  canvas.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, th: dTheta, ph: dPhi, moved: false }; canvas.setPointerCapture(ev.pointerId); });
-  canvas.addEventListener('pointermove', (ev) => {
-    if (drag) {
-      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
-      dTheta = Math.max(-0.75, Math.min(0.75, drag.th - dx * 0.006));
-      if (ev.pointerType === 'mouse') dPhi = Math.max(-0.35, Math.min(0.25, drag.ph - dy * 0.004));
-      canvas.style.cursor = 'grabbing';
-    } else { hover = pick(ev); canvas.style.cursor = hover ? 'pointer' : 'grab'; }
-  });
-  const end = (ev) => {
-    if (drag && !drag.moved) { const id = pick(ev); if (id) onPick(id); }
-    drag = null; canvas.style.cursor = 'grab';
+  // no drag (site rule): tap picks a room, and the model turns as the page scrolls past it
+  canvas.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse') return; hover = pick(ev); canvas.style.cursor = hover ? 'pointer' : 'default'; });
+  canvas.addEventListener('click', (ev) => { const id = pick(ev); if (id) onPick(id); });
+  const scrollTurn = () => {
+    if (reduced || ext !== null) return;
+    const r = stage.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));   // 0 entering, 1 leaving
+    dTheta = (p - 0.5) * 0.9;
+    if (visible) loop();
   };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', () => { drag = null; });
+  addEventListener('scroll', scrollTurn, { passive: true });
+  scrollTurn();
   canvas.addEventListener('pointerleave', () => { hover = null; });
 
   function select(id) {
@@ -194,7 +201,7 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
     if (started && e < 1) { if (t0 === null) t0 = now; e = Math.min(1, (now - t0) / 2600); }
     const k = ease(e);
     meshes.forEach((m) => { const tp = top(m.userData.id, k); m.scale.y = tp - BASE; });
-    const sway = reduced || drag ? 0 : Math.sin(now / 2200) * 0.035 * k;
+    const sway = reduced ? 0 : Math.sin(now / 2200) * 0.035 * k;
     place(theta1 * k + dTheta + sway, 0.12 + (phi1 - 0.12) * k + dPhi, fit);
     // particles
     const show = !reduced && k > 0.85;
@@ -215,21 +222,23 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
       v3.set(t.x, top(id, k) + 0.4, t.z).project(camera);
       return { t, x: ((v3.x + 1) / 2) * w, y: ((1 - v3.y) / 2) * h, w: t.el.offsetWidth || 60, h: (t.el.firstChild.offsetHeight || 24) + 2 };
     });
-    for (let it = 0; it < 8; it++) {               // push overlapping tags apart
+    for (let it = 0; it < 24; it++) {               // push overlapping tags apart
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
         const a = L[i], b = L[j];
         const ox = (a.w + b.w) / 2 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
-        if (ox > 0 && oy > 0) { const d = oy / 2 + 0.5, s = a.y <= b.y ? 1 : -1; a.y -= d * s; b.y += d * s; }
+        if (ox > 0 && oy > 0) { const d = oy / 2 + 2, s = a.y <= b.y ? 1 : -1; a.y -= d * s; b.y += d * s; }
       }
     }
-    const few = w < 600; const keep = new Set(['3', '1', '5', sel]);
-    L.forEach((l) => { l.t.el.style.opacity = few && !keep.has(l.t.id) ? '0' : ''; });
-    L.forEach((l) => { l.t.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, -100%)`; });
+        L.forEach((l) => { l.t.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, -100%)`; });
     if (visible && !document.hidden && (e < 1 || !reduced)) loop();
   }
   function loop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) loop(); });
   canvas.addEventListener('pointermove', () => reduced && loop());
   loop();
-  return { select: (id) => { select(id); loop(); } };
+  return {
+    select: (id) => { select(id); loop(); },
+    scrub: (p) => { ext = reduced ? 1 : p; e = 1; started = true; dTheta = reduced ? 0 : (p - 0.5) * 0.45; tagsEl.classList.remove('pre');
+      Object.entries(tags).forEach(([k, t]) => t.el.classList.toggle('dim', ext < (PA[k] > 0 ? 0.12 : 0.55))); loop(); },
+  };
 }
