@@ -284,3 +284,52 @@ html.svh-foot-on .nav-btn{opacity:0;visibility:hidden;pointer-events:none}
  .sx-ph picture,.sx-ph img{display:block;width:100%;height:100%;object-fit:cover}
 }
 html body .phead.svh .ph-pic img{height:100%!important;margin-top:0!important}
+
+/* phone menu = desktop header (Sandy 7 Dec 19:20Z) */
+html body #nav-sheet.sheet ul.sh-main{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+html body #nav-sheet.sheet ul.sh-main>li{display:block;border-bottom:1px solid var(--line);padding:0}
+html body #nav-sheet.sheet ul.sh-main a.sh-top{display:flex;align-items:center;min-height:56px;padding:0 4px;border:0;font:650 1.25rem/1.1 var(--display);letter-spacing:-.01em;color:var(--ink)}
+html body #nav-sheet.sheet ul.sh-main .sh-sub{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px 14px}
+html body #nav-sheet.sheet ul.sh-main .sh-sub a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-full);font:550 .875rem/1 var(--text);color:var(--ink);background:var(--mist)}
+
+/* Clinics we built on the light ground (Sandy 7 Dec 19:20Z) */
+html body section.rooms.tone-light{background:#fff}
+html body section.rooms.tone-light .rm-count b,html body section.rooms.tone-light .rm-bar b{color:var(--fg);background:var(--accent)}
+html body section.rooms.tone-light .rm-count b{background:none}
+html body section.rooms.tone-light .rm-th img{box-shadow:0 18px 40px -18px rgb(13 27 46 / .35)}
+html body section.rooms.tone-light .rm-img:after{display:none}
+html body section.rooms.tone-light .rm-cap,html body section.rooms.tone-light .rm-cap .rm-meta{color:#fff}
+html body section.rooms.tone-light .rm-cap .rm-meta{opacity:.88}
+/* review 3 (Sandy 7 Dec 19:20Z): Dal-approved copy, designed sections */
+.sv .sv-lead2{font-size:1.0625rem;line-height:1.6;color:var(--fg-2);margin:var(--s-4) 0 0;padding-left:16px;border-left:3px solid var(--accent)}
+.sv .ct-lead{font-size:1.125rem;line-height:1.55;color:rgb(255 255 255 / .78);margin:14px 0 0;max-width:46ch}
+.sv .ct-band{text-align:center;display:flex;flex-direction:column;align-items:center;padding:var(--s-6) 0}
+.sv .ct-band h2{max-width:20ch;margin-inline:auto}
+.sv .ct-band .ct-lead{margin-inline:auto}
+.sv-ends{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;counter-reset:none}
+.sv-ends:before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgb(26 115 187 / .22)}
+.sv-ends>li{position:relative;display:flex;flex-direction:column;gap:14px;padding-right:16px}
+.sv-ends .sv-en{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--accent);font:600 .9375rem/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.sv-ends>li:last-child .sv-en{background:var(--accent);color:#fff}
+.sv-ends b{font:650 1.0625rem/1.25 var(--display);letter-spacing:-.01em;color:var(--fg)}
+.sv .sv-after{margin:var(--s-7) 0 0;font-size:1.125rem;color:var(--fg-2)}
+@media (max-width:959px){.sv-ends{grid-template-columns:minmax(0,1fr);gap:0}.sv-ends:before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}
+ .sv-ends>li{flex-direction:row;align-items:center;gap:16px;padding:0 0 14px}.sv-ends>li:last-child{padding-bottom:0}}
+.sv:not([data-dark]) .sv-lead2,.sv:not([data-dark]) .sv-after{color:#2d3846}
+.sv:not([data-dark]) .sv-ends b{color:#0d1b2e}
+/* handover checklist sheet (replaces the step line; gate no-straight-line-step-path) */
+.ho-sheet{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -30px rgb(13 27 46 / .35);padding:28px 28px 22px;max-width:520px}
+.ho-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #0d1b2e;padding-bottom:12px;margin-bottom:6px}
+.ho-t{font:400 1rem/1 Michroma,var(--display);letter-spacing:.04em;color:#0d1b2e;text-transform:uppercase}
+.ho-s{font:500 .8125rem/1 var(--text);color:#5d6877}
+.ho-list{list-style:none;margin:0;padding:0}
+.ho-list li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed #d5dde6}
+.ho-list b{font:600 1.0625rem/1.25 var(--display);color:#0d1b2e;letter-spacing:-.01em}
+.ho-list i{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid #1a73bb;position:relative;background:#fff;transition:background .3s ease var(--d)}
+.ho-list i:after{content:"";position:absolute;left:6px;top:2px;width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .25s ease var(--d)}
+.js .ho-sheet:not(.in) .ho-list i{background:#fff}
+.ho-sheet.in .ho-list i,html:not(.js) .ho-list i{background:#1a73bb}
+.ho-sheet.in .ho-list i:after,html:not(.js) .ho-list i:after{transform:rotate(45deg) scale(1)}
+.ho-sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.ho-sign span{border-top:1px solid #9aa6b4;padding-top:8px;font:500 .8125rem/1 var(--text);color:#5d6877}
+@media (prefers-reduced-motion:reduce){.ho-list i,.ho-list i:after{transition:none}}

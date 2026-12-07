@@ -55,21 +55,30 @@ def rv(tag='div'):  # reveal marker
 # ---------------------------------------------------------------- 1. phone menu
 SC = 'data-astro-cid-dmqpwcec'
 def menu(s):
+    # Sandy 7 Dec 19:20Z: phone menu = the desktop header (Construction, Design, Labs & Clean Rooms, More Services, Projects, About)
     m = re.search(r'(<div class="sheet glass" id="nav-sheet" hidden ' + SC + r'>).*?(</div> </header>)', s, re.S)
-    if not m or 'class="sh-svc"' in m.group(0): return s
-    def a(href, label, small=''):
-        sm = f'<small>{small}</small>' if small else ''
-        return f'<li {SC}><a href="{B}/{href}/" {SC}>{label}{sm}</a></li>'
-    svc = [('construction', 'Construction', 'Build-out, trades'), ('design', 'Design', 'Plans, permits, 3D'),
-           ('pharmacy-clean-rooms', 'Labs &amp; Clean Rooms', 'Compounding, Z8000'), ('millwork', 'Millwork', 'Desks, cabinets'),
-           ('maintenance', 'Maintenance', 'After you open'), ('marketing', 'Marketing', 'Fill the schedule')]
-    inner = (f' <p class="sh-k" {SC}>Services</p> <ul class="sh-svc" {SC}>' + ''.join(a(*x) for x in svc) + '</ul>'
-             f' <p class="sh-k" {SC}>Company</p> <ul class="sh-co" {SC}>' + a('portfolio', 'Projects') + a('about-us', 'About') + a('blog', 'Blog') + '</ul>'
+    if not m or 'class="sh-main"' in m.group(0): return s
+    def sm(href, label): return f'<a href="{B}/{href}/" {SC}>{label}</a>'
+    def row(href, label, subs=()):
+        sub = (f'<span class="sh-sub" {SC}>' + ''.join(sm(*x) for x in subs) + '</span>') if subs else ''
+        return f'<li {SC}><a class="sh-top" href="{B}/{href}/" {SC}>{label}</a>{sub}</li>'
+    inner = (f' <ul class="sh-main" {SC}>' + row('construction', 'Construction') + row('design', 'Design')
+             + row('pharmacy-clean-rooms', 'Labs &amp; Clean Rooms', [('pharmacy-clean-rooms', 'Pharmacy Clean Rooms'), ('pharmacy-clean-rooms/projects/coastal-care-compounding-lab', 'Compounding Lab'), ('csa-z8000-standard', 'CSA Z8000')])
+             + row('services', 'More Services', [('millwork', 'Millwork'), ('marketing', 'Marketing'), ('maintenance', 'Maintenance')])
+             + row('portfolio', 'Projects') + row('about-us', 'About') + '</ul>'
              f' <div class="sh-cta" {SC}><a class="btn btn-primary" href="{B}/contact-us/" {SC}>Check My Unit</a>'
              f' <a class="sheet-phone" href="{B}/contact-us/" {SC}>Contact Us</a></div> ')
     t = s[:m.start()] + m.group(1) + inner + m.group(2) + s[m.end():]
-    count['phone menu grouped'] = count.get('phone menu grouped', 0) + 1
+    count['phone menu = desktop header'] = count.get('phone menu = desktop header', 0) + 1
     return t
+
+
+# ---------------------------------------------------------------- Clinics we built on light (Sandy 7 Dec 19:20Z: why black?)
+def rooms_light(s):
+    old = '<section class="rooms" data-dark data-rooms'
+    if old not in s: return s
+    count['home: Clinics we built on light'] = 1
+    return s.replace(old, '<section class="rooms tone-light" data-rooms', 1)
 
 # ---------------------------------------------------------------- 2. home walk section out
 def nowalk(s):
@@ -84,9 +93,9 @@ def footer(s):
                r'\1', 'footer: Marketing once', regex=True, flags=re.S, n=1)
 
 def css(s):
-    if 'mobile-fixes.css?v=4' in s: return s
-    if 'mobile-fixes.css' in s: return re.sub(r'mobile-fixes\.css\?v=\d+', 'mobile-fixes.css?v=4', s)
-    return sub(s, r'(<link rel="stylesheet" href="' + B + r'/dal-fixes\.css\?v=\d+">)', r'\1<link rel="stylesheet" href="' + B + '/mobile-fixes.css?v=4">', 'css linked', regex=True, n=1)
+    if 'mobile-fixes.css?v=5' in s: return s
+    if 'mobile-fixes.css' in s: return re.sub(r'mobile-fixes\.css\?v=\d+', 'mobile-fixes.css?v=5', s)
+    return sub(s, r'(<link rel="stylesheet" href="' + B + r'/dal-fixes\.css\?v=\d+">)', r'\1<link rel="stylesheet" href="' + B + '/mobile-fixes.css?v=5">', 'css linked', regex=True, n=1)
 
 RVJS = ('<script>(()=>{const e=[...document.querySelectorAll(".sv [data-rv]")];if(!("IntersectionObserver"in window)){e.forEach(x=>x.classList.add("in"));return}'
         'const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}}),{rootMargin:"0px 0px -10% 0px"});e.forEach(x=>o.observe(x))})();</script>')
@@ -97,12 +106,12 @@ def head(k, h, p='', cls=''):
     return f'<div class="sv-head {cls}" data-rv><span class="sv-k">{k}</span><h2>{h}</h2>{pp}</div>'
 
 def stages(cols, items):
-    lis = ''.join(f'<li data-rv><div class="sv-ph">{pic(ph, alt, "(min-width: 960px) 40vw, (min-width: 600px) 34vw, 100vw")}</div><h3>{t}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul></li>'
+    lis = ''.join(f'<li data-rv><div class="sv-ph">{pic(ph, alt, "(min-width: 960px) 50vw, (min-width: 600px) 34vw, 160vw")}</div><h3>{t}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul></li>'
                   for t, ph, alt, xs in items)
     return f'<ol class="sv-stages" style="--cols:{cols}">{lis}</ol>'
 
 def cards(items, cls=''):
-    sz = '(min-width: 960px) 26vw, (min-width: 600px) 50vw, 50vw' if 'four' in cls else '(min-width: 960px) 34vw, 50vw'
+    sz = '(min-width: 960px) 26vw, (min-width: 600px) 50vw, 50vw' if 'four' in cls else '(min-width: 960px) 34vw, (min-width: 600px) 50vw, 130vw'
     out = []
     for it in items:
         t, p = it[0], it[1]
@@ -154,7 +163,7 @@ def plan_checks(items):
     return f'<div class="pc" data-rv><div class="pc-plan">{svg}</div><ol class="pc-list">{lis}</ol></div>'
 
 def contract():
-    return ('<div class="ct"><div class="ct-copy" data-rv><span class="sv-k">One contract</span><h2>One fixed price, agreed before the first wall goes up.</h2>'
+    return ('<div class="ct"><div class="ct-copy" data-rv><span class="sv-k">One contract</span><h2>One fixed-price contract.</h2><p class="ct-lead">The price is agreed before the first wall goes up.</p>'
             '<ul class="ct-facts"><li><b>CCDC 2</b><span>The standard Canadian contract for a fixed-price build</span></li>'
             '<li><b>One number</b><span>Scope changes are priced and approved by you first</span></li>'
             '<li><b>Every trade</b><span>Hired, scheduled and managed by us</span></li></ul></div>'
@@ -165,69 +174,49 @@ def contract():
 def tiles(items):
     return '<ul class="sv-cards keep2 plain tl">' + ''.join(f'<li data-rv><div class="sv-ph">{pic(ph, alt, "(min-width: 960px) 34vw, 50vw")}</div><h3>{t}</h3></li>' for t, ph, alt in items) + '</ul>'
 
+def ends(items):
+    """The handover checklist itself: a signed-off sheet, rows ticked as you scroll in."""
+    rows = ''.join(f'<li style="--d:{.25 + i * .18:.2f}s"><i aria-hidden="true"></i><b>{t}</b></li>' for i, t in enumerate(items))
+    sheet = (f'<div class="ho-sheet" data-rv><div class="ho-top"><span class="ho-t">Handover checklist</span><span class="ho-s">Your clinic</span></div>'
+             f'<ul class="ho-list">{rows}</ul><div class="ho-sign"><span>Owner</span><span>Medico</span></div></div>')
+    return split(sheet, 'img/2026/05/Woodland-veterinary-19', 'Staff room at Woodland Veterinary Clinic, Vancouver', 'Woodland Veterinary Clinic, Vancouver')
+
 def construction():
-    a = section(head('Before you sign', 'Three things stop clinic builds. We check them on the walk.')
-                + plan_checks([('Space lost to code', 'Corridors, exits and an accessible washroom take real square footage.'),
-                               ('Zoning', 'Some units need a development permit before a clinic can open.'),
-                               ('Building services', 'Plumbing, electrical and mechanical capacity, priced up front.')]), 'mist')
-    b = section(contract(), 'night')
-    c = section(head('How a build runs', 'From bare concrete to the day your team moves in.')
-                + scene([('Demolition and framing', 'The old fit-out comes out and your rooms go up, to the drawings you signed off.',
-                          ['Demo and build-out', 'Framing', 'Sub-trades', 'Site supervision'], 'img/2026/12/coastal-care-lab/site-08', 'Coastal Care lab, Surrey, mid-build', 'Coastal Care Compounding Lab, Surrey'),
-                         ('Services and finishes', 'Plumbing, electrical and mechanical go in, then ceilings, floors and millwork.',
-                          ['Plumbing', 'Electrical', 'Mechanical', 'Millwork'], 'img/2026/12/coastal-care-lab/site-05', 'Coastal Care lab, Surrey, under construction', 'Coastal Care Compounding Lab, Surrey'),
-                         ('Inspections and occupancy', 'We book and attend every inspection, through to final occupancy and your college approvals.',
-                          ['City inspections', 'Deficiency list', 'Occupancy', 'College approvals'], 'img/2026/11/vida/vida-medical-clinic-vancouver-5', 'Reception at Vida Medical Clinic, Vancouver', 'Vida Medical Clinic, Vancouver'),
-                         ('Move-in', 'Your team walks in to a finished clinic. We stay on for anything after.',
-                          ['Handoff', 'Move-in', 'Opening day', 'Maintenance'], 'img/2026/05/Woodland-veterinary-19', 'Staff room at Woodland Veterinary Clinic, Vancouver', 'Woodland Veterinary Clinic, Vancouver')],
-                        'How a build runs'))
-    d = section(head('What the build covers', 'Everything between an empty unit and your first patient.')
-                + tiles([('Demolition and build-out', 'img/2026/12/coastal-care-lab/site-09', 'Coastal Care lab, Surrey, services going in'),
-                         ('Millwork', 'img/2024/03/Mt-Pleasant-Optometry-13-1', 'Reception desk at Mt Pleasant Optometry'),
-                         ('Construction management', 'img/2026/12/coastal-care-lab/site-02', 'Finished corridor at the Coastal Care lab, Surrey'),
-                         ('Sub-trade management', 'img/2023/11/Integra-Eyecare-Centre-10', 'Integra Eyecare Centre'),
-                         ('City inspections', 'img/2021/09/Axis_care_clinic_10', 'Exam room at Axis Primary Care, Surrey'),
-                         ('Signage', 'img/2021/09/Axis_care_clinic_03-1', 'Axis Primary Care reception and sign, Surrey')]), 'mist')
-    f = section(head('Wherever you are', 'You do not need everything figured out to call.') + steps([START, DRAWN, BANK]), 'night')
-    g = section(head('Questions owners ask', 'Straight answers before you commit.')
-                + qa([('Doesn\'t one company for design and build cost more?', 'Usually it costs less. The price is checked against real build costs while the design develops, so there is no redesign when tenders come back.'),
-                      ('How long will my build take?', 'Size, permits and design decide it. Once we have walked the unit, you get a schedule you can plan your opening around.'),
-                      ('Can you build from another firm\'s drawings?', 'Yes. We review them against the unit first and build to tender.'),
-                      ('Who is on my project?', 'Designers, project managers, site supervisors and coordinators, with the architects and engineers your clinic needs.'),
-                      ('Do you build in Alberta?', 'Yes. We have offices in Vancouver, Victoria, Edmonton and Calgary.'),
-                      ('What happens after we open?', 'The same team stays on for repairs and changes. See <a class="link" href="' + B + '/maintenance/">maintenance</a>.')]))
-    return a + b + c + d + f + g
+    # Copy = the 4 Dec construction page Dal approved on 5 Dec ("this is exactly what I wanted"), plus his asks: millwork, one fixed-price contract.
+    a = section(split(head('Why it matters', 'In a clinic, the room has to be right the first time.',
+                           'We build medical, dental, optometry, pharmacy and veterinary clinics in leased units and standalone buildings across BC and Alberta. '
+                           'The same team that plans and designs your clinic runs the build, so the drawings, the budget and the schedule stay in one set of hands.')
+                      + '<p class="sv-lead2">Exam rooms, sinks, sterilization, X-ray shielding and privacy all have to be right the first time, and the city has to sign off before you can see a patient.</p>',
+                      'img/2026/11/vida/vida-medical-clinic-vancouver-corridor-arches', 'Corridor at Vida Medical Clinic, Vancouver', 'Vida Medical Clinic, Vancouver'))
+    b = section(head('What construction covers', 'From an empty shell to finished rooms.')
+                + cards([('Demolition and build-out', 'From an empty shell or an old fit-out to finished rooms: framing, plumbing, electrical, mechanical, ceilings, flooring and finishes.', 'img/2026/12/coastal-care-lab/site-09', 'Coastal Care lab, Surrey, services going in'),
+                         ('Millwork', 'Reception desks, exam room cabinets and storage, drawn with your clinic and installed with the build.', 'img/2024/03/Mt-Pleasant-Optometry-13-1', 'Reception desk at Mt Pleasant Optometry'),
+                         ('Construction management', 'Trades are coordinated early to avoid change orders and schedule delays. You get one schedule and one budget to track.', 'img/2026/12/coastal-care-lab/site-02', 'Finished corridor at the Coastal Care lab, Surrey'),
+                         ('Sub-trade management', 'Every trade we hire has years of healthcare experience and is accredited. We manage them all on site, so you never chase a plumber or an electrician yourself.', 'img/2023/11/Integra-Eyecare-Centre-10', 'Integra Eyecare Centre'),
+                         ('City inspections', 'We book and attend the inspections through the build and through to final occupancy.', 'img/2021/09/Axis_care_clinic_10', 'Exam room at Axis Primary Care, Surrey'),
+                         ('Signage', "Interior and exterior signage for your clinic's brand, installed with the build.", 'img/2021/09/Axis_care_clinic_03-1', 'Axis Primary Care reception and sign, Surrey')]), 'mist')
+    c = section(contract(), 'night')
+    d = section(head('How a build ends', 'Six steps from the last trade to your first patient.')
+                + ends(['Client walk-throughs', 'Deficiency checklist', 'Final city inspections', 'Final occupancy', 'Final college approvals', 'Handoff and move-in'])
+                + '<p class="sv-after" data-rv>After handover, the same team stays on for <a class="link" href="' + B + '/maintenance/">maintenance</a>, and can help you <a class="link" href="' + B + '/marketing/">fill the clinic</a>.</p>')
+    return a + b + c + d
 
 def design():
-    c = section(head('How design runs', 'From a sketch to a room you can walk through.')
-                + scene([('Planning', 'We start with how your day runs: who waits where, and how patients reach the exam room.',
-                          ['Space assessment', 'Zoning check', 'Patient flow', 'Preliminary budget'], 'img/2021/09/planning-side', 'Hand-drawn floor plan on a drafting table', 'Space planning'),
-                         ('3D walk-through', 'You walk the clinic on screen, room by room, before anything is built.',
-                          ['Renderings', 'Virtual walk-through', 'Room sign-off', 'Changes on screen'], 'img/hero/clinic-model', '3D rendering of a clinic reception', 'A 3D rendering, before the build'),
-                         ('Finishes', 'Countertops, flooring, lighting and colours, chosen together on one board.',
-                          ['Finishes', 'Lighting', 'Fixtures', 'Millwork'], 'img/2021/10/interior-design', 'Finishes board with countertop options', 'Finishes board'),
-                         ('Permits, then the build', 'Permit and tender drawings go out, and the same team builds what you approved.',
-                          ['Permit drawings', 'Tender drawings', 'Sub-consultants', 'Approvals'], 'img/2026/11/freya/freya-medical-surrey-1', 'Reception at Freya Medical, Surrey, as built', 'Freya Medical, Surrey, as built')],
-                        'How design runs'), 'mist')
-    b = section('<div class="ct-band" data-rv><span class="sv-k">Design and build, one team</span><h2>What you approve on screen is what gets built.</h2>'
-                '<ul class="ct-facts"><li><b>Priced as it is drawn</b><span>Checked against real build costs as the design develops</span></li>'
-                '<li><b>3D first</b><span>You walk it before construction starts</span></li>'
-                '<li><b>CSA Z8000</b><span>Designed to the Canadian healthcare facility standard</span></li></ul></div>', 'night')
-    d = section(head('What design covers', 'Every drawing your clinic needs, from one desk.')
-                + tiles([('Space planning', 'img/2023/05/mishe-optometry-31', 'Mishe Optometry, Surrey'),
-                         ('Architectural design', 'img/2026/11/vida/vida-medical-clinic-vancouver-3', 'Vida Medical Clinic, Vancouver'),
-                         ('Interior design', 'img/2026/05/Woodland-veterinary-04', 'Woodland Veterinary Clinic, Vancouver'),
-                         ('Engineering', 'img/2023/11/Integra-Eyecare-Centre-31', 'Exam room at Integra Eyecare Centre'),
-                         ('Clinical rooms', 'img/2021/09/sd_3', 'Dental operatory at Chilliwack Dental'),
-                         ('CSA Z8000', 'img/2021/09/Coastal_care_pharmacy_06-1', 'Coastal Care Pharmacy, Surrey')]), 'mist')
-    f = section(head('Wherever you are', 'Start with design, or bring what you have.') + steps([START, DRAWN, BANK]), 'night')
-    g = section(head('Questions owners ask', 'Before the first drawing.')
-                + qa([('Do I need a signed lease before design starts?', 'No, and it is better if you don\'t. We check the unit and sketch a layout before you sign.'),
-                      ('Will I see the clinic before it is built?', 'Yes. We model it in 3D and walk you through it, room by room.'),
-                      ('Do you handle permits?', 'Yes. Permit drawings, approvals and the sub-consultants they need are part of design.'),
-                      ('Can the design be used to get financing?', 'Yes. We prepare the budget and drawings your lender asks for.'),
-                      ('What comes after design?', 'The same team builds it. See <a class="link" href="' + B + '/construction/">construction</a>.')]))
-    return c + b + d + f + g
+    # Copy = the 4 Dec design page Dal approved, plus his 5 Dec planning-to-keys stages and tagline.
+    a = section(head('From first sketch to first patient', 'Every stage of design, in the order it happens.')
+                + stages(3, [('Planning', 'img/2021/09/planning-side', 'Hand-drawn floor plan on a drafting table', ['Market analysis', 'Space planning', 'Zoning and feasibility', 'Preliminary budget']),
+                             ('Design', 'img/hero/clinic-model', '3D rendering of a clinic reception', ['Sketches, plans and renderings', 'Virtual walk-throughs', 'Conceptual and schematic designs', 'Sub-consultant management']),
+                             ('Permits', 'img/2021/10/interior-design', 'Finishes board with countertop options', ['Permit drawings', 'Approvals', 'Tender drawings', 'Then the <a class="link" href="' + B + '/construction/">build</a>'])]), 'mist')
+    b = section(head('What design covers', 'Every drawing your clinic needs, from one team.')
+                + cards([('Planning', 'Site assessments against city requirements, market analysis, zoning and feasibility checks, and a preliminary budget, before design starts.', 'img/2023/05/mishe-optometry-31', 'Mishe Optometry, Surrey'),
+                         ('Space planning', 'A layout built around patient flow, privacy, staff and storage.', 'img/2026/11/vida/vida-medical-clinic-vancouver-3', 'Vida Medical Clinic, Vancouver'),
+                         ('Architectural design', 'Sketches, feasibility, schematics, approvals and tender documents.', 'img/2026/11/freya/freya-medical-surrey-1', 'Reception at Freya Medical, Surrey'),
+                         ('Interior design', 'Permit drawings, 3D renderings, lighting, finishes and fixtures.', 'img/2026/05/Woodland-veterinary-04', 'Woodland Veterinary Clinic, Vancouver'),
+                         ('Engineering', 'Structural, mechanical and electrical work, coordinated with the consultants your clinic needs.', 'img/2023/11/Integra-Eyecare-Centre-31', 'Exam room at Integra Eyecare Centre'),
+                         ('CSA Z8000', 'Designed to the Canadian standard for healthcare facilities. Read our <a class="link" href="' + B + '/csa-z8000-standard/">CSA Z8000 guide</a>.', 'img/2021/09/Coastal_care_pharmacy_06-1', 'Coastal Care Pharmacy, Surrey')]))
+    c = section('<div class="ct-band" data-rv><span class="sv-k">Why design and build together</span><h2>What you approve on screen is what gets built.</h2>'
+                '<p class="ct-lead">When the designer and the builder are the same team, the price is checked against real construction costs as the design develops.</p></div>', 'night')
+    return a + b + c
 
 def millwork():
     a = section(split(
@@ -278,12 +267,13 @@ def maintenance():
 
 
 HEROES = {
-    'construction': ('Clinic construction', 'Open on the day your patients are booked.',
-                     'One team builds your clinic on a fixed-price CCDC 2 contract, from empty unit to occupancy.',
-                     'See how a build runs', [('100+', 'clinics built'), ('CCDC 2', 'fixed-price contract'), ('One team', 'design to occupancy'), ('BC and Alberta', 'four offices')]),
-    'design': ('Clinic design', 'Walk your clinic before a wall goes up.',
-               'Floor plan, 3D walk-through and permit drawings, priced as they are drawn by the team that builds them.',
-               'See how design runs', [('3D', 'walk-through first'), ('Permit', 'and tender drawings'), ('CSA Z8000', 'healthcare standard'), ('Same team', 'designs and builds')]),
+    # Dal 5 Dec 01:57-01:59: "built and managed by the team that created it" ... "this is exactly what I wanted"
+    'construction': ('Clinic construction', 'Built and managed by the team that created it.',
+                     'Medical, dental, optometry, pharmacy and veterinary clinics, built on one fixed-price contract across BC and Alberta.',
+                     'What construction covers', [('100+', 'clinics built'), ('One', 'fixed-price contract'), ('One team', 'design to occupancy'), ('BC and Alberta', 'four offices')]),
+    'design': ('Clinic design', 'Walk through your clinic before it is built.',
+               'We design around how you see patients, then model it in 3D so you can walk it before construction starts.',
+               'From first sketch to first patient', [('3D', 'walk-through first'), ('Permit', 'and tender drawings'), ('CSA Z8000', 'healthcare standard'), ('Same team', 'designs and builds')]),
     'millwork': ('Clinic millwork', 'Desks and cabinets made for clinic work.',
                  'Drawn with your clinic, built in non-porous laminates that stand up to disinfectant, installed by our team.',
                  'See what we build', [('Reception', 'desks'), ('Dispensary', 'and pharmacy'), ('Exam room', 'cabinetry'), ('Non-porous', 'medical finishes')]),
@@ -293,12 +283,16 @@ HEROES = {
 }
 HC = 'data-astro-cid-cjp6lpap'
 def hero_copy(s, name):
-    if 'class="svh-copy"' in s: return s
     k, h, p_, more, facts = HEROES[name]
     copy = (f'<div class="svh-copy"><p class="svh-k">{k}</p><h1 class="ph-h1 svh-h1" {HC}>{h}</h1><p class="svh-sub">{p_}</p>'
             f'<div class="svh-ctas"><a class="btn btn-primary" href="#consult">Book a unit walk-through</a><a class="svh-more" href="#sv-first">{more} <span aria-hidden="true">&darr;</span></a></div></div>'
             '<ul class="svh-facts">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in facts) + '</ul>')
-    s = sub(s, r'<h1 class="ph-h1" ' + HC + r'>[^<]*</h1>', copy, 'service hero copy', regex=True, n=1)
+    if 'class="svh-copy"' in s:
+        m = re.search(r'<div class="svh-copy">.*?</ul>', s, re.S)
+        if m and m.group(0) != copy:
+            s = s[:m.start()] + copy + s[m.end():]; count['service hero copy'] = count.get('service hero copy', 0) + 1
+    else:
+        s = sub(s, r'<h1 class="ph-h1" ' + HC + r'>[^<]*</h1>', copy, 'service hero copy', regex=True, n=1)
     s = s.replace('<header class="phead has-pic" data-dark ' + HC + '>', f'<header class="phead has-pic svh svh-{name}" data-dark ' + HC + '>', 1)
     return s
 
@@ -353,7 +347,7 @@ for path in sorted(glob.glob('**/*.html', recursive=True)):
     with open(path, encoding='utf-8') as f: s0 = f.read()
     s = s0
     s = css(s); s = menu(s); s = footer(s)
-    if path == 'index.html': s = nowalk(s); s = nogroup(s)
+    if path == 'index.html': s = nowalk(s); s = nogroup(s); s = rooms_light(s)
     s = noequip(s); s = nofootz(s)
     name = path.split('/')[0]
     if path == name + '/index.html' and name in PAGES: s = service(s, name)
