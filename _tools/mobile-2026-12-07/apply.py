@@ -36,7 +36,7 @@ def info(base):
     w, h = Image.open(f'{base}-{jw}.jpg').size if Image else (1440, 960)
     return ws, jw, w, h
 
-def pic(base, alt='', sizes='(min-width: 960px) 50vw, 100vw', eager=False):
+def pic(base, alt='', sizes='(min-width: 960px) 50vw, 130vw', eager=False):
     i = info(base)
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     if i is None:  # webp-only photo set (lab site photos)
@@ -222,10 +222,10 @@ def maintenance():
         '<p>A leak under a sink, a door that won\'t close, a new exam room because the practice has grown. You have patients booked, so you need someone who already knows what is behind your walls. After move-in we stay on for ongoing support and maintenance.</p>',
         'img/2022/08/legend-physiotherapy-04', 'Treatment room at Legend Physiotherapy and Wellness, Surrey', 'Legend Physiotherapy and Wellness, Surrey'))
     b = section(head('What we help with', 'Small fixes to the next phase of your clinic.')
-                + cards([('Repairs after opening', 'Deficiencies, wear and the things that break in a busy clinic.'),
-                         ('Changes as you grow', 'New exam rooms, moved walls, extra storage.'),
-                         ('Small renovations', 'Refreshes to finishes, millwork and lighting.'),
-                         ('Trades and permits', 'We coordinate the trades and any city requirements the work needs.')], 'two plain'), 'mist')
+                + cards([('Repairs after opening', 'Deficiencies, wear and the things that break in a busy clinic.', 'img/2021/09/Axis_care_clinic_10', 'Exam room at Axis Primary Care, Surrey'),
+                         ('Changes as you grow', 'New exam rooms, moved walls, extra storage.', 'img/2023/11/Integra-Eyecare-Centre-31', 'Exam room at Integra Eyecare Centre'),
+                         ('Small renovations', 'Refreshes to finishes, millwork and lighting.', 'img/2024/04/White-Rock-Optometry-02', 'Reception at White Rock Optometry'),
+                         ('Trades and permits', 'We coordinate the trades and any city requirements the work needs.', 'img/2026/12/coastal-care-lab/site-09', 'Trades at work on the Coastal Care lab, Surrey')], 'four keep2'), 'mist')
     c = section(head('Why the same team', 'We already have your drawings.')
                 + steps([('We know the building', 'Our drawings show what is behind every wall, so repairs start with answers, not exploratory holes.', ''),
                          ('We know the trades', 'The trades who built your clinic know its systems and its finishes.', ''),
@@ -236,10 +236,10 @@ def maintenance():
     return a + b + c + g
 
 PAGES = {'construction': (construction, None),
-         'design': (design, 'img/2026/11/freya/freya-medical-surrey-1'),
-         'millwork': (millwork, 'img/2024/03/Mt-Pleasant-Optometry-13-1'),
+         'design': (design, 'img/2024/04/White-Rock-Optometry-01'),
+         'millwork': (millwork, 'img/2024/03/Mt-Pleasant-Optometry-07'),
          'maintenance': (maintenance, 'img/2026/05/Woodland-veterinary-06')}
-HERO_ALT = {'design': 'Reception at Freya Medical, Surrey', 'millwork': 'Reception desk at Mt Pleasant Optometry', 'maintenance': 'Reception at Woodland Veterinary Clinic, Vancouver'}
+HERO_ALT = {'design': 'White Rock Optometry, finished clinic', 'millwork': 'Frame displays and desks at Mt Pleasant Optometry', 'maintenance': 'Reception at Woodland Veterinary Clinic, Vancouver'}
 
 def service(s, name):
     fn, hero = PAGES[name]
@@ -252,7 +252,7 @@ def service(s, name):
             t = h.group(0)
             ws, jw, w, hh = info(hero)
             ss = ', '.join(f'{B}/{hero}-{x}.avif {x}w' for x in ws)
-            t = re.sub(r'<picture.*?</picture>', f'<picture class style="background:rgb(8,8,8);"><source type="image/avif" srcset="{ss}" sizes="100vw"><img src="{B}/{hero}-{jw}.jpg" alt="{HERO_ALT[name]}" width="{w}" height="{hh}" loading="eager" decoding="sync" fetchpriority="high"></picture>', t, count=1, flags=re.S)
+            t = re.sub(r'<picture.*?</picture>', f'<picture class style="background:rgb(8,8,8);"><source type="image/avif" srcset="{ss}" sizes="(max-width: 600px) 260vw, (max-width: 960px) 150vw, 100vw"><img src="{B}/{hero}-{jw}.jpg" alt="{HERO_ALT[name]}" width="{w}" height="{hh}" loading="eager" decoding="sync" fetchpriority="high"></picture>', t, count=1, flags=re.S)
             return t
         s = sub(s, r'<div class="ph-pic" data-parallax[^>]*>.*?</div>', fixhero, 'service hero off Harvard', regex=True, flags=re.S, n=1)
     if 'sv-page' in s and RVJS not in s:
