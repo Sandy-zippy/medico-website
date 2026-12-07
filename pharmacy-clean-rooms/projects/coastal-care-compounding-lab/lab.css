@@ -635,3 +635,15 @@ main [class^="lx-"] h3{letter-spacing:-.012em!important}
 .lx-press-side .lx-iso{display:none!important}
 .lx-room{padding-top:10px!important;padding-bottom:10px!important}
 .lx-note:empty{display:none}
+/* round 17 */
+.cf-direct{font-size:1.125rem!important}
+.cf-direct a{font-size:inherit!important}
+@media (min-width:600px) and (max-width:959px){.lx-shot-now{aspect-ratio:16/9}.lx-shot-now picture,.lx-shot-now img{height:100%;width:100%;object-fit:cover}}
+@media (max-width:599px){.lx-bleed{height:34vh!important}}
+.lx-shrink{padding-bottom:32px!important}
+main [id]{scroll-margin-top:110px}
+.lx-shot:not(.lx-shot-now) img{object-position:12% 55%}
+.lx-cutwrap{padding-bottom:28px!important}
+@media (max-width:599px){.lx-press{padding-bottom:40px!important}}
+@media (max-width:599px){.lx-hero .lx-h1{margin-top:0!important}.lx-ctas{margin-top:24px!important}.lx-hero-in{margin-top:-90px!important}}
+@media (max-width:599px){.lx-bleed img{object-position:88% 40%!important}}
