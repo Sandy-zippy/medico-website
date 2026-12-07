@@ -215,11 +215,11 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
       v3.set(t.x, top(id, k) + 0.4, t.z).project(camera);
       return { t, x: ((v3.x + 1) / 2) * w, y: ((1 - v3.y) / 2) * h, w: t.el.offsetWidth || 60, h: (t.el.firstChild.offsetHeight || 24) + 2 };
     });
-    for (let it = 0; it < 8; it++) {               // push overlapping tags apart
+    for (let it = 0; it < 24; it++) {               // push overlapping tags apart
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
         const a = L[i], b = L[j];
         const ox = (a.w + b.w) / 2 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
-        if (ox > 0 && oy > 0) { const d = oy / 2 + 0.5, s = a.y <= b.y ? 1 : -1; a.y -= d * s; b.y += d * s; }
+        if (ox > 0 && oy > 0) { const d = oy / 2 + 2, s = a.y <= b.y ? 1 : -1; a.y -= d * s; b.y += d * s; }
       }
     }
         L.forEach((l) => { l.t.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, -100%)`; });

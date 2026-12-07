@@ -481,7 +481,7 @@ html.lx-cta-on .nav-btn,html.lx-cta-on .ft-top .btn,html.lx-foot-on .nav-btn{opa
 /* round 10 */
 @media (max-width:599px){.lx-stage .lx-tag b{font-size:.75rem;padding:4px 6px}}
 .lx-sched .lbl3{display:none}
-@media (max-width:959px){
+@media (min-width:0px){
  .lx-sched .bl{display:none}
  .lx-sched .lbl3{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font:600 .875rem/1.2 var(--display);color:#fff}
  .lx-sched .lbl3 span{display:flex;align-items:center;gap:6px}
@@ -496,3 +496,11 @@ html.lx-cta-on .nav-btn,html.lx-cta-on .ft-top .btn,html.lx-foot-on .nav-btn{opa
 .lx-prog-grid{align-items:start!important}
 @media (min-width:960px){.lx-shot-now{position:sticky;top:110px}}
 .lx-hero-copy p{text-wrap:pretty}
+
+/* round 11 */
+.lx-bleed figcaption{background:rgba(8,29,51,.78)!important;color:#fff!important;padding:6px 12px!important;border-radius:999px!important;font:600 .8125rem/1.2 var(--display)!important;backdrop-filter:blur(6px)}
+.lx-rsteps button{opacity:.86}
+.lx-rsteps button:not([aria-pressed="true"]) b{color:#2b3644}.lx-rsteps button:not([aria-pressed="true"]) .t{color:#4a5666}
+.lx-pct{margin-top:18px}
+@media (min-width:760px){.lx-shot-now{position:sticky;top:100px}}
+.lx-sched svg{max-height:170px}
