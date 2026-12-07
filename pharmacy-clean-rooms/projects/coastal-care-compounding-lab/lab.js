@@ -107,10 +107,29 @@ function model() {
   }, '0px 0px 25% 0px');
 }
 
+// keep one call to action on screen: hide the header button while an in-page one shows
+function oneCta() {
+  const nav = document.querySelector('.nav-btn');
+  const re = /check (my|your) unit|book|send my project|get started|talk to/i;
+  const ctas = [...document.querySelectorAll('main a, main button')].filter((e) => !e.closest('.nav') && re.test(e.textContent || ''));
+  const foot = document.querySelector('.ft-top .btn');
+  if (!nav || !ctas.length) return;
+  const on = new Set();
+  const root = document.documentElement;
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target)));
+    const footOn = foot && on.has(foot), mainOn = [...on].some((x) => x !== foot);
+    root.classList.toggle('lx-cta-on', mainOn); // page button showing: header and footer buttons step aside
+    root.classList.toggle('lx-foot-on', footOn && !mainOn); // footer button showing: header button steps aside
+  }, { rootMargin: '80px 0px 80px 0px' });
+  ctas.forEach((c) => io.observe(c));
+  if (foot) io.observe(foot);
+}
+
 function init() {
   if (document.documentElement.dataset.lxInit === location.pathname) return;
   document.documentElement.dataset.lxInit = location.pathname;
-  route(); scope(); split(); model();
+  route(); scope(); split(); model(); oneCta();
 }
 if (document.querySelector('.lx-hero')) init();
 document.addEventListener('astro:page-load', () => { if (document.querySelector('.lx-hero')) init(); else delete document.documentElement.dataset.lxInit; });
