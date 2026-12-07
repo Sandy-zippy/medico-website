@@ -94,7 +94,9 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
     m.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: PA[id] > 0 ? 0.9 : 0.35 })));
     scene.add(m); meshes.push(m);
   });
-  const top = (id, e) => (id === 'out' ? 0 : PA[id] * K * e);
+  let ext = null;                                   // scroll progress when the section is pinned (0..1)
+  const cl = (v) => Math.max(0, Math.min(1, v));
+  const top = (id, e) => (id === 'out' ? 0 : PA[id] * K * (ext === null ? e : ease(cl(PA[id] > 0 ? ext * 3.2 : ext * 3 - 1.05))));
 
   // tags
   const tags = {};
@@ -168,7 +170,7 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
   canvas.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse') return; hover = pick(ev); canvas.style.cursor = hover ? 'pointer' : 'default'; });
   canvas.addEventListener('click', (ev) => { const id = pick(ev); if (id) onPick(id); });
   const scrollTurn = () => {
-    if (reduced) return;
+    if (reduced || ext !== null) return;
     const r = stage.getBoundingClientRect(), vh = innerHeight;
     const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));   // 0 entering, 1 leaving
     dTheta = (p - 0.5) * 0.9;
@@ -234,5 +236,9 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) loop(); });
   canvas.addEventListener('pointermove', () => reduced && loop());
   loop();
-  return { select: (id) => { select(id); loop(); } };
+  return {
+    select: (id) => { select(id); loop(); },
+    scrub: (p) => { ext = reduced ? 1 : p; e = 1; started = true; dTheta = reduced ? 0 : (p - 0.5) * 0.45; tagsEl.classList.remove('pre');
+      Object.entries(tags).forEach(([k, t]) => t.el.classList.toggle('dim', ext < (PA[k] > 0 ? 0.12 : 0.55))); loop(); },
+  };
 }

@@ -9,23 +9,9 @@ function once(el, fn, margin = '0px 0px -15% 0px') {
   io.observe(el);
 }
 
-// animate an svg viewBox to a target box [x, y, w, h]
-function zoom(svg, to, ms = 900) {
-  const from = svg.getAttribute('viewBox').split(/\s+/).map(Number);
-  if (RM) { svg.setAttribute('viewBox', to.join(' ')); return; }
-  const t0 = performance.now();
-  cancelAnimationFrame(svg._z);
-  const step = (now) => {
-    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-    svg.setAttribute('viewBox', from.map((v, i) => (v + (to[i] - v) * e).toFixed(1)).join(' '));
-    if (k < 1) svg._z = requestAnimationFrame(step);
-  };
-  svg._z = requestAnimationFrame(step);
-}
-
 // lazy 3D scenes (labfx.js); each falls back to the drawn SVG when WebGL is missing
 let FX = null;
-const fx = () => (FX = FX || import('./labfx.js?v=5'));
+const fx = () => (FX = FX || import('./labfx.js?v=20'));
 const fxApi = {};
 function lazy3d(sel, name, wrapSel) {
   const el = document.querySelector(sel);
@@ -34,72 +20,58 @@ function lazy3d(sel, name, wrapSel) {
     try {
       const mod = await fx();
       const api = mod[name](el, { reduced: RM });
-      if (api) { fxApi[name] = api; el.closest(wrapSel).classList.add('has-3d'); if (fxApi[name + 'Ready']) fxApi[name + 'Ready'](); }
+      if (api) { fxApi[name] = api; el.closest(wrapSel).classList.add('has-3d'); if (fxApi.repin) fxApi.repin(); else if (RM && api.scrub) api.scrub(1); }
     } catch (e) { console.warn('3D scene unavailable', e); }
   }, '0px 0px 30% 0px');
 }
 
-function route() {
-  const wrap = document.querySelector('[data-route]');
-  if (!wrap) return;
-  const btns = [...document.querySelectorAll('.lx-rsteps button')];
-  const dots = [...wrap.querySelectorAll('.dot')].map((d) => ({ d, e: d.dataset.ends.split(';').map((p) => p.split(',')) }));
-  let st = -1, timer = null;
-  const set = (i) => {
-    st = i; wrap.dataset.st = String(i);
-    btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    dots.forEach(({ d, e }) => { d.setAttribute('cx', e[i + 1][0]); d.setAttribute('cy', e[i + 1][1]); });
-    if (fxApi.route) fxApi.route.stage(i);
-  };
-  fxApi.routeReady = () => { if (RM) fxApi.route.all(); else if (st >= 0) fxApi.route.stage(st); };
+// pinned scenes: each [data-pin] section is tall; its stage sticks while scroll runs p from 0 to 1
+const ORDER = ['slab', 'structure', 'power', 'support', 'air', 'roof'];
+function pins() {
+  const secs = [...document.querySelectorAll('[data-pin]')];
+  if (!secs.length) return;
   lazy3d('[data-r3d]', 'route', '.lx-planwrap');
-  btns.forEach((b, k) => b.addEventListener('click', () => { if (timer) { clearInterval(timer); timer = null; } set(k); }));
-  if (RM) { wrap.dataset.st = 'all'; return; }
-  once(wrap, () => { set(0); timer = setInterval(() => set((st + 1) % 3), 4200); }, '0px 0px -30% 0px');
-}
-
-function scope() {
-  const svg = document.querySelector('.lx-cut');
-  if (!svg) return;
-  const btns = [...document.querySelectorAll('.lx-sc')];
-  const desc = document.querySelector('[data-scdesc]');
-    const intro = desc ? desc.innerHTML : '';
-  let pinned = null, timer = null, auto = 0;
-  const show = (k) => {
-    svg.classList.toggle('focus', !!k);
-    svg.querySelectorAll('.ours').forEach((g) => g.classList.toggle('on', g.dataset.part === k));
-    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === k)));
-    const b = btns.find((x) => x.dataset.part === k);
-    if (desc) desc.innerHTML = b ? `<b>${b.textContent}.</b> ${b.dataset.what}` : intro;
-    if (fxApi.building) { fxApi.building.show(k); return; }
-    if (innerWidth < 960) {
-      if (!k) { zoom(svg, [0, 0, 1200, 540]); return; }
-      const bb = svg.querySelector(`.ours[data-part="${k}"]`).getBBox();
-      // phone/tablet: close crop (max 520 wide) so labels read; wide parts pan left to right
-      const cap = innerWidth < 600 ? 460 : 640;
-      let w = Math.min(Math.max(bb.width + 160, 440), cap), h = w * 0.75;
-      if (bb.height + 100 > h) { h = Math.min(bb.height + 100, 540); w = h / 0.75; }
-      const y = Math.max(0, Math.min(540 - h, bb.y + bb.height / 2 - h / 2));
-      clearTimeout(svg._pan);
-      if (bb.width + 120 > w) {
-        zoom(svg, [Math.max(0, bb.x - 40), y, w, h]);
-        svg._pan = setTimeout(() => zoom(svg, [Math.min(1200 - w, bb.x + bb.width + 40 - w), y, w, h], 1800), 1100);
-      } else zoom(svg, [Math.max(0, Math.min(1200 - w, bb.x + bb.width / 2 - w / 2)), y, w, h]);
+  lazy3d('[data-b3d]', 'building', '.lx-cutwrap');
+  const cut = document.querySelector('.lx-cut');
+  if (cut) once(cut, () => { cut.classList.add('drawn', 'live'); });
+  const routeWrap = document.querySelector('[data-route]');
+  const dots = routeWrap ? [...routeWrap.querySelectorAll('.dot')].map((d) => ({ d, e: d.dataset.ends.split(';').map((q) => q.split(',')) })) : [];
+  const apply = (sec, p) => {
+    const lis = [...sec.querySelectorAll('.lx-beats > li')];
+    const n = lis.length || 1;
+    const beat = Math.min(n - 1, Math.floor(p * n * 0.999));
+    sec.style.setProperty('--p', p.toFixed(3));
+    if (sec.dataset.beat !== String(beat)) {
+      sec.dataset.beat = String(beat);
+      lis.forEach((li, i) => { li.classList.toggle('on', i === beat); li.classList.toggle('past', i < beat); });
+    }
+    const kind = sec.dataset.pin;
+    if (kind === 'press' && fxApi.press) fxApi.press.scrub(p);
+    if (kind === 'route') {
+      if (fxApi.route && fxApi.route.scrub) fxApi.route.scrub(p);
+      if (routeWrap) { routeWrap.dataset.st = String(beat); dots.forEach(({ d, e }) => { d.setAttribute('cx', e[beat + 1][0]); d.setAttribute('cy', e[beat + 1][1]); }); }
+    }
+    if (kind === 'scope') {
+      const part = ORDER[beat] || null;
+      if (fxApi.building && fxApi.building.scrub) fxApi.building.scrub(Math.min(1, p * 7 / 6.4));
+      else if (cut) { cut.classList.toggle('focus', !!part); cut.querySelectorAll('.ours').forEach((g) => g.classList.toggle('on', g.dataset.part === part)); }
     }
   };
-  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-  lazy3d('[data-b3d]', 'building', '.lx-cutwrap');
-  btns.forEach((b) => {
-    b.addEventListener('click', () => { stop(); pinned = pinned === b.dataset.part ? null : b.dataset.part; show(pinned); });
-    b.addEventListener('mouseenter', () => { stop(); show(b.dataset.part); });
-    b.addEventListener('mouseleave', () => show(pinned));
-  });
-  once(svg, () => {
-    svg.classList.add('drawn');
-    setTimeout(() => svg.classList.add('live'), 2200);
-    if (innerWidth < 960) show(btns[0].dataset.part);
-    if (!RM) setTimeout(() => { if (pinned !== null) return; timer = setInterval(() => { show(btns[auto++ % btns.length].dataset.part); if (auto > btns.length * 2) { stop(); if (innerWidth >= 960) show(null); } }, innerWidth < 960 ? 4200 : 3200); }, 2600);
-  }, '0px 0px -20% 0px');
+  if (RM) { secs.forEach((s) => apply(s, 1)); fxApi.pinsRM = true; return; }
+  let q = 0;
+  const run = () => {
+    q = 0;
+    const vh = innerHeight;
+    secs.forEach((sec) => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      apply(sec, Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))));
+    });
+  };
+  fxApi.repin = run;
+  addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(run); }, { passive: true });
+  addEventListener('resize', run);
+  run();
 }
 
 function split() {
@@ -130,8 +102,9 @@ function model() {
   rooms.forEach((b) => b.addEventListener('click', () => select(b.dataset.room)));
   once(stage, async () => {
     try {
-      const mod = await import('./lab3d.js?v=5');
+      const mod = await import('./lab3d.js?v=20');
       api = await mod.start(stage, { reduced: RM, onPick: select });
+      fxApi.press = api; if (fxApi.repin) fxApi.repin(); else if (RM) api.scrub(1);
     } catch (e) { console.warn('3D model unavailable', e); }
   }, '0px 0px 25% 0px');
 }
@@ -184,7 +157,7 @@ function oneCta() {
 function init() {
   if (document.documentElement.dataset.lxInit === location.pathname) return;
   document.documentElement.dataset.lxInit = location.pathname;
-  route(); scope(); split(); model(); scrub(); oneCta();
+  pins(); split(); model(); scrub(); oneCta();
 }
 if (document.querySelector('.lx-hero')) init();
 document.addEventListener('astro:page-load', () => { if (document.querySelector('.lx-hero')) init(); else delete document.documentElement.dataset.lxInit; });

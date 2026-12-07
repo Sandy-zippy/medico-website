@@ -54,17 +54,7 @@ function makeStage(stage, { reduced, corners, view, hemi = [0xffffff, 0xb8c8d8, 
   };
   s.resize(); new ResizeObserver(s.resize).observe(stage);
 
-  canvas.addEventListener('pointerdown', (ev) => { s.drag = { x: ev.clientX, y: ev.clientY, th: s.dTheta, ph: s.dPhi }; canvas.setPointerCapture(ev.pointerId); });
-  canvas.addEventListener('pointermove', (ev) => {
-    if (!s.drag) return;
-    s.dTheta = Math.max(-0.8, Math.min(0.8, s.drag.th - (ev.clientX - s.drag.x) * 0.006));
-    if (ev.pointerType === 'mouse') s.dPhi = Math.max(-0.35, Math.min(0.25, s.drag.ph - (ev.clientY - s.drag.y) * 0.004));
-    canvas.style.cursor = 'grabbing'; s.kick();
-  });
-  const up = () => { s.drag = null; canvas.style.cursor = 'grab'; };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  canvas.style.cursor = 'grab';
-
+  // no drag-to-turn (site rule: no drag gadgets); scenes are driven by scroll
   let raf = 0, last = performance.now(), visible = false;
   s.started = reduced;
   s.tick = () => {};
@@ -73,7 +63,7 @@ function makeStage(stage, { reduced, corners, view, hemi = [0xffffff, 0xb8c8d8, 
     const more = s.tick(now, dt);
     renderer.render(scene, camera);
     if (s.after) s.after();
-    if (visible && !document.hidden && (more || !reduced || s.drag)) s.kick();
+    if (visible && !document.hidden && (more || !reduced)) s.kick();
   };
   s.kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   new IntersectionObserver((es) => {
@@ -191,16 +181,18 @@ export function route(stage, { reduced = false } = {}) {
   });
   const place = tagger(stage, tagsEl);
 
-  let st = reduced ? 3 : 0, t0 = null, intro = reduced ? 1 : 0, i0 = null;
+  let st = reduced ? 3 : 0, t0 = null, intro = reduced ? 1 : 0, i0 = null, ext = null;
   const lit = new Set();
   s.tick = (now) => {
+    if (ext !== null) { intro = 1; }
     if (s.started && intro < 1) { if (i0 === null) i0 = now; intro = Math.min(1, (now - i0) / 1800); }
     const k = ease(intro);
-    const sway = reduced || s.drag ? 0 : Math.sin(now / 2600) * 0.05;
+    const sway = reduced ? 0 : Math.sin(now / 2600) * 0.05;
     s.place(s.theta * k + (1 - k) * (s.theta - 0.5) + s.dTheta + sway, 0.2 + (s.phi - 0.2) * k + s.dPhi, s.fit);
     // walker progress
     let p = 1;
-    if (st < 3 && s.started) { if (t0 === null) t0 = now; p = Math.min(1, (now - t0) / 2600); }
+    if (ext !== null && st < 3) { st = Math.min(2, Math.floor(ext * 3)); p = Math.max(0, Math.min(1, (ext * 3 - st) * 1.3)); }
+    else if (st < 3 && s.started) { if (t0 === null) t0 = now; p = Math.min(1, (now - t0) / 2600); }
     const pe = ease(p);
     tubes.forEach((m, i) => {
       const n = m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count;
@@ -237,7 +229,7 @@ export function route(stage, { reduced = false } = {}) {
   };
   s.after = () => place(tags.map((t) => ({ node: t.node, p: t.p, show: lit.has(t.id) })));
   s.kick();
-  return { stage: (i) => { st = i; t0 = null; s.kick(); }, all: () => { st = 3; s.kick(); } };
+  return { stage: (i) => { st = i; t0 = null; s.kick(); }, all: () => { st = 3; s.kick(); }, scrub: (q) => { ext = reduced ? null : q; if (reduced) st = 3; s.started = true; s.kick(); } };
 }
 
 /* ---------------------------------------------------------------- building */
@@ -349,13 +341,14 @@ export function building(stage, { reduced = false } = {}) {
 
   // intro: parts drop into place one after another; then the selected part slides out toward you
   const order = ['slab', 'structure', 'power', 'support', 'air', 'roof'];
-  let intro = reduced ? 1 : 0, i0 = null, sel = null;
+  let intro = reduced ? 1 : 0, i0 = null, sel = null, ext = null;
   const pull = Object.fromEntries(order.map((k) => [k, 0]));
   const tg = new THREE.Vector3(); let zoomK = 0;
   s.tick = (now, dt) => {
-    if (s.started && intro < 1) { if (i0 === null) i0 = now; intro = Math.min(1, (now - i0) / 2600); }
+    if (ext !== null) intro = Math.min(1, ext * 1.25);
+    else if (s.started && intro < 1) { if (i0 === null) i0 = now; intro = Math.min(1, (now - i0) / 2600); }
     order.forEach((k, i) => {
-      const local = ease(Math.max(0, Math.min(1, intro * 1.6 - i * 0.12)));
+      const local = ext !== null ? ease(Math.max(0, Math.min(1, ext * 6.4 - i))) : ease(Math.max(0, Math.min(1, intro * 1.6 - i * 0.12)));
       const grp = parts[k];
       pull[k] += ((sel === k ? 1 : 0) - pull[k]) * Math.min(1, dt * 6);
       grp.position.set(0, (1 - local) * 14 + pull[k] * 0.8, pull[k] * 5);
@@ -368,12 +361,16 @@ export function building(stage, { reduced = false } = {}) {
     const close = false;
     const t = close ? tags.find((x) => x.k === sel).c : s.target;
     tg.lerp(t, 0.08); zoomK += ((close ? 1 : 0) - zoomK) * 0.08;
-    const sway = reduced || s.drag ? 0 : Math.sin(now / 3000) * 0.06;
-    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4, s.phi + s.dPhi, s.fit * (1 - 0.22 * zoomK), tg);
+    const sway = reduced ? 0 : Math.sin(now / 3000) * 0.06;
+    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4, s.phi + s.dPhi, s.fit * (ext !== null ? 1.05 : 1) * (1 - 0.22 * zoomK), tg);
     return intro < 1 || Math.abs(pull[sel] - 1) > 0.01 || !!sel;
   };
   tg.copy(s.target);
   s.after = () => place(tags.map((t) => ({ node: t.node, p: v3.copy(t.p).add(new THREE.Vector3(0, pull[t.k] * 0.8, pull[t.k] * 5)).clone(), show: sel === t.k })));
   s.kick();
-  return { show: (k) => { sel = k || null; s.kick(); } };
+  return {
+    show: (k) => { sel = k || null; s.kick(); },
+    // scroll: parts land one by one, each one highlighted as it lands
+    scrub: (q) => { ext = reduced ? 1 : q; s.started = true; const i = Math.floor(q * 6.4); sel = q > 0.04 && i < order.length ? order[i] : null; s.kick(); return sel; },
+  };
 }

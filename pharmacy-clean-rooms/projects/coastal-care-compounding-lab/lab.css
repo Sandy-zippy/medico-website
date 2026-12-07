@@ -663,3 +663,75 @@ main [id]{scroll-margin-top:110px}
 .lx-again-pair figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .lx-rsteps button:not([aria-pressed="true"]) *{color:#475569}
 .lx-shot{position:relative}.lx-shot .lx-cap{position:absolute;left:14px;bottom:14px;right:auto;margin:0;padding:6px 12px;border-radius:999px;background:rgba(8,29,51,.78);color:#fff;font:600 .8125rem/1.2 var(--display);backdrop-filter:blur(6px);z-index:2}
+
+/* round 20: pinned scroll scenes. Each section is tall; its stage sticks while scroll drives the 3D. */
+.lx-pin{position:relative;height:330vh;color:#fff;background:radial-gradient(120% 90% at 65% 40%,#17466f,#0d2b4a 55%,#081d33)}
+.lx-pin-press{height:360vh}.lx-pin-scope{height:420vh}.lx-pin-again{height:240vh;background:#081d33}
+.lx-pin-in{position:sticky;top:0;height:100vh;height:100svh;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1440px;margin:0 auto;padding:104px clamp(20px,4vw,48px) 40px;overflow:hidden}
+main .lx-pin h2{color:#fff;font-size:clamp(2rem,3.4vw,3.25rem);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:14ch}
+.lx-pin-scope h2{max-width:18ch;font-size:clamp(1.75rem,2.8vw,2.75rem)}
+.lx-beats{list-style:none;margin:28px 0 0;padding:0}
+.lx-beats li{position:relative;padding:10px 0 10px 22px;opacity:.32;transition:opacity .45s,transform .45s;transform:translateX(-6px)}
+.lx-beats li::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:rgba(255,255,255,.18)}
+.lx-beats li.past{opacity:.55;transform:none}
+.lx-beats li.on{opacity:1;transform:none}
+.lx-beats li.on::before{background:#6cc0ff}
+.lx-beats b{display:block;font-size:clamp(1.25rem,1.8vw,1.75rem);line-height:1.15;font-weight:700;color:#fff}
+.lx-beats b.up{color:#8fd3ff}.lx-beats b.down{color:#ffc48a}
+.lx-beats span{display:block;margin-top:2px;font-size:1rem;line-height:1.45;color:rgba(255,255,255,.82)}
+.lx-pin-scope .lx-beats li{padding-top:6px;padding-bottom:6px}
+.lx-pin-scope .lx-beats b{font-size:clamp(1.05rem,1.4vw,1.3rem)}
+.lx-pin-scope .lx-beats span{font-size:.9375rem}
+.lx-pin-bar{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0) * 100%);background:#6cc0ff}
+.lx-pin .lx-stage,.lx-pin .lx-planwrap,.lx-pin .lx-cutwrap{margin:0;width:100%;height:min(74vh,720px);aspect-ratio:auto;background:transparent;box-shadow:none;border-radius:20px;padding:0;position:relative}
+.lx-pin .lx-cutscroll{height:100%;overflow:hidden}
+.lx-pin .lx-cutscroll .lx-cut{width:100%;height:100%}
+.lx-pin .lx-planwrap svg{max-height:100%}
+.lx-pin .lx-fx{position:absolute;inset:0}
+.lx-pin .lx-key{margin-top:18px;color:rgba(255,255,255,.8)}
+.lx-pin .lx-note{margin-top:14px;color:rgba(255,255,255,.9);min-height:3em}
+.lx-pin .lx-note b{color:#fff}
+/* room chips appear on the last beat */
+.lx-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;border:0;opacity:0;visibility:hidden;transition:opacity .4s}
+.lx-pin-press[data-beat="2"] .lx-chips{opacity:1;visibility:visible}
+.lx-chips li{border:0}
+.lx-chips .lx-zero{display:none}
+.lx-chips .lx-room{display:flex;gap:8px;align-items:baseline;padding:7px 10px!important;border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font-size:.875rem;cursor:pointer}
+.lx-chips .lx-room:hover,.lx-chips .lx-room[aria-pressed="true"]{background:rgba(108,192,255,.22);box-shadow:none}
+.lx-chips .lx-pa{font-weight:700;color:#8fd3ff;font-size:.875rem;min-width:3.6em}
+.lx-chips .lx-room[data-sign="neg"] .lx-pa{color:#ffc48a}
+.lx-chips .lx-pa small{display:none}
+.lx-chips .lx-rn{font-size:.875rem;color:#fff}.lx-chips .lx-rn small,.lx-chips .lx-iso{display:none}
+/* 2020 to 2026: one frame, the old photo wipes away as you scroll */
+.lx-again-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.lx-wipe{position:relative;margin:0;height:min(80vh,820px);aspect-ratio:4/5;justify-self:end;border-radius:20px;overflow:hidden;order:2;max-width:100%}
+.lx-wipe>div,.lx-wipe picture,.lx-wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lx-wipe .w2020{clip-path:inset(0 calc(clamp(0, (var(--p,0) - .25) / .5, 1) * 100%) 0 0)}
+.lx-wipe .w-line{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.4);left:calc((1 - clamp(0, (var(--p,0) - .25) / .5, 1)) * 100%);opacity:calc(clamp(0, (var(--p,0) - .2) * 10, 1) * clamp(0, (.78 - var(--p,0)) * 10, 1))}
+.lx-again-copy{display:grid;align-content:center}
+.lx-again-copy .y{grid-area:auto;margin:22px 0 0;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.2;color:#fff;transition:opacity .3s}
+.lx-again-copy .y b{display:block;font-size:.95rem;letter-spacing:.04em;color:#8fd3ff;margin-bottom:4px}
+.lx-again-copy .y a{color:#fff;text-decoration-thickness:2px;text-underline-offset:4px}
+.lx-again-copy .y20{opacity:calc(1 - clamp(0, (var(--p,0) - .5) * 3, .6))}
+.lx-again-copy .y26{opacity:calc(.25 + clamp(0, (var(--p,0) - .45) * 3, .75))}
+@media (max-width:959px){
+ .lx-pin{height:300vh}.lx-pin-scope{height:400vh}.lx-pin-again{height:220vh}
+ .lx-pin-in{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:14px;padding:84px 18px 20px}
+ .lx-pin h2,.lx-pin-scope h2{font-size:1.625rem;max-width:none}
+ .lx-beats{margin-top:10px;display:grid}
+ .lx-beats li{grid-area:1/1;opacity:0;transform:translateY(8px);padding:4px 0 4px 16px}
+ .lx-beats li.past{opacity:0}
+ .lx-beats li.on{opacity:1;transform:none}
+ .lx-beats b{font-size:1.25rem}.lx-beats span{font-size:.9375rem}
+ .lx-pin .lx-stage,.lx-pin .lx-planwrap,.lx-pin .lx-cutwrap{height:100%;min-height:0}
+ .lx-pin .lx-key,.lx-pin .lx-note{display:none}
+ .lx-chips{display:none}
+ .lx-again-in{grid-template-rows:auto minmax(0,1fr)}
+ .lx-wipe{order:2;justify-self:center;height:100%;width:auto}
+ .lx-again-copy .y{font-size:1.25rem;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.lx-pin{height:auto}.lx-pin-in{position:relative;height:auto;min-height:100vh}.lx-beats li{opacity:1;transform:none}.lx-chips{opacity:1;visibility:visible}}
+main .lx-pin .lx-again-copy h2{color:#fff}
+.lx-pin .lx-stage.is-3d,.lx-pin .lx-cutwrap.has-3d,.lx-pin .lx-planwrap.has-3d{background:transparent!important;box-shadow:none!important}
+@media (max-width:959px){main .lx-pin .lx-key,main .lx-pin .lx-note{display:none}}
+.lx-pin .lx-cutwrap .lx-cutscroll,.lx-pin .lx-cutwrap.has-3d .lx-cutscroll{aspect-ratio:auto!important;width:100%;height:100%}
