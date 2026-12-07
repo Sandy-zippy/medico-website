@@ -6,7 +6,7 @@ Run:  python3 _tools/audit-2026-12-07/apply.py      Idempotent: a second run cha
 1. "Dirt floors" testimonial: restore Dr. Petreman's own words (old site, signed Dr. JP), drop the paraphrase.
    Telehealth page: drop the imported quotes that name another company, ask for a competitive quote,
    or are the paraphrase, plus the signatures left without a quote.
-2. Dal's six clinics first (rink board order, Sandy 6 Dec): Find a clinic, the projects strip, the collage.
+2. Dal's six featured (rink board order): Find a clinic rows (Dal's own Dental and Pharmacy photos kept), the home strip after the newest projects, the collage, Sectors. The Projects page keeps newest first (Sandy 7 Dec 13:43Z).
 3. No prices, no "free", no USD (Dal 5 Dec): marketing page, clean room pages; cost guide -> clean rooms hub.
 4. HVAC -> mechanical, "BC Building Code" -> building code.
 5. Old brand "Medico Construction" -> The Medico Group in visible text (privacy policy, blog category).
@@ -53,10 +53,11 @@ def repic(pic, base):
 SIX = [('Medical', 'Axis Primary Care', 'Surrey, BC', 'img/2021/09/Axis_care_clinic_10', 'axis-primary-care', 'Medical Clinic'),
        ('Dental', 'Smile Plus Dentistry', 'Surrey, BC', 'img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-1', 'smile-plus-dentistry-surrey-bc', 'Dental Clinic'),
        ('Veterinary', 'Woodland Veterinary Clinic', 'Vancouver, BC', 'img/2026/05/Woodland-veterinary-19', 'woodland-veterinary-clinic-vancouver-bc', 'Veterinary Clinic'),
-       ('Optometry', 'Mishe Optometry', 'Surrey, BC', 'img/2022/08/mishe-optometry-01', 'mishe-optometry-surrey-bc', 'Optometry Clinic'),
+       ('Optometry', 'Mishe Optometry', 'Surrey, BC', 'img/2023/05/mishe-optometry-31', 'mishe-optometry-surrey-bc', 'Optometry Clinic'),
        ('Pharmacy', 'Meadowcure Pharmacy + Coffee', 'Victoria, BC', 'img/2026/02/Meadowcure-8', 'meadowcure-pharmacy-coffee-victoria-bc', 'Pharmacy'),
        ('Physiotherapy', 'Legend Physiotherapy and Wellness', 'Surrey, BC', 'img/2022/08/legend-physiotherapy-04', 'legend-physiotherapy-and-wellness-surrey-bc', 'Physiotherapy Clinic')]
 
+DAL_PHOTO = ('Dental', 'Pharmacy')  # Dal picked these photos himself on 5 Dec (sharp dental exam room, Coastal Care): keep them
 def find_a_clinic(s):
     i = s.find('<ol class="ti-list"')
     if i < 0: return s
@@ -72,7 +73,7 @@ def find_a_clinic(s):
     for n in order:
         r, m = by[n]
         six = next((c for c in SIX if c[0] == n), None)
-        if six:
+        if six and n not in DAL_PHOTO:
             cap = f'Pictured: {six[1]}, {six[2]}'
             r = re.sub(r'data-cap="[^"]*"', f'data-cap="{cap}"', r, count=1)
             r = re.sub(r'(<span class="ti-rcap"[^>]*>)[^<]*', lambda k: k.group(1) + cap, r, count=1)
@@ -97,10 +98,14 @@ def rooms(s):
     j = s.find('</section>', i) + 10
     sec = s[i:j]
     cid = re.search(r'data-astro-cid-\w+', sec).group(0)
-    first = re.search(r'<li class="rm-slide".*?</li>', sec, re.S).group(0)
-    slides = []
+    orig = re.findall(r'<li class="rm-slide".*?</li>', sec, re.S)
+    if any(f'/portfolio-2/{SIX[0][4]}/' in li for li in orig): return s  # already done
+    first = orig[0]
+    have = [re.search(r'href="[^"]*/portfolio-2/([^/"]+)/"', li).group(1) for li in orig]
+    slides = list(orig)  # newest projects first, as the site lists them; then Dal's six (Sandy 7 Dec 13:43Z)
     for k, (cat, clinic, place, photo, page, meta) in enumerate(SIX):
-        li = re.sub(r'style="--i:\d+"', f'style="--i:{k}"', first, count=1)
+        if page in have: continue
+        li = first
         li = re.sub(r'href="[^"]*"', f'href="{B}/portfolio-2/{page}/"', li, count=1)
         li = re.sub(r'<picture.*?</picture>', lambda m: repic(m.group(0), photo), li, count=1, flags=re.S)
         li = re.sub(r'alt="[^"]*"', f'alt="{clinic}, finished interior"', li, count=1)
@@ -108,13 +113,14 @@ def rooms(s):
         li = re.sub(r'(<span class="rm-name" [^>]*>).*?(</span> <span class="rm-meta")', lambda m: m.group(1) + words + m.group(2), li, count=1, flags=re.S)
         li = re.sub(r'(<span class="rm-meta" [^>]*>)[^<]*', lambda m: m.group(1) + f'{meta}, {place}', li, count=1)
         slides.append(li)
+    slides = [re.sub(r'style="--i:\d+"', f'style="--i:{k}"', li, count=1) for k, li in enumerate(slides)]
     a = sec.find('<li class="rm-slide"'); b = sec.rfind('</li> </ol>') + 5
     sec = sec[:a] + ''.join(slides) + sec[b:]
-    sec = re.sub(r'style="--n:\d+"', f'style="--n:{len(SIX)}"', sec, count=1)
-    sec = re.sub(r'(<span class="rm-bar" [^>]*>).*?(</span>)', lambda m: m.group(1) + f'<i {cid}><b {cid}></b></i>' * len(SIX) + m.group(2), sec, count=1, flags=re.S)
+    sec = re.sub(r'style="--n:\d+"', f'style="--n:{len(slides)}"', sec, count=1)
+    sec = re.sub(r'(<span class="rm-bar" [^>]*>).*?(</span>)', lambda m: m.group(1) + f'<i {cid}><b {cid}></b></i>' * len(slides) + m.group(2), sec, count=1, flags=re.S)
     sec = re.sub(r'(<h2 id="rooms-h" class="rm-title" [^>]*>).*?(</h2>)', lambda m: m.group(1) + f'<span {cid}>Clinics</span> <span {cid}>we built.</span>' + m.group(2), sec, count=1, flags=re.S)
     # scatter thumbs: photos from the six instead of clinics outside the list
-    for old, new in [('img/2026/11/goshen/goshen-port-moody-04077', 'img/2022/08/mishe-optometry-04'),
+    for old, new in [('img/2026/11/goshen/goshen-port-moody-04077', 'img/2023/05/mishe-optometry-29'),
                      ('img/2026/11/vida/vida-medical-clinic-vancouver-2', 'img/2022/08/legend-physiotherapy-03'),
                      ('img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-01', 'img/2021/09/Axis_care_clinic_03-1')]:
         sec = re.sub(r'<span class="rm-th"[^>]*><picture(?:(?!</picture>).)*' + re.escape(old) + r'.*?</picture>',
@@ -124,7 +130,7 @@ def rooms(s):
     return t
 
 COLLAGE = [('Pulse Medical Clinic', 'Surrey, BC', 'Axis Primary Care', 'Surrey, BC', 'img/2021/09/Axis_care_clinic_03-1'),
-           ('Optima Pharmacy', 'Surrey, BC, 1,450 sq ft', 'Mishe Optometry', 'Surrey, BC', 'img/2022/08/mishe-optometry-05'),
+           ('Optima Pharmacy', 'Surrey, BC, 1,450 sq ft', 'Mishe Optometry', 'Surrey, BC', 'img/2023/05/mishe-optometry-30'),
            ('Coquitlam Animal Hospital - Coquitlam', 'Coquitlam, BC, 3,229 sq ft', 'Legend Physiotherapy and Wellness', 'Surrey, BC', 'img/2022/08/legend-physiotherapy-02')]
 def collage(s):
     for old, oplace, new, place, photo in COLLAGE:
@@ -437,10 +443,11 @@ for path in sorted(glob.glob('**/*.html', recursive=True)):
         if path.startswith('pharmacy-clean-rooms/'): s = cleanrooms(s, path)
         s = hvac(s)
     if path == 'index.html': s = find_a_clinic(s); s = rooms(s)
+    if path == LAB: s = sub(s, 'lab.css?v=1"', 'lab.css?v=3"', 'lab page: css version')
     if 'tn-card' in s: s = collage(s)
     if path == 'marketing/index.html': s = marketing(s)
     if path == 'telehealth-equipment-integration/index.html': s = telehealth(s)
-    if path == 'portfolio/index.html': s = projects(s)
+    # Projects page keeps its own order, newest first (Sandy 7 Dec 13:43Z: Dal's six are featured on the home page and image sections, not pushed to the top of Projects)
     if path == 'sectors/index.html': s = sectors(s)
     if path == 'testimonials/index.html': s = testimonials_page(s)
     s = offer_words(s)
