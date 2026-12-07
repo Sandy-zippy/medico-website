@@ -142,10 +142,15 @@ export function route(stage, { reduced = false } = {}) {
   ROOMS.forEach(([id, x1, y1, x2, y2]) => {
     const w = X(x2) - X(x1), d = Z(y2) - Z(y1), cx = (X(x1) + X(x2)) / 2, cz = (Z(y1) + Z(y2)) / 2;
     const mat = new THREE.MeshStandardMaterial({ color: DARK.clone(), roughness: 0.6, emissive: '#000000' });
-    const tile = new THREE.Mesh(new THREE.BoxGeometry(w - T, 0.12, d - T), mat);
-    tile.position.set(cx, 0.06, cz); tile.receiveShadow = true; tile.userData.id = id;
+    const ext = id === '6' && x1 === 362 ? T * 2 : 0;
+    const tile = new THREE.Mesh(new THREE.BoxGeometry(w - T + ext, 0.12, d - T), mat);
+    tile.position.set(cx - ext / 2, 0.06, cz); tile.receiveShadow = true; tile.userData.id = id;
     scene.add(tile); tiles.push(tile);
-    [[w, T, cx, cz - d / 2], [w, T, cx, cz + d / 2], [T, d, cx - w / 2, cz], [T, d, cx + w / 2, cz]].forEach(([ww, dd, x, z]) => {
+    let sides = [[w, T, cx, cz - d / 2], [w, T, cx, cz + d / 2], [T, d, cx - w / 2, cz], [T, d, cx + w / 2, cz]];
+    // room 6 is one L-shaped room: no wall where its two halves meet
+    if (id === '6' && x1 === 362) sides = sides.filter((_, i) => i !== 2);
+    if (id === '6' && x1 === 178) { const z0 = Z(403), z1 = Z(612); sides[3] = [T, z1 - z0, cx + w / 2, (z0 + z1) / 2]; }
+    sides.forEach(([ww, dd, x, z]) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(ww, WALL, dd), wallMat); m.position.set(x, WALL / 2, z); m.castShadow = m.receiveShadow = true; scene.add(m);
       const c = new THREE.Mesh(new THREE.BoxGeometry(ww + 0.01, 0.04, dd + 0.01), capMat); c.position.set(x, WALL + 0.02, z); scene.add(c);
     });
@@ -363,7 +368,7 @@ export function building(stage, { reduced = false } = {}) {
     const t = close ? tags.find((x) => x.k === sel).c : s.target;
     tg.lerp(t, 0.08); zoomK += ((close ? 1 : 0) - zoomK) * 0.08;
     const sway = reduced || s.drag ? 0 : Math.sin(now / 3000) * 0.06;
-    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4, s.phi + s.dPhi, s.fit * (1 - 0.4 * zoomK), tg);
+    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4, s.phi + s.dPhi, s.fit * (1 - 0.22 * zoomK), tg);
     return intro < 1 || Math.abs(pull[sel] - 1) > 0.01 || !!sel;
   };
   tg.copy(s.target);

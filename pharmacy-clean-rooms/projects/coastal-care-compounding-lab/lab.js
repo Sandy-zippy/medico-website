@@ -25,7 +25,7 @@ function zoom(svg, to, ms = 900) {
 
 // lazy 3D scenes (labfx.js); each falls back to the drawn SVG when WebGL is missing
 let FX = null;
-const fx = () => (FX = FX || import('./labfx.js?v=3'));
+const fx = () => (FX = FX || import('./labfx.js?v=4'));
 const fxApi = {};
 function lazy3d(sel, name, wrapSel) {
   const el = document.querySelector(sel);
@@ -130,7 +130,7 @@ function model() {
   rooms.forEach((b) => b.addEventListener('click', () => select(b.dataset.room)));
   once(stage, async () => {
     try {
-      const mod = await import('./lab3d.js?v=3');
+      const mod = await import('./lab3d.js?v=4');
       api = await mod.start(stage, { reduced: RM, onPick: select });
     } catch (e) { console.warn('3D model unavailable', e); }
   }, '0px 0px 25% 0px');

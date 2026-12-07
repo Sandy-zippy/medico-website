@@ -76,9 +76,18 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
   const edgeGeo = new THREE.EdgesGeometry(unit);
   const meshes = [];
   const mats = {};
-  PARTS.forEach(([id, x1, y1, x2, y2]) => {
+  // room 6 is one L-shaped room on M150: draw it as one solid, not two boxes
+  const g6 = GAP / 2, L6 = [[178, 403], [362, 403], [362, 612], [510, 612], [510, 830], [178, 830]];
+  const sh = new THREE.Shape(L6.map(([x, y]) => new THREE.Vector2(X(x) + (x === 178 ? g6 : -g6), -(Z(y) + (y === 403 || y === 612 ? g6 : -g6)))));
+  const lGeo = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }); lGeo.rotateX(-Math.PI / 2);
+  PARTS.forEach(([id, x1, y1, x2, y2], idx) => {
     const mat = mats[id] || (mats[id] = new THREE.MeshStandardMaterial({ color: colour(PA[id]), roughness: 0.55, metalness: 0.02 }));
-    const m = new THREE.Mesh(unit, mat);
+    if (id === '6' && idx > 0) return;
+    const isL = id === '6';
+    const m = new THREE.Mesh(isL ? lGeo : unit, mat);
+    if (isL) { m.position.set(0, BASE, 0); m.castShadow = m.receiveShadow = true; m.userData.id = id;
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(lGeo), new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9 })));
+      scene.add(m); meshes.push(m); return; }
     m.scale.set(X(x2) - X(x1) - GAP, 1, Z(y2) - Z(y1) - GAP);
     m.position.set((X(x1) + X(x2)) / 2, BASE, (Z(y1) + Z(y2)) / 2);
     m.castShadow = m.receiveShadow = true; m.userData.id = id;

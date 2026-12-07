@@ -504,3 +504,21 @@ html.lx-cta-on .nav-btn,html.lx-cta-on .ft-top .btn,html.lx-foot-on .nav-btn{opa
 .lx-pct{margin-top:18px}
 @media (min-width:760px){.lx-shot-now{position:sticky;top:100px}}
 .lx-sched svg{max-height:170px}
+/* round 12 */
+.lx-voice{padding:clamp(56px,8vw,112px) 0;background:#fff}
+.lx-quote{margin:0;display:grid;gap:24px;max-width:1040px}
+.lx-quote blockquote{margin:0;position:relative;padding-left:clamp(0px,6vw,88px)}
+.lx-quote blockquote::before{content:"\201C";position:absolute;left:0;top:-.18em;font:700 clamp(4rem,9vw,8rem)/1 var(--display);color:var(--primary);opacity:0;transform:translateY(20px) scale(.8);transition:opacity .6s,transform .9s var(--ease-out)}
+.lx-quote p{margin:0;font:600 clamp(1.375rem,2.6vw,2.125rem)/1.3 var(--display);letter-spacing:-.015em;color:var(--ink);text-wrap:pretty;
+ background:linear-gradient(90deg,var(--ink) 50%,#c3cdd8 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:background-position 2.4s var(--ease-out) .2s}
+.lx-quote.in p{background-position:0 0}
+.lx-quote.in blockquote::before{opacity:1;transform:none}
+.lx-quote figcaption{padding-left:clamp(0px,6vw,88px);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:var(--fs-md);color:var(--body)}
+.lx-quote figcaption b{font:700 1.0625rem/1.2 var(--display);color:var(--ink)}
+@media (max-width:599px){.lx-quote blockquote::before{position:static;display:block;height:.55em}}
+@media (prefers-reduced-motion:reduce){.lx-quote p{background-position:0 0;transition:none}.lx-quote blockquote::before{opacity:1;transform:none}}
+@media (min-width:960px){.lx-lesson-fx>div:first-child{position:sticky;top:110px}}
+@media (max-width:959px){.lx-pkg .tt{font-size:22px}.lx-shrink .tl{font-size:22px}}
+@media (max-width:599px){.lx-pkg .tt{font-size:26px}.lx-shrink .tl{font-size:24px}}
+@media (min-width:1100px){.lx-iso{display:block!important;grid-column:2;margin-top:-6px;font-size:.75rem}}
+.lx-quote figcaption a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
