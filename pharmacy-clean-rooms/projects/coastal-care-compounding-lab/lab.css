@@ -783,3 +783,21 @@ main .lx-pin-scope h2{color:#0c2a48}
 .lx-pin-scope .lx-key,.lx-pin-scope .lx-key span{color:#3d4f63!important}
 .lx-pin-scope .lx-pin-bar{background:#1a73bb}
 @media (max-width:959px){.lx-pin-in{padding-top:108px}}
+
+/* round 23: client voice and a named contact */
+.lx-voice{background:#fff;padding:clamp(64px,8vw,120px) 0}
+.lx-voice-grid{display:grid;gap:clamp(32px,5vw,80px);align-items:center}
+@media (min-width:960px){.lx-voice-grid{grid-template-columns:1.5fr 1fr}}
+.lx-quote{margin:0}
+.lx-quote blockquote{margin:0}
+.lx-quote blockquote p{margin:0;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.25;letter-spacing:-.015em;color:#0c2a48;font-weight:600;max-width:30ch}
+.lx-quote figcaption{margin-top:20px;display:flex;flex-direction:column;gap:2px;font-size:1rem;color:#3d4f63}
+.lx-quote figcaption b{color:#0c2a48}
+.lx-quote figcaption a{color:var(--primary,#1a73bb)}
+.lx-who{border-radius:20px;background:#eef3f8;padding:28px;display:grid;grid-template-columns:56px 1fr;gap:6px 16px;align-items:center}
+.lx-av{width:56px;height:56px;border-radius:50%;background:#0c2a48;color:#fff;display:grid;place-items:center;font-weight:700;letter-spacing:.04em}
+.lx-who p{margin:0}
+.lx-who p b{display:block;color:#0c2a48;font-size:1.125rem}.lx-who p span{color:#3d4f63;font-size:.9375rem}
+.lx-who-l{grid-column:1/-1;margin-top:14px!important;color:#0c2a48;font-size:1.0625rem}
+.lx-who-cta{grid-column:1/-1;justify-self:start;margin-top:10px;padding:12px 20px;border-radius:999px;background:var(--primary,#1a73bb);color:#fff!important;font-weight:600;text-decoration:none}
+main .lx-voice .lx-quote blockquote p{color:#0c2a48!important;opacity:1!important}
