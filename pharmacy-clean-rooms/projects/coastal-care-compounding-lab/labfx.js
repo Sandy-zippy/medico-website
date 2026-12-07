@@ -260,23 +260,23 @@ export function building(stage, { reduced = false } = {}) {
   const s = makeStage(stage, {
     reduced, corners,
     view: (narrow) => ({ theta: narrow ? 0.5 : 0.42, phi: narrow ? 1.1 : 1.12, target: new THREE.Vector3(0, BY(280), 0) }),
-    hemi: [0xffffff, 0x8696a8, 1.15], sunI: 2.8,
+    hemi: [0xffffff, 0xc4d0dc, 1.6], sunI: 2.4,
   });
   if (!s) return null;
   const { scene } = s; stage._cam = s.camera;
 
-  const greyE = new THREE.LineBasicMaterial({ color: '#7f93a8' });
+  const greyE = new THREE.LineBasicMaterial({ color: '#9fb0c2' });
   const blueE = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.6 });
   const shellMat = new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 0.95 });
-  const glass = new THREE.MeshStandardMaterial({ color: '#cddae6', transparent: true, opacity: 0.2, depthWrite: false });
-  const conc = new THREE.MeshStandardMaterial({ color: '#c7d0da', roughness: 0.95 });
-  const cutF = new THREE.MeshStandardMaterial({ color: '#56677a', roughness: 1 });
+  const glass = new THREE.MeshStandardMaterial({ color: '#eef3f8', transparent: true, opacity: 0.1, depthWrite: false });
+  const conc = new THREE.MeshStandardMaterial({ color: '#eef2f6', roughness: 0.95 });
+  const cutF = new THREE.MeshStandardMaterial({ color: '#1a73bb', roughness: 1 });
   const podMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 });
-  const greyMat = new THREE.MeshStandardMaterial({ color: '#aebbc8', roughness: 0.8 });
+  const greyMat = new THREE.MeshStandardMaterial({ color: '#e3e9ef', roughness: 0.8 });
 
   // existing building (not ours): back wall, side walls cut low, roof as glass, mezzanine deck
   const bldg = new THREE.Group(); bldg.userData.edge = greyE; scene.add(bldg);
-  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, new THREE.MeshStandardMaterial({ color: '#dfe6ed', roughness: 1 }));
+  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, new THREE.MeshStandardMaterial({ color: '#f6f8fb', roughness: 1 }));
   // end walls and roof are cut: solid concrete at the back, dark cut faces where the section slices them
   box(bldg, 22, 100, 40, 470, -DEPTH / 2, -DEPTH / 2 + 7, conc);
   box(bldg, 1160, 100, 1178, 470, -DEPTH / 2, -DEPTH / 2 + 7, conc);
@@ -286,7 +286,7 @@ export function building(stage, { reduced = false } = {}) {
   box(bldg, 1160, 100, 1178, 470, -DEPTH / 2 + 7.25, DEPTH / 2, glass);
   box(bldg, 22, 88, 1178, 100, -DEPTH / 2, DEPTH / 2, glass);
   box(bldg, 780, 290, 1160, 302, -DEPTH / 2, DEPTH / 2, greyMat);
-  const ground = new THREE.Mesh(new THREE.BoxGeometry(BX(1200) - BX(0), 0.4, DEPTH + 8), new THREE.MeshStandardMaterial({ color: '#dbe3eb', roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(BX(1200) - BX(0), 0.4, DEPTH + 8), new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 1 }));
   ground.position.set(0, BY(512), 0); ground.receiveShadow = true; scene.add(ground);
 
   // the pod and its air handler (supplied with the pod)

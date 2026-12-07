@@ -222,9 +222,7 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
         if (ox > 0 && oy > 0) { const d = oy / 2 + 0.5, s = a.y <= b.y ? 1 : -1; a.y -= d * s; b.y += d * s; }
       }
     }
-    const few = w < 600; const keep = new Set(['3', '1', '5', sel]);
-    L.forEach((l) => { l.t.el.style.opacity = few && !keep.has(l.t.id) ? '0' : ''; });
-    L.forEach((l) => { l.t.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, -100%)`; });
+        L.forEach((l) => { l.t.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, -100%)`; });
     if (visible && !document.hidden && (e < 1 || !reduced)) loop();
   }
   function loop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }

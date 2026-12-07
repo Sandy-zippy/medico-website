@@ -478,3 +478,21 @@ html.lx-cta-on .nav-btn,html.lx-cta-on .ft-top .btn,html.lx-foot-on .nav-btn{opa
 .lx-block{background:rgba(6,22,40,.72)!important;backdrop-filter:blur(10px)}
 .lx-block dt{color:rgba(255,255,255,.72)!important}.lx-block dd{color:#fff!important}
 @media (max-width:599px){.lx-pkg .tt{font-size:24px}}
+/* round 10 */
+@media (max-width:599px){.lx-stage .lx-tag b{font-size:.75rem;padding:4px 6px}}
+.lx-sched .lbl3{display:none}
+@media (max-width:959px){
+ .lx-sched .bl{display:none}
+ .lx-sched .lbl3{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font:600 .875rem/1.2 var(--display);color:#fff}
+ .lx-sched .lbl3 span{display:flex;align-items:center;gap:6px}
+ .lx-sched .lbl3 span::before{content:"";width:12px;height:12px;border-radius:3px}
+ .lx-sched .lbl3 .p::before{background:#fff}.lx-sched .lbl3 .s::before{background:repeating-linear-gradient(45deg,#8fc9f5 0 3px,#5aa9ec 3px 6px)}.lx-sched .lbl3 .t::before{background:#cfe6fb}.lx-sched .lbl3 .b::before{background:#2f86d6}
+}
+.lx-lesson{padding:var(--s-5) 0}
+.lx-pkg svg{max-height:380px;margin:0 auto}
+.lx-shrink svg{max-height:300px;margin:0 auto}
+.lx-sched svg{max-height:200px;margin:0 auto}
+@media (min-width:760px) and (max-width:959px){.lx-lesson-fx{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:var(--s-6)!important;align-items:start}}
+.lx-prog-grid{align-items:start!important}
+@media (min-width:960px){.lx-shot-now{position:sticky;top:110px}}
+.lx-hero-copy p{text-wrap:pretty}
