@@ -25,7 +25,7 @@ function zoom(svg, to, ms = 900) {
 
 // lazy 3D scenes (labfx.js); each falls back to the drawn SVG when WebGL is missing
 let FX = null;
-const fx = () => (FX = FX || import('./labfx.js?v=1'));
+const fx = () => (FX = FX || import('./labfx.js?v=2'));
 const fxApi = {};
 function lazy3d(sel, name, wrapSel) {
   const el = document.querySelector(sel);

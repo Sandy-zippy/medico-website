@@ -17,7 +17,7 @@ function glowTex() {
 }
 
 // shared stage: renderer, lights, camera fit, drag-to-turn, visibility-driven loop
-function makeStage(stage, { reduced, corners, view }) {
+function makeStage(stage, { reduced, corners, view, hemi = [0xffffff, 0xb8c8d8, 1.8], sunI = 2.2 }) {
   const canvas = stage.querySelector('canvas');
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return null; }
@@ -25,8 +25,8 @@ function makeStage(stage, { reduced, corners, view }) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, 1, 3000);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c8d8, 1.8));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  scene.add(new THREE.HemisphereLight(...hemi));
+  const sun = new THREE.DirectionalLight(0xffffff, sunI);
   sun.position.set(-30, 70, 40); sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 40, bottom: -40, near: 1, far: 200 });
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.bias = -0.0005;
@@ -114,12 +114,10 @@ const PATHS = [
   [[950, 905], [950, 760], [848, 760], [770, 760], [760, 700], [760, 616], [700, 560], [700, 470]],
   [[950, 905], [950, 760], [1058, 760], [1150, 760], [1160, 700], [1160, 616], [1160, 470]],
 ];
-function roomColour(id) {
-  const pa = PA[id];
-  if (id === '1') return C('#9cc3e6');
-  if (pa > 0) return C('#7fb2de').lerp(C('#1a73bb'), (pa - 12.5) / 7.5);
-  return C('#4c7aa6').lerp(C('#0c4379'), (-pa - 7.5) / 7.5);
-}
+// night plan: lit floors glow by pressure (blue rises, indigo sinks)
+const GLOW = { 1: '#7cc4ff', 2: '#3d9bf0', 3: '#1f7fe0', 4: '#7d86f2', 5: '#5560e6' };
+function roomColour(id) { return C(GLOW[id] || '#2a4d72'); }
+const DARK = C('#1b3b5e');
 
 export function route(stage, { reduced = false } = {}) {
   const corners = [];
@@ -127,43 +125,54 @@ export function route(stage, { reduced = false } = {}) {
   const s = makeStage(stage, {
     reduced, corners,
     view: (narrow) => ({ theta: narrow ? Math.PI / 2 + 0.2 : -0.12, phi: narrow ? 0.55 : 0.78, target: new THREE.Vector3(X(720), 0.6, Z(650)) }),
+    hemi: [0xdbeaf8, 0x3b5f85, 1.5], sunI: 1.5,
   });
   if (!s) return null;
   const { scene } = s; stage._cam = s.camera;
 
-  // floor plate
-  const plate = new THREE.Mesh(new THREE.BoxGeometry(X(1272) - X(168), 0.4, Z(840) - Z(392)), new THREE.MeshStandardMaterial({ color: '#f4f7fa', roughness: 0.95 }));
+  // floor plate with a faint drawing grid
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(X(1272) - X(168) + 2, 0.4, Z(840) - Z(392) + 2), new THREE.MeshStandardMaterial({ color: '#10304f', roughness: 0.9 }));
   plate.position.set((X(1272) + X(168)) / 2, -0.2, (Z(840) + Z(392)) / 2); plate.receiveShadow = true; scene.add(plate);
-  // rooms: floor tile + glassy low walls
-  const WALL = 2.6;
+  const grid = new THREE.GridHelper(80, 80, '#2b5a86', '#1c4268'); grid.position.y = -0.18; grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
+  // rooms: floor tile + solid wall panels around each room
+  const WALL = 1.9, T = 0.2;
   const tiles = [];
-  const wallMat = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.28, roughness: 0.2, depthWrite: false });
-  const edgeMat = new THREE.LineBasicMaterial({ color: '#9fb3c8' });
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#e6edf4', roughness: 0.55 });
+  const capMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
   ROOMS.forEach(([id, x1, y1, x2, y2]) => {
-    const w = X(x2) - X(x1) - 0.18, d = Z(y2) - Z(y1) - 0.18;
-    const mat = new THREE.MeshStandardMaterial({ color: '#eef2f6', roughness: 0.7, emissive: '#000000' });
-    const tile = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), mat);
-    tile.position.set((X(x1) + X(x2)) / 2, 0.08, (Z(y1) + Z(y2)) / 2); tile.receiveShadow = true; tile.userData.id = id;
+    const w = X(x2) - X(x1), d = Z(y2) - Z(y1), cx = (X(x1) + X(x2)) / 2, cz = (Z(y1) + Z(y2)) / 2;
+    const mat = new THREE.MeshStandardMaterial({ color: DARK.clone(), roughness: 0.6, emissive: '#000000' });
+    const tile = new THREE.Mesh(new THREE.BoxGeometry(w - T, 0.12, d - T), mat);
+    tile.position.set(cx, 0.06, cz); tile.receiveShadow = true; tile.userData.id = id;
     scene.add(tile); tiles.push(tile);
-    const box = new THREE.BoxGeometry(w, WALL, d);
-    const wall = new THREE.Mesh(box, wallMat); wall.position.set(tile.position.x, WALL / 2, tile.position.z); wall.castShadow = true; scene.add(wall);
-    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(box), edgeMat); ed.position.copy(wall.position); scene.add(ed);
+    [[w, T, cx, cz - d / 2], [w, T, cx, cz + d / 2], [T, d, cx - w / 2, cz], [T, d, cx + w / 2, cz]].forEach(([ww, dd, x, z]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(ww, WALL, dd), wallMat); m.position.set(x, WALL / 2, z); m.castShadow = m.receiveShadow = true; scene.add(m);
+      const c = new THREE.Mesh(new THREE.BoxGeometry(ww + 0.01, 0.04, dd + 0.01), capMat); c.position.set(x, WALL + 0.02, z); scene.add(c);
+    });
   });
   // door into the pod
-  const door = new THREE.Mesh(new THREE.BoxGeometry(X(985) - X(915), 0.2, 0.5), new THREE.MeshStandardMaterial({ color: '#1a73bb' }));
+  const door = new THREE.Mesh(new THREE.BoxGeometry(X(985) - X(915), 0.2, 0.6), new THREE.MeshBasicMaterial({ color: '#7cc4ff' }));
   door.position.set(X(950), 0.1, Z(836)); scene.add(door);
 
   // paths as tubes, drawn progressively
   const curves = PATHS.map((pts) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(X(x), 0.55, Z(y))), false, 'catmullrom', 0.2));
   const tubes = curves.map((c, i) => {
     const g = new THREE.TubeGeometry(c, 160, 0.16, 10, false);
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: i === 2 ? '#0c4379' : '#1a73bb', emissive: i === 2 ? '#0c4379' : '#1a73bb', emissiveIntensity: 0.35 }));
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: i === 2 ? '#c3c8ff' : '#bfe3ff' }));
     m.geometry.setDrawRange(0, 0); scene.add(m); return m;
   });
-  const walker = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 16), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#1a73bb', emissiveIntensity: 0.9 }));
+  const walker = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 16), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
   walker.castShadow = true; scene.add(walker);
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: '#5aa9ec', transparent: true, depthWrite: false, opacity: 0.85 }));
   halo.scale.set(3.4, 3.4, 1); scene.add(halo);
+  // air: motes that stream along each path in the direction the air moves
+  // (non-hazardous: back out toward the door; hazardous: in toward the clean room)
+  const AIRDIR = [-1, -1, 1], N = 26, tex = glowTex();
+  const air = curves.map((c, i) => {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 1.0, map: tex, color: i === 2 ? '#c9ccff' : '#d6eeff', transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending }));
+    scene.add(pts); return { pts, c, len: c.getLength() };
+  });
 
   // tags
   const tagsEl = stage.querySelector('.lx-rtags');
@@ -202,12 +211,24 @@ export function route(stage, { reduced = false } = {}) {
     const want = st === 3 ? ['1', '2', '3', '4', '5'] : LIT[st].slice(0, 1 + Math.floor(pe * (LIT[st].length - 1) + 0.15));
     tiles.forEach((t) => {
       const on = want.includes(t.userData.id);
-      const target = on ? roomColour(t.userData.id) : C('#eef2f6').lerp(roomColour(t.userData.id), PA[t.userData.id] && RNAME[t.userData.id] ? 0.18 : 0);
+      const target = on ? roomColour(t.userData.id) : DARK;
       t.material.color.lerp(target, 0.08);
-      t.material.emissive.copy(on ? roomColour(t.userData.id) : C('#000000')); t.material.emissiveIntensity = on ? 0.18 : 0;
+      t.material.emissive.copy(roomColour(t.userData.id)); t.material.emissiveIntensity += ((on ? 0.55 : 0) - t.material.emissiveIntensity) * 0.08;
     });
     lit.clear(); want.forEach((x) => lit.add(x));
-    return intro < 1 || p < 1;
+    air.forEach((a, i) => {
+      const show = (st === 3 && i > 0) || (st === i && p >= 1) ? 1 : 0;
+      a.pts.material.opacity += (show * 0.95 - a.pts.material.opacity) * 0.06;
+      if (a.pts.material.opacity < 0.01) return;
+      const arr = a.pts.geometry.attributes.position.array;
+      for (let j = 0; j < N; j++) {
+        let u = ((j / N) + AIRDIR[i] * now / (a.len * 900)) % 1; if (u < 0) u += 1;
+        a.c.getPointAt(u, v3);
+        arr[j * 3] = v3.x + Math.sin(j * 7.3) * 0.25; arr[j * 3 + 1] = 0.9 + Math.sin(j * 3.1 + now / 400) * 0.25; arr[j * 3 + 2] = v3.z + Math.cos(j * 5.7) * 0.25;
+      }
+      a.pts.geometry.attributes.position.needsUpdate = true;
+    });
+    return true;
   };
   s.after = () => place(tags.map((t) => ({ node: t.node, p: t.p, show: lit.has(t.id) })));
   s.kick();
@@ -239,25 +260,33 @@ export function building(stage, { reduced = false } = {}) {
   const s = makeStage(stage, {
     reduced, corners,
     view: (narrow) => ({ theta: narrow ? 0.5 : 0.42, phi: narrow ? 1.1 : 1.12, target: new THREE.Vector3(0, BY(280), 0) }),
+    hemi: [0xffffff, 0x8696a8, 1.15], sunI: 2.8,
   });
   if (!s) return null;
   const { scene } = s; stage._cam = s.camera;
 
-  const greyE = new THREE.LineBasicMaterial({ color: '#b8c6d4' });
+  const greyE = new THREE.LineBasicMaterial({ color: '#7f93a8' });
   const blueE = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.6 });
   const shellMat = new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 0.95 });
-  const glass = new THREE.MeshStandardMaterial({ color: '#dfe8f1', transparent: true, opacity: 0.22, depthWrite: false });
+  const glass = new THREE.MeshStandardMaterial({ color: '#cddae6', transparent: true, opacity: 0.2, depthWrite: false });
+  const conc = new THREE.MeshStandardMaterial({ color: '#c7d0da', roughness: 0.95 });
+  const cutF = new THREE.MeshStandardMaterial({ color: '#56677a', roughness: 1 });
   const podMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 });
-  const greyMat = new THREE.MeshStandardMaterial({ color: '#cdd6df', roughness: 0.8 });
+  const greyMat = new THREE.MeshStandardMaterial({ color: '#aebbc8', roughness: 0.8 });
 
   // existing building (not ours): back wall, side walls cut low, roof as glass, mezzanine deck
   const bldg = new THREE.Group(); bldg.userData.edge = greyE; scene.add(bldg);
-  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 1 }));
-  box(bldg, 22, 100, 40, 470, -DEPTH / 2, DEPTH / 2, glass);
-  box(bldg, 1160, 100, 1178, 470, -DEPTH / 2, DEPTH / 2, glass);
-  box(bldg, 40, 92, 1160, 100, -DEPTH / 2, DEPTH / 2, glass);
+  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, new THREE.MeshStandardMaterial({ color: '#dfe6ed', roughness: 1 }));
+  // end walls and roof are cut: solid concrete at the back, dark cut faces where the section slices them
+  box(bldg, 22, 100, 40, 470, -DEPTH / 2, -DEPTH / 2 + 7, conc);
+  box(bldg, 1160, 100, 1178, 470, -DEPTH / 2, -DEPTH / 2 + 7, conc);
+  box(bldg, 22, 100, 40, 470, -DEPTH / 2 + 7, -DEPTH / 2 + 7.25, cutF, false);
+  box(bldg, 1160, 100, 1178, 470, -DEPTH / 2 + 7, -DEPTH / 2 + 7.25, cutF, false);
+  box(bldg, 22, 100, 40, 470, -DEPTH / 2 + 7.25, DEPTH / 2, glass);
+  box(bldg, 1160, 100, 1178, 470, -DEPTH / 2 + 7.25, DEPTH / 2, glass);
+  box(bldg, 22, 88, 1178, 100, -DEPTH / 2, DEPTH / 2, glass);
   box(bldg, 780, 290, 1160, 302, -DEPTH / 2, DEPTH / 2, greyMat);
-  const ground = new THREE.Mesh(new THREE.BoxGeometry(BX(1200) - BX(0), 0.4, DEPTH + 8), new THREE.MeshStandardMaterial({ color: '#f3f6f9' }));
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(BX(1200) - BX(0), 0.4, DEPTH + 8), new THREE.MeshStandardMaterial({ color: '#dbe3eb', roughness: 1 }));
   ground.position.set(0, BY(512), 0); ground.receiveShadow = true; scene.add(ground);
 
   // the pod and its air handler (supplied with the pod)
@@ -273,7 +302,7 @@ export function building(stage, { reduced = false } = {}) {
   const parts = {};
   const mk = (k) => {
     const g = new THREE.Group(); g.userData.edge = blueE; g.userData.part = k; scene.add(g);
-    g.userData.mat = new THREE.MeshStandardMaterial({ color: '#8fb8de', roughness: 0.45, emissive: '#1a73bb', emissiveIntensity: 0, transparent: true, opacity: 1 });
+    g.userData.mat = new THREE.MeshStandardMaterial({ color: '#2f86d6', roughness: 0.4, metalness: 0.1, emissive: '#1a73bb', emissiveIntensity: 0, transparent: true, opacity: 1 });
     parts[k] = g; return g;
   };
   let g = mk('slab'); const sm = g.userData.mat;
@@ -325,9 +354,9 @@ export function building(stage, { reduced = false } = {}) {
       pull[k] += ((sel === k ? 1 : 0) - pull[k]) * Math.min(1, dt * 6);
       grp.position.set(0, (1 - local) * 14 + pull[k] * 0.8, pull[k] * 5);
       const m = grp.userData.mat;
-      m.opacity = (0.15 + 0.85 * local) * (sel && sel !== k ? 0.35 : 1);
-      m.emissiveIntensity = sel === k ? 0.55 + Math.sin(now / 260) * 0.12 : (k === 'structure' || k === 'air') && !sel ? 0.18 + Math.sin(now / 400) * 0.12 : 0.05;
-      m.color.lerp(C(sel === k ? '#1a73bb' : '#8fb8de'), 0.12);
+      m.opacity = (0.15 + 0.85 * local) * (sel && sel !== k ? 0.4 : 1);
+      m.emissiveIntensity = sel === k ? 0.5 + Math.sin(now / 260) * 0.15 : 0.08;
+      m.color.lerp(C(sel === k ? '#1f8cf0' : sel ? '#9fb2c6' : '#2f86d6'), 0.12);
     });
     // narrow screens: move in on the selected part
     const close = sel && stage.clientWidth < 600;
@@ -335,7 +364,7 @@ export function building(stage, { reduced = false } = {}) {
     tg.lerp(t, 0.08); zoomK += ((close ? 1 : 0) - zoomK) * 0.08;
     const sway = reduced || s.drag ? 0 : Math.sin(now / 3000) * 0.06;
     s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4, s.phi + s.dPhi, s.fit * (1 - 0.4 * zoomK), tg);
-    return intro < 1;
+    return intro < 1 || Math.abs(pull[sel] - 1) > 0.01 || !!sel;
   };
   tg.copy(s.target);
   s.after = () => place(tags.map((t) => ({ node: t.node, p: v3.copy(t.p).add(new THREE.Vector3(0, pull[t.k] * 0.8, pull[t.k] * 5)).clone(), show: sel === t.k })));
