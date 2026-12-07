@@ -363,7 +363,7 @@ export function building(stage, { reduced = false } = {}) {
     const t = close ? tags.find((x) => x.k === sel).c : s.target;
     tg.lerp(t, 0.08); zoomK += ((close ? 1 : 0) - zoomK) * 0.08;
     const sway = reduced ? 0 : Math.sin(now / 3000) * 0.06;
-    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4 + (ext !== null ? (0.5 - ext) * 0.7 : 0), s.phi + s.dPhi + (ext !== null ? (0.5 - ext) * 0.25 : 0), s.fit * (ext !== null ? 1.3 - 0.25 * ext : 1) * (1 - 0.22 * zoomK), tg);
+    s.place(s.theta + s.dTheta + sway - (1 - ease(intro)) * 0.4 + (ext !== null ? (0.5 - ext) * 0.7 : 0), s.phi + s.dPhi + (ext !== null ? (0.5 - ext) * 0.25 : 0), s.fit * (ext !== null ? (s.narrow ? 1.1 - 0.06 * ext : 1.3 - 0.25 * ext) : 1) * (1 - 0.22 * zoomK), tg);
     return intro < 1 || Math.abs(pull[sel] - 1) > 0.01 || !!sel;
   };
   tg.copy(s.target);
