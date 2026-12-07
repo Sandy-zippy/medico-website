@@ -274,6 +274,7 @@ export function building(stage, { reduced = false } = {}) {
   const blueE = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.6 });
   const shellMat = new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 0.95 });
   const glass = new THREE.MeshStandardMaterial({ color: '#eef3f8', transparent: true, opacity: 0.1, depthWrite: false });
+  glass.visible = false; // end walls and roof shown as outlines only
   const conc = new THREE.MeshStandardMaterial({ color: '#eef2f6', roughness: 0.95 });
   const cutF = new THREE.MeshStandardMaterial({ color: '#1a73bb', roughness: 1 });
   const podMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 });
@@ -364,7 +365,7 @@ export function building(stage, { reduced = false } = {}) {
       m.color.lerp(C(sel === k ? '#1f8cf0' : sel ? '#9fb2c6' : '#2f86d6'), 0.12);
     });
     // narrow screens: move in on the selected part
-    const close = sel && stage.clientWidth < 600;
+    const close = false;
     const t = close ? tags.find((x) => x.k === sel).c : s.target;
     tg.lerp(t, 0.08); zoomK += ((close ? 1 : 0) - zoomK) * 0.08;
     const sway = reduced || s.drag ? 0 : Math.sin(now / 3000) * 0.06;
