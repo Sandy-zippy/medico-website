@@ -768,3 +768,18 @@ main .lx-pin .lx-again-copy h2{color:#fff}
 /* Footer offices: no slide-in offset, so the 2x2 grid lines up even while it fades in */
 .ft-offices li{transform:none!important}
 @media (min-width:760px){.ft-offices li:nth-child(odd){padding-left:0!important;border-left:0!important}}
+
+/* round 22 */
+.lx-pin-press{height:300vh}.lx-pin-route{height:280vh}.lx-pin-scope{height:380vh}
+.lx-chips{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lx-pin-press .lx-note{min-height:0}
+/* building scene on a light band so three scenes in a row don't read the same */
+.lx-pin-scope{background:linear-gradient(180deg,#eef3f8,#dfe8f1);color:var(--ink,#0d1b2e)}
+main .lx-pin-scope h2{color:#0c2a48}
+.lx-pin-scope .lx-beats b{color:#0c2a48}
+.lx-pin-scope .lx-beats span{color:#3d4f63}
+.lx-pin-scope .lx-beats li::before{background:rgba(12,42,72,.15)}
+.lx-pin-scope .lx-beats li.on::before{background:#1a73bb}
+.lx-pin-scope .lx-key,.lx-pin-scope .lx-key span{color:#3d4f63!important}
+.lx-pin-scope .lx-pin-bar{background:#1a73bb}
+@media (max-width:959px){.lx-pin-in{padding-top:108px}}
