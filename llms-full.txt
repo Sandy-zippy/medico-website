@@ -104,25 +104,12 @@ Lorem Ipsum is simply dummy text of the printing and typesetting industry.
 At Team Medico, we pride ourselves on quality craftsmanship, cost-effectiveness, reliability, and client satisfaction. Our in-house Design, Build, and Product Specialist teams are dedicated to providing you with years of experience in the design and build of your envisioned medical clinic.
 Unlike most commercial construction projects, professional medical clinic construction requires a specialized contractor to accommodate the unique needs of their industry. Our approach is to collaborate with your inspired vision and to create a space for success: Planning, Design, and Construction Management.
 ### WHAT OUR CLIENTS SAY ABOUT US
-I sought out Opria Group knowing they had a background in Optometry design and build. For someone new to construction, I am grateful for the team's guidance and suggestions especially since the unit is so small; they made every square foot count. The design and finishing is absolutely beautiful and I have already hired them for the next project. Their work is professional and they treat you like family. Great experience!
-Dr. Sarai
-​​Medico construction built our first clinic- Crescent Health Clinic, an integrative wellness clinic in South Surrey. After meeting with a number of contractors regarding our clinic's unique needs we decided to work with Medico Construction. We initially were compelled to work with Team Medico because they offered a number of unique attributes: transparency, flexibility, and integrity. As this was the first experience for us we were not sure what to expect. Medico was able to articulate the scope of the project and was able to clearly communicate areas he anticipated there would be difficulties. This helped us manage our expectations and understand what the project entails including which factors he could control and which were beyond his control.
-Dr. Navnirat NibberCRESCENT HEALTH CLINIC
-Medico Construction was able to provide a competitive quote and I believe this steams largely from the strong relationships they have with their subcontractors and vendors. The relationships they have fostered are passed onto the customer resulting in faster work. Team Medico works hard to maintain integrity amongst vendors and their clients. They were central to the realization of a lifelong dream, building a therapeutic space for individuals to achieve optimal health, for which we are incredibly grateful.
-Dr. ChiamSIGMA EYE CARE
 It was very nice to work with a group of individuals whose background is in the Optometry industry. The knowledge of equipment, space planning requirements and patient flow was outstanding. Team Medico knew exactly what we needed for our exam lanes, dispensary and how to maximize the use of our equipment. Knowing that our contractor knew the importance of this really made us feel comfortable and really made us trust Medico. We are more than pleased with the outcome of our clinic.
 Dr. Gupta
-Medico Construction completed a full build out of my clinic from dirt floors to a finished optometry clinic and dispensary. I wanted a very particular in the look, function and materials that I wanted for my building. The final product met and exceeded my original vision in both aesthetics and function. For anyone wanting quality work in a timely manner, I highly recommend them.
-Dr. PetremanOrigins Optometry
-Medico construction built our first clinic- Crescent Health Clinic, an integrative wellness clinic in South Surrey. After meeting with a number of contractors regarding our clinic's unique needs we decided to work with Medico Construction. We initially were compelled to work with Team Medico because they offered a number of unique attributes: transparency, flexibility, and integrity. As this was the first experience for us we were not sure what to expect. Medico was able to articulate the scope of the project and was able to clearly communicate areas he anticipated there would be difficulties. This helped us manage our expectations and understand what the project entails including which factors he could control and which were beyond his control.
-Dr. NN
 Team Medico was easy to work with and very helpful during the entire process. They genuinely cared about our project and spent time and attention to ensure we had a beautiful, well-made clinic. They went above and beyond to pave as smooth a journey as possible for us.
 Dr. CY
-Dr. PG
 Team Medico completed a full build out of my 2600sf space from dirt floors to beautifully finished optometry clinic and optical dispensary. I was very particular in the look, function, and materials that I wanted for my building. The final product met and exceeded my original vision in both aesthetics and function. Medico’s method of communication is excellent and he managed the trades extremely well. I highly recommend Team Medico and their talented, skilled, experienced team for anyone wanting quality work.
-Dr. JP
-Team Medico was able to provide a competitive quote and I believe this steams largely from the strong relationships they have with their subcontractors and vendors. The relationships they have fostered are passed onto the customer resulting in faster work. Team Medico works hard to maintain integrity amongst vendors and their clients. They were central to the realization of a lifelong dream, building a therapeutic space for individuals to achieve optimal health, for which we are incredibly grateful.
-Dr. AC
+Dr. Petreman, Origins Optometry
 
 ## What To Consider When Choosing Your Clinic Flooring
 URL: https://www.medicoconstruction.com/blog/
@@ -209,7 +196,7 @@ Examine the designer’s past projects, focusing on healthcare facilities. Look 
 - How do you handle compliance with medical regulations?
 - Can you provide examples of projects similar to mine?
 #### Checking For Compliance Knowledge
-Ensure the designer understands healthcare standards such as ADA (Accessibility), HIPAA (patient privacy), and local fire and safety codes.
+Ensure the designer understands healthcare standards such as CSA Z8000, accessibility, patient privacy and the building code.
 ### Design Strategies That Put Patients First
 #### Creating Welcoming Reception Areas
 First impressions matter. A soothing reception area with comfortable seating, warm lighting, and calming colors sets a positive tone for patient visits.
@@ -242,7 +229,7 @@ Be upfront about your budget to ensure the designer tailors solutions that align
 A professional clinic designer is your partner in creating a functional, patient-focused, and regulation-compliant healthcare facility. From initial consultations to project execution, their expertise ensures your clinic reflects your values while meeting the demands of modern healthcare.
 Invest in a professional design today to create a space that enhances patient experiences, boosts staff productivity, and strengthens your brand identity.
 #### FAQs
-- How much does it cost to hire a clinic designer? Costs vary widely but typically range from $50 to $200 per square foot, depending on the project scope.
+- How much does it cost to hire a clinic designer? Costs vary widely with the project scope, so get a priced plan for your own unit.
 - What are the most common trends in clinic design? Current trends include biophilic elements, smart technology, and dedicated telemedicine rooms.
 - How long does a clinic design project take? Smaller clinics may take a few weeks, while larger facilities can require several months to complete.
 - Do clinic designers help with permits? Yes, many clinic designers assist with obtaining necessary permits to streamline the project.
@@ -253,7 +240,7 @@ URL: https://www.medicoconstruction.com/contact-us/
 
 #### CONTACT US
 ### Contact-Us
-We’re here to assist you every step of the way. Contact-us today for a free, no-obligation consultation to discuss your project needs. Whether you’re looking for expert guidance on medical clinic construction, design solutions, or general advice, our team of specialists is ready to help. We’ll respond to your inquiry within one business day (Monday to Friday) to ensure your questions are addressed promptly and effectively.
+We’re here to assist you every step of the way. Contact-us today for a consultation to discuss your project needs. Whether you’re looking for expert guidance on medical clinic construction, design solutions, or general advice, our team of specialists is ready to help. We’ll respond to your inquiry within one business day (Monday to Friday) to ensure your questions are addressed promptly and effectively.
 For general inquiries, please use the form on the right-hand side of this page. Share a few details about your project, and we’ll ensure that the right team member reaches out to you. Alternatively, you can email us directly at info@medicoconstruction.com
 Schedule a Discovery Call with our team to discuss your project needs today.
 #### British Columbia
@@ -275,7 +262,7 @@ URL: https://www.medicoconstruction.com/csa-z8000-standard/
 When it comes to providing quality healthcare, the planning, design, and construction of healthcare facilities must be considered. Poor design can contribute to infection transmission and negative health outcomes. With Canada’s aging population growing in number and healthcare continuing to represent the largest share of federal capital spending, standards are needed to effectively mitigate these risks and support improved clinical outcomes.
 The CSA Z8000 standard offers a comprehensive, Canada wide recognized baseline for the planning, design, and construction of hospitals and other healthcare facilities based on leading research linking better facility design to positive patient outcomes. Designing a medical clinic with compliance to the Z8000 Standard is a comprehensive process that involves careful planning and adherence to specific guidelines for healthcare facility design and construction.
 Team Medico is the one of the few medical clinic construction contractors in BC who design clinics based on the high standard set by CSA Z8000. We meet and exceed all codes and requirements and strive towards full sustainability.
-Remember that healthcare facility design is a complex process, and it’s essential to work closely with experts and consultants who are well-versed in the Z8000 Standard and healthcare regulations to ensure a safe, efficient, and compliant clinic design. Contact us for free consultation.
+Remember that healthcare facility design is a complex process, and it’s essential to work closely with experts and consultants who are well-versed in the Z8000 Standard and healthcare regulations to ensure a safe, efficient, and compliant clinic design. Contact us for a consultation.
 ### OUR CORE VALUES
 Our team is committed to meeting and exceeding our client’s expectations for quality, cost-efficiency, and most importantly, timely project completion guided by the following core values:
 #### QUALITY SERVICE
@@ -359,7 +346,7 @@ Source: https://www.csagroup.org/
 URL: https://www.medicoconstruction.com/form-submitted/
 
 Thank you for reaching out to us! We’re thrilled to have the opportunity to assist you. Your information has been received, and a member of our dedicated team will be in touch with you shortly to guide you through the next steps.
-At Medico Construction & Design , we pride ourselves on delivering personalized experiences tailored to your unique needs and aspirations. Recently, we completed an exciting project for Coquitlam Animal Hospital: Coquitlam, BC , where we helped transform their business operations and created a stunning design tailored to their vision. This success story reflects our commitment to excellence and the ability to deliver results that truly make a difference.
+At The Medico Group, we pride ourselves on delivering personalized experiences tailored to your unique needs and aspirations. Recently, we completed an exciting project for Coquitlam Animal Hospital: Coquitlam, BC , where we helped transform their business operations and created a stunning design tailored to their vision. This success story reflects our commitment to excellence and the ability to deliver results that truly make a difference.
 We’re excited to bring the same level of dedication and creativity to your project. Whether you’re seeking Clinic Construction or exploring options, we’re here to provide the support and expertise you deserve.
 If you have any immediate questions or require further assistance, don’t hesitate to contact us directly at infor@medicoconstruction.com. Our team is always here to help.
 We truly appreciate the trust you’ve placed in us and look forward to building a strong and lasting relationship. Connecting with you soon will be an exciting opportunity to better understand your goals and work together to achieve them.
@@ -383,7 +370,7 @@ Healthcare facilities must meet stringent safety and operational standards. Inco
 - Staff Zones: Include dedicated areas for breaks, meetings, and administrative tasks.
 #### Technology Integration
 - Telehealth Capabilities: Incorporate spaces designed for virtual consultations.
-- Smart Systems: Integrate IoT devices for lighting, HVAC, and security management.
+- Smart Systems: Integrate IoT devices for lighting, mechanical, and security management.
 - Medical Equipment Accommodation: Plan for the efficient placement of large and small medical devices.
 #### Aesthetic Considerations
 - Calming Colors: Use soft, neutral tones to create a relaxing atmosphere.
@@ -448,12 +435,12 @@ Patient safety is of paramount importance in healthcare environments. Designers 
 #### Workflow Efficiency
 Healthcare facilities are fast-paced environments with complex workflows involving multiple healthcare professionals. Design the layout with a focus on functional zones, such as patient intake, examination rooms, and support areas. By carefully integrating such strategies, medical clinic construction projects can optimize workflow efficiency, delivering a facility that meets the operational needs of healthcare professionals and enhances the overall patient experience.
 #### Sustainable Design
-Healthcare facilities have a significant environmental impact due to energy consumption, waste generation, and water usage. Install energy-efficient lighting systems and HVAC (heating, ventilation, and air conditioning) systems. Explore the integration of renewable energy sources, such as solar panels or geothermal systems. Prioritize the use of eco-friendly and recycled materials in construction. Green building materials reduce the environmental impact of construction and contribute to healthier indoor air quality.
+Healthcare facilities have a significant environmental impact due to energy consumption, waste generation, and water usage. Install energy-efficient lighting systems and mechanical (heating, ventilation, and air conditioning) systems. Explore the integration of renewable energy sources, such as solar panels or geothermal systems. Prioritize the use of eco-friendly and recycled materials in construction. Green building materials reduce the environmental impact of construction and contribute to healthier indoor air quality.
 #### Emergency Preparedness
 Designing healthcare facilities to be resilient and adaptable in emergencies is crucial. Conduct a comprehensive risk assessment for potential emergencies, including natural disasters, fire, and other safety hazards. This includes considering emergency exits, evacuation routes, medical supply storage, and backup power systems. Close collaboration between designers, healthcare professionals, and emergency response teams ensures that facilities are well-equipped to effectively manage a wide range of emergency scenarios.
 #### Conclusion
 Embracing patient-centered design, creating healing spaces, and integrating digital health solutions can transform the healthcare industry. Designers can play a key role in fostering well-being, enhancing communication, and encouraging preventive care.
-Here at Team Medico, we understand both the importance of patient-first design and how to create medical clinics that put the patient experience at the forefront of any business model. Talk to us today & book a free consultation.
+Here at Team Medico, we understand both the importance of patient-first design and how to create medical clinics that put the patient experience at the forefront of any business model. Talk to us today & book a consultation.
 
 ## Leasing Vs. Buying Medical Office Space
 URL: https://www.medicoconstruction.com/leasing-vs-buying-medical-office-space/
@@ -505,7 +492,7 @@ We track the numbers closely and make adjustments to maximize impact.
 ### Step-6:
 ### Doubling Down
 We double down on what’s working and continue experimenting with new channels to uncover additional growth opportunities.
-### Get A Taste Of How We Can Help, Book A Free Discovery Call To Learn How We Can Help You “outrun” Your Competition.​
+### Book A Discovery Call And See How We Help You Outrun Your Competition.​
 
 ## Medical Clinic Construction In Vancouver
 URL: https://www.medicoconstruction.com/medical-clinic-construction-in-vancouver/
@@ -516,7 +503,7 @@ Building a medical clinic is a complex yet rewarding endeavor. Unlike standard c
 ### Understanding The Basics Of Medical Clinic Construction
 #### What Sets Medical Clinics Apart From Standard Construction Projects?
 Medical clinics are not just buildings; they are centers for patient care and healing. This distinction requires:
-- Specialized infrastructure: HVAC systems for infection control, durable surfaces for hygiene, and advanced plumbing for medical equipment.
+- Specialized infrastructure: mechanical systems for infection control, durable surfaces for hygiene, and advanced plumbing for medical equipment.
 - Regulatory compliance: Clinics must adhere to strict health and safety codes, ensuring patient well-being and operational functionality.
 #### The Role Of Experienced Builders In Healthcare Spaces
 Vancouver’s construction landscape is competitive, but not all contractors specialize in medical clinic projects. Hiring experts ensures:
@@ -547,7 +534,7 @@ Modern clinics focus on creating comfortable, welcoming environments. Popular de
 #### Sustainability In Healthcare Construction
 Eco-friendly practices are becoming a priority for healthcare facilities in Vancouver. Key initiatives include:
 - Using sustainable materials like bamboo flooring or recycled steel.
-- Installing energy-efficient HVAC and lighting systems.
+- Installing energy-efficient mechanical and lighting systems.
 - Pursuing LEED certification to reduce the building’s carbon footprint.
 #### Technology Integration In Modern Clinics
 From streamlined operations to enhanced patient care, technology plays a pivotal role:
@@ -586,7 +573,7 @@ Local contractors and designers bring invaluable expertise:
 #### Conclusion
 Building a medical clinic in Vancouver requires careful planning, adherence to regulations, and collaboration with experienced professionals. By focusing on patient-centered design, sustainability, and cutting-edge technology, you can create a facility that meets both current needs and future demands. Partnering with local experts ensures a seamless construction process and a final product that benefits patients and practitioners alike.
 #### FAQs
-- What is the average cost of building a medical clinic in Vancouver? Costs typically range between $300-$500 per square foot, depending on design complexity and equipment needs.
+- What is the average cost of building a medical clinic in Vancouver? Costs depend on design complexity and equipment needs, so get a priced plan for your own unit.
 - How long does it take to construct a medical clinic in Vancouver? Construction timelines average 9-18 months, including planning and permitting phases.
 - Are there specific regulations for medical facilities in Vancouver? Yes, clinics must comply with local health authority guidelines, CSA standards, and building codes.
 - Can existing spaces be converted into medical clinics? Yes, retrofitting commercial spaces is a cost-effective option, though it requires careful planning to meet compliance standards.
@@ -622,7 +609,7 @@ Modern clinics rely heavily on technology. Ensure your design accommodates:
 Surrey’s multicultural population means clinics should cater to diverse needs, including multilingual signage and culturally sensitive design elements.
 #### Incorporating Sustainability
 Surrey’s commitment to sustainability can be reflected in eco-friendly designs:
-- Use energy-efficient HVAC systems.
+- Use energy-efficient mechanical systems.
 - Incorporate renewable materials like bamboo flooring.
 - Install solar panels for renewable energy.
 #### Adhering To Local Regulations
@@ -697,10 +684,10 @@ Interactive displays help patients navigate the clinic effortlessly.
 #### 2. Telemedicine Spaces
 Design rooms optimized for virtual consultations, a growing trend in Vancouver clinics.
 #### 3. Smart Energy Systems
-Automated lighting and HVAC systems enhance energy efficiency while reducing operational costs.
+Automated lighting and mechanical systems enhance energy efficiency while reducing operational costs.
 ### Vancouver-Specific Considerations
 #### 1. Local Building Codes
-Ensure compliance with Vancouver’s healthcare facility requirements, including accessibility standards under the BC Building Code.
+Ensure compliance with Vancouver’s healthcare facility requirements, including accessibility standards under the building code.
 #### 2. Seismic Safety
 Incorporate earthquake-resistant materials and designs to prioritize patient safety.
 #### 3. Climate Adaptation
@@ -740,7 +727,7 @@ What are the key considerations for medical clinic design in Vancouver? Key cons
 How can I make my medical clinic more eco-friendly? Use energy-efficient systems, incorporate recycled materials, and design for natural ventilation and lighting.
 What is biophilic design, and how does it apply to clinics? Biophilic design integrates natural elements like plants and light to create calming, patient-friendly spaces.
 What are the benefits of digital technology in clinic design? Digital wayfinding, smart systems, and telemedicine spaces improve patient experience and operational efficiency.
-Are there specific accessibility requirements for Vancouver clinics? Yes, clinics must meet BC Building Code accessibility standards, ensuring inclusivity for all patients.
+Are there specific accessibility requirements for Vancouver clinics? Yes, clinics must meet building code accessibility standards, ensuring inclusivity for all patients.
 How much does it cost to design a medical clinic in Vancouver? Costs vary based on size, materials, and technology but partnering with local experts helps manage expenses effectively.
 ### Conclusion
 Medical clinic design in Vancouver is an evolving field where functionality meets innovation. By focusing on patient comfort, sustainability, and modern trends, you can create a clinic that stands out in Vancouver’s competitive healthcare landscape. Whether you’re building from scratch or renovating an existing space, partnering with experienced professionals ensures a clinic that not only meets current demands but is future-ready.
@@ -774,12 +761,12 @@ Patient safety is of paramount importance in healthcare environments. Designers 
 #### Workflow Efficiency
 Healthcare facilities are fast-paced environments with complex workflows involving multiple healthcare professionals. Design the layout with a focus on functional zones, such as patient intake, examination rooms, and support areas. By carefully integrating such strategies, medical clinic construction projects can optimize workflow efficiency, delivering a facility that meets the operational needs of healthcare professionals and enhances the overall patient experience.
 #### Sustainable Design
-Healthcare facilities have a significant environmental impact due to energy consumption, waste generation, and water usage. Install energy-efficient lighting systems and HVAC (heating, ventilation, and air conditioning) systems. Explore the integration of renewable energy sources, such as solar panels or geothermal systems. Prioritize the use of eco-friendly and recycled materials in construction. Green building materials reduce the environmental impact of construction and contribute to healthier indoor air quality.
+Healthcare facilities have a significant environmental impact due to energy consumption, waste generation, and water usage. Install energy-efficient lighting systems and mechanical (heating, ventilation, and air conditioning) systems. Explore the integration of renewable energy sources, such as solar panels or geothermal systems. Prioritize the use of eco-friendly and recycled materials in construction. Green building materials reduce the environmental impact of construction and contribute to healthier indoor air quality.
 #### Emergency Preparedness
 Designing healthcare facilities to be resilient and adaptable in emergencies is crucial. Conduct a comprehensive risk assessment for potential emergencies, including natural disasters, fire, and other safety hazards. This includes considering emergency exits, evacuation routes, medical supply storage, and backup power systems. Close collaboration between designers, healthcare professionals, and emergency response teams ensures that facilities are well-equipped to effectively manage a wide range of emergency scenarios.
 #### Conclusion
 Embracing patient-centered design, creating healing spaces, and integrating digital health solutions can transform the healthcare industry. Designers can play a key role in fostering well-being, enhancing communication, and encouraging preventive care.
-Here at Team Medico, we understand both the importance of patient-first design and how to create medical clinics that put the patient experience at the forefront of any business model. Talk to us today & book a free consultation.
+Here at Team Medico, we understand both the importance of patient-first design and how to create medical clinics that put the patient experience at the forefront of any business model. Talk to us today & book a consultation.
 
 ## Modular Medical Clinic Design: Revolutionizing Healthcare Spaces
 URL: https://www.medicoconstruction.com/modular-medical-clinic-design/
@@ -873,7 +860,6 @@ Medical construction is now about refining spaces to focus energy on core patien
 - Physiotherapy
 - Chiropractor
 - Naturopathy
-- Hearing
 - Day Care
 - Med Spa
 - Psychiatry
@@ -889,7 +875,6 @@ View All
 - Physiotherapy
 - Chiropractor
 - Naturopathy
-- Hearing
 - Day Care
 - Cryotherapy
 - Psychiatry
@@ -899,28 +884,28 @@ View All
 URL: https://www.medicoconstruction.com/privacy-policy/
 
 ### Why Do We Have A Privacy Policy?
-At Medico Construction & Design, we believe in building relationships with our customers. These relationships are built on trust and respect and we believe that is the way a business should be operated. Part of establishing trust and respect is done by telling you what information we will require from you, how this information will be handled, and how this information will be kept safe. We know that your personal information is a valued asset and we want you to know that we will treat it that way.
+At The Medico Group, we believe in building relationships with our customers. These relationships are built on trust and respect and we believe that is the way a business should be operated. Part of establishing trust and respect is done by telling you what information we will require from you, how this information will be handled, and how this information will be kept safe. We know that your personal information is a valued asset and we want you to know that we will treat it that way.
 ### The Purpose Of The Following Document Is To Inform You Of:
 - Our information handling practices;
 - The reasons for these practices;
 - Security steps in place to protect your information; and
 - Your role in controlling your own personal information.
 ### Collecting Personal Information
-At Medico Construction & Design, we collect personal information to better serve your needs. Whether it be purchasing products and services from us or obtaining referrals and distribution requests, we are here to make sure that you get everything you need. In order to provide you with our wide variety of services, products, and promotions, we may collect the following information when necessary:
+At The Medico Group, we collect personal information to better serve your needs. Whether it be purchasing products and services from us or obtaining referrals and distribution requests, we are here to make sure that you get everything you need. In order to provide you with our wide variety of services, products, and promotions, we may collect the following information when necessary:
 - Contact and mailing information such as name, address, telephone numbers, fax numbers and email addresses
 - Credit information, and personal information
 - Any other relevant information which is necessary to provide you with our products and services.
 We may need to collect other personal information depending on the circumstances, but we will ask you directly and ensure that you agree.
 ### Safeguarding Your Personal Information
-Like you, we at Medico Construction & Design value your personal information. Part of valuing your personal information is making sure that it is protected and kept confidential. We achieve this by:
+Like you, we at The Medico Group value your personal information. Part of valuing your personal information is making sure that it is protected and kept confidential. We achieve this by:
 - keeping our records secure;
 - having up to date computer security such as passwords, encryption and firewalls;
 ### Controlling Your Personal Information
-We believe that part of establishing trust and integrity comes from allowing you to control your own personal information. As such, we will collect information about you on a voluntary basis. If you have questions or concerns about the handling of your personal information or wish to withdraw your consent, please contact Medico Construction & Design. Our representatives would be happy to assist you.
+We believe that part of establishing trust and integrity comes from allowing you to control your own personal information. As such, we will collect information about you on a voluntary basis. If you have questions or concerns about the handling of your personal information or wish to withdraw your consent, please contact The Medico Group. Our representatives would be happy to assist you.
 ### Accessing Your Personal Information
-Medico Construction & Design provides you with the opportunity to access your personal information that is held by us. If you require another copy of such information or further information, please contact Medico Construction & Design. Please note that a nominal fee may be charged based on the volume of information requested.
+The Medico Group provides you with the opportunity to access your personal information that is held by us. If you require another copy of such information or further information, please contact The Medico Group. Please note that a nominal fee may be charged based on the volume of information requested.
 ### Updating Your Personal Information
-Medico Construction & Design will do its best to ensure that your personal information is correct and kept current. A customer service representative would contact you to verify your personal information before any decisions are made or action is taken based on that information. We will keep your information as long as is necessary to continue to meet your customer needs and any legal requirements we may have. However, once your personal information is no longer needed, we will destroy it. If your personal information changes, please inform us of the change and any other information you feel is necessary. Also, if your personal information is incorrect, then please notify us of the correct information.
+The Medico Group will do its best to ensure that your personal information is correct and kept current. A customer service representative would contact you to verify your personal information before any decisions are made or action is taken based on that information. We will keep your information as long as is necessary to continue to meet your customer needs and any legal requirements we may have. However, once your personal information is no longer needed, we will destroy it. If your personal information changes, please inform us of the change and any other information you feel is necessary. Also, if your personal information is incorrect, then please notify us of the correct information.
 
 ## Choosing The Right Time To Build Your Clinic: The Impact Of Dropping Interest Rates In Canada
 URL: https://www.medicoconstruction.com/right-time-to-build-your-clinic/
@@ -939,7 +924,7 @@ Other Factors To Consider
 While the drop in interest rates is a compelling reason to consider building your clinic now, it’s essential to consider other factors that can impact the timing of your investment:
 - Market Demand: Assess the demand for healthcare services in your area. A high demand can ensure a steady flow of patients, making your clinic more viable.
 - Regulatory Environment: Stay informed about any changes in healthcare regulations that might affect your clinic’s operations or profitability.
-- Construction Costs: While interest rates are low, construction costs can fluctuate. Ensure that you have a clear understanding of current costs and potential future changes; something the team at Medico Construction & Design can help you navigate.
+- Construction Costs: While interest rates are low, construction costs can fluctuate. Ensure that you have a clear understanding of current costs and potential future changes; something the team at The Medico Group can help you navigate.
 - Personal Readiness: Finally, consider your personal and professional readiness to take on the responsibilities of owning and managing a clinic.
 Conclusion
 The right time to build your clinic is now, given the current economic environment in Canada, which offers a favorable opportunity with lower interest rates. The decision to build a clinic is multifaceted, but by carefully analyzing your financial situation and market conditions, you can make a well-informed choice that aligns with your goals. Seizing this moment could lay the foundation for a thriving healthcare practice, benefiting both your career and the community you serve.
@@ -951,7 +936,7 @@ URL: https://www.medicoconstruction.com/sectors/
 #### Full-Service Turn-Key Design And Construction Solutions For Medical Professionals.
 #### Medical
 “DESIGNING A BETTER HEALTHCARE EXPERIENCE”
-Medico Construction and Design believes that today’s healthcare facilities should provide a comfortable welcoming space that not only promotes healing but also creates an environment that evokes tranquility.
+The Medico Group believes that today’s healthcare facilities should provide a comfortable welcoming space that not only promotes healing but also creates an environment that evokes tranquility.
 View Portfolio
 #### PHARMACY
 "YOUR HEALTH. OUR EXPERTISE "
@@ -961,7 +946,7 @@ At Team Medico, we focus on increasing productivity through task specific areas 
 Medico aims to create a space that is not only functionally efficient but also offers patient privacy and comfort. This is done by considering day to day functions of the office while also paying attention to design details that will help create an inviting environment for the patients.
 #### OPTOMETRY
 "CLEAR DESIGN CLEAR VISION OR OPTIMIZING YOUR EYE CARE SPACE"
-Medico Construction and Design aims to create a clinic that not only has aesthetic appeal but is also accessible and functional. Everything is thought out from the exam rooms to the display units in order to create a unique optical environment.
+The Medico Group aims to create a clinic that not only has aesthetic appeal but is also accessible and functional. Everything is thought out from the exam rooms to the display units in order to create a unique optical environment.
 #### OPTOMETRY
 "OPTIMIZING YOUR EYE CARE SPACE"
 #### VETERINARY
@@ -976,9 +961,6 @@ Our focus is to create a seamless space that becomes the destination for wellnes
 #### NATUROPATHY
 "BUILDING HEALTHY AND HEALING ENVIRONMENTS "
 Our aim is to create a healthy and nurturing environment where we support the health and wellness of the individuals within their community. Both design and build concepts should be warm, inviting, and most of all healing to regain balance, health, and vibrancy.
-#### HEARING
-"ENSURING YOUR NEEDS ARE HEARD AND EXPECTATIONS ARE EXCEEDED"
-Team Medico aims to create an uplifting environment that protects the integrity of patients and staff, as well as creating a welcoming presence within the neighborhood. Efficient communication and eye-to-eye conversations between staff and patients is of utmost importance when designing and building hearing facilities.
 #### DAY CARE
 "NURTURING SPACES FOR LITTLE GROWTH"
 We design day care centers that balance safety, creativity, and comfort. From bright playrooms to hygienic wash areas and thoughtful drop-off zones, our builds create warm, engaging environments where children thrive, and parents feel at ease.
@@ -991,7 +973,6 @@ Psychiatry clinics demand privacy, comfort, and calm. We deliver sound-insulated
 #### CRYOTHERAPY
 "BUILDING CUTTING‑EDGE RECOVERY FACILITIES"
 Cryotherapy clinics require technical precision and comfort. We build insulated chambers, sleek recovery areas, and streamlined layouts, combining advanced temperature control with a welcoming atmosphere for peak performance and wellness.
-Team Medico aims to create an uplifting environment that protects the integrity of patients and staff, as well as creating a welcoming presence within the neighborhood. Efficient communication and eye-to-eye conversations between staff and patients is of utmost importance when designing and building hearing facilities
 #### DIVISIONS
 ### Medical
 #### “DESIGNING A BETTER HEALTHCARE EXPERIENCE”
@@ -1005,8 +986,6 @@ Team Medico aims to create an uplifting environment that protects the integrity 
 ### Veterinary
 #### "BUILDING A BETTER FUTURE FOR YOUR PETS"
 #### DIVISIONS
-### Hearing
-#### "ENSURING YOUR NEEDS ARE HEARD AND EXPECTATIONS ARE EXCEEDED"
 #### DIVISIONS
 ### Physiotherapy
 #### "THE RESULTS YOU WANT, THE DESIGN YOU DESERVE"
@@ -1020,8 +999,6 @@ Team Medico aims to create an uplifting environment that protects the integrity 
 #### DIVISIONS
 ### Naturopathy
 #### "BUILDING HEALTHY AND HEALING ENVIRONMENTS "
-#### "ENSURING YOUR NEEDS ARE HEARD AND EXPECTATIONS ARE EXCEEDED"
-Team Medico aims to create an uplifting environment that protects the integrity of patients and staff, as well as creating a welcoming presence within the neighbourhood. Efficient communication and eye-to-eye conversations between staff and patients is of utmost importance when designing and building hearing facilities
 
 ## Services
 URL: https://www.medicoconstruction.com/services/
@@ -1050,7 +1027,7 @@ Today, building successful hospitals, urgent care clinics and health clinics mea
 - Finish, Fixture, Material and Color Selection
 - Comprehensive Construction Documentation
 CSA Z8000 STANDARD
-Canadian standard for healthcare facility design Team Medico design to comply with Canadian Standard Association (CSA) standard, CSA Z8000, Canadian Healthcare Facilities: Planning, Design, and Construction. Remember that healthcare facility design is a complex process, and it’s essential to work closely with experts and consultants who are well-versed in the Z8000 Standard and healthcare regulations to ensure a safe, efficient, and compliant clinic design. Contact us for a free consultation.
+Canadian standard for healthcare facility design Team Medico design to comply with Canadian Standard Association (CSA) standard, CSA Z8000, Canadian Healthcare Facilities: Planning, Design, and Construction. Remember that healthcare facility design is a complex process, and it’s essential to work closely with experts and consultants who are well-versed in the Z8000 Standard and healthcare regulations to ensure a safe, efficient, and compliant clinic design. Contact us for a consultation.
 #### Engineering Service
 We are passionate about good engineering, applying our expertise from the simplest to the most complex engineering challenges. As engineers, we work closely with architects, owners, and facilities managers to look at projects from many angles to help you create an innovative yet adaptable design that meets the needs of those who eventually occupy your finished space. Our engineering team is experienced in managing the build of healthcare clinic labs, procedure rooms, treatment rooms, and specialized requirements like lead-lined x-ray rooms. We’re experts at completing high-quality medical projects, on time and within budget. Whether for structural calculations or building plans, trust our team. Our professionals have a great experience with several structures: steel, reinforced concrete, wood, composite, etc. They will be able to adjust to the specifications of your project and to all your particular requests. Our structural engineering service offers:
 - Design of substructures and superstructures
@@ -1072,7 +1049,7 @@ URL: https://www.medicoconstruction.com/telehealth-equipment-integration/
 ### Transform Your Practice For The Digital Healthcare Era
 #### The Future Of Medicine Is Hybrid: Your Facility Should Be Too
 Healthcare is evolving beyond traditional boundaries. Patients expect seamless virtual consultations alongside in-person care, and your facility needs to deliver both flawlessly.
-Medico Construction specializes in creating clinical-grade telehealth environments that don’t compromise on quality, compliance, or patient experience.
+The Medico Group specializes in creating clinical-grade telehealth environments that don’t compromise on quality, compliance, or patient experience.
 ### Why Most Telehealth Setups Fail To Deliver Clinical-Grade Care
 ### Everything You Need For Professional Telehealth
 #### QUALITY SERVICE
@@ -1134,40 +1111,22 @@ Lorem Ipsum is simply dummy text of the printing and typesetting industry.
 At Team Medico, we pride ourselves on quality craftsmanship, cost-effectiveness, reliability, and client satisfaction. Our in-house Design, Build, and Product Specialist teams are dedicated to providing you with years of experience in the design and build of your envisioned medical clinic.
 Unlike most commercial construction projects, professional medical clinic construction requires a specialized contractor to accommodate the unique needs of their industry. Our approach is to collaborate with your inspired vision and to create a space for success: Planning, Design, and Construction Management.
 ### WHAT OUR CLIENTS SAY ABOUT US
-I sought out Opria Group knowing they had a background in Optometry design and build. For someone new to construction, I am grateful for the team's guidance and suggestions especially since the unit is so small; they made every square foot count. The design and finishing is absolutely beautiful and I have already hired them for the next project. Their work is professional and they treat you like family. Great experience!
-Dr. Sarai
-​​Medico construction built our first clinic- Crescent Health Clinic, an integrative wellness clinic in South Surrey. After meeting with a number of contractors regarding our clinic's unique needs we decided to work with Medico Construction. We initially were compelled to work with Team Medico because they offered a number of unique attributes: transparency, flexibility, and integrity. As this was the first experience for us we were not sure what to expect. Medico was able to articulate the scope of the project and was able to clearly communicate areas he anticipated there would be difficulties. This helped us manage our expectations and understand what the project entails including which factors he could control and which were beyond his control.
-Dr. Navnirat NibberCRESCENT HEALTH CLINIC
-Medico Construction was able to provide a competitive quote and I believe this steams largely from the strong relationships they have with their subcontractors and vendors. The relationships they have fostered are passed onto the customer resulting in faster work. Team Medico works hard to maintain integrity amongst vendors and their clients. They were central to the realization of a lifelong dream, building a therapeutic space for individuals to achieve optimal health, for which we are incredibly grateful.
-Dr. ChiamSIGMA EYE CARE
 It was very nice to work with a group of individuals whose background is in the Optometry industry. The knowledge of equipment, space planning requirements and patient flow was outstanding. Team Medico knew exactly what we needed for our exam lanes, dispensary and how to maximize the use of our equipment. Knowing that our contractor knew the importance of this really made us feel comfortable and really made us trust Medico. We are more than pleased with the outcome of our clinic.
 Dr. Gupta
-Medico Construction completed a full build out of my clinic from dirt floors to a finished optometry clinic and dispensary. I wanted a very particular in the look, function and materials that I wanted for my building. The final product met and exceeded my original vision in both aesthetics and function. For anyone wanting quality work in a timely manner, I highly recommend them.
-Dr. PetremanOrigins Optometry
-Medico construction built our first clinic- Crescent Health Clinic, an integrative wellness clinic in South Surrey. After meeting with a number of contractors regarding our clinic's unique needs we decided to work with Medico Construction. We initially were compelled to work with Team Medico because they offered a number of unique attributes: transparency, flexibility, and integrity. As this was the first experience for us we were not sure what to expect. Medico was able to articulate the scope of the project and was able to clearly communicate areas he anticipated there would be difficulties. This helped us manage our expectations and understand what the project entails including which factors he could control and which were beyond his control.
-Dr. NN
 Team Medico was easy to work with and very helpful during the entire process. They genuinely cared about our project and spent time and attention to ensure we had a beautiful, well-made clinic. They went above and beyond to pave as smooth a journey as possible for us.
 Dr. CY
-Dr. PG
 Team Medico completed a full build out of my 2600sf space from dirt floors to beautifully finished optometry clinic and optical dispensary. I was very particular in the look, function, and materials that I wanted for my building. The final product met and exceeded my original vision in both aesthetics and function. Medico’s method of communication is excellent and he managed the trades extremely well. I highly recommend Team Medico and their talented, skilled, experienced team for anyone wanting quality work.
-Dr. JP
-Team Medico was able to provide a competitive quote and I believe this steams largely from the strong relationships they have with their subcontractors and vendors. The relationships they have fostered are passed onto the customer resulting in faster work. Team Medico works hard to maintain integrity amongst vendors and their clients. They were central to the realization of a lifelong dream, building a therapeutic space for individuals to achieve optimal health, for which we are incredibly grateful.
-Dr. AC
+Dr. Petreman, Origins Optometry
 
 ## Testimonials
 URL: https://www.medicoconstruction.com/testimonials/
 
 ### WHAT OUR CLIENTS SAY ABOUT US
-Medico construction built our first clinic- Crescent Health Clinic, an integrative wellness clinic in South Surrey. After meeting with a number of contractors regarding our clinic's unique needs we decided to work with Medico Construction. We initially were compelled to work with Team Medico because they offered a number of unique attributes: transparency, flexibility, and integrity. As this was the first experience for us we were not sure what to expect. Medico was able to articulate the scope of the project and was able to clearly communicate areas he anticipated there would be difficulties. This helped us manage our expectations and understand what the project entails including which factors he could control and which were beyond his control.
-Dr. NN
 Team Medico was easy to work with and very helpful during the entire process. They genuinely cared about our project and spent time and attention to ensure we had a beautiful, well-made clinic. They went above and beyond to pave as smooth a journey as possible for us.
 Dr. CY
 It was very nice to work with a group of individuals whose background is in the Optometry industry. The knowledge of equipment, space planning requirements and patient flow was outstanding. Team Medico knew exactly what we needed for our exam lanes, dispensary and how to maximize the use of our equipment. Knowing that our contractor knew the importance of this really made us feel comfortable and really made us trust Medico. We are more than pleased with the outcome of our clinic.
-Dr. PG
 Team Medico completed a full build out of my 2600sf space from dirt floors to beautifully finished optometry clinic and optical dispensary. I was very particular in the look, function, and materials that I wanted for my building. The final product met and exceeded my original vision in both aesthetics and function. Medico’s method of communication is excellent and he managed the trades extremely well. I highly recommend Team Medico and their talented, skilled, experienced team for anyone wanting quality work.
-Dr. JP
-Team Medico was able to provide a competitive quote and I believe this steams largely from the strong relationships they have with their subcontractors and vendors. The relationships they have fostered are passed onto the customer resulting in faster work. Team Medico works hard to maintain integrity amongst vendors and their clients. They were central to the realization of a lifelong dream, building a therapeutic space for individuals to achieve optimal health, for which we are incredibly grateful.
-Dr. AC
+Dr. Petreman, Origins Optometry
 
 ## Understanding The Power Of Clinic Design
 URL: https://www.medicoconstruction.com/understanding-the-power-of-clinic-design/
@@ -1428,12 +1387,6 @@ Dental Clinic, Medical Clinic; Surrey, BC; 2,840 sq ft; Warm Minimalist Design
 
 Smile Plus Dentistry is a 2,840 sq ft dental clinic designed and built to redefine the patient experience from the moment of arrival. Located in Surrey, BC, the clinic greets patients with a sculptural fluted reception desk, warm Edison-style pendant lighting, and indirect LED accents that set a welcoming, non-clinical tone. The warm minimalist palette of soft whites, camel tones, and matte finishes carries through every space, creating a cohesive environment that puts patients at ease.
 
-## Pulse Pharmacy, Surrey, BC
-URL: https://www.medicoconstruction.com/portfolio-2/pulse-pharmacy-surrey-bc-2/
-Medical Clinic, Pharmacy; Surrey, BC; Modern & Contemporary Design
-
-Pulse Pharmacy is a community pharmacy dedicated to serving Surrey and the surrounding area with comprehensive pharmaceutical care and health services. With a modern facility and experienced pharmacists, the pharmacy provides accessible medication dispensing, health consultations, and wellness support to help patients manage their medications safely and achieve their health goals
-
 ## My Health Centre, Surrey, BC
 URL: https://www.medicoconstruction.com/portfolio-2/icollab-healthcare-surrey-bc/
 Medical Clinic; Surrey, BC; 8,203 sq ft; Multidisciplinary Clinic
@@ -1516,12 +1469,6 @@ URL: https://www.medicoconstruction.com/portfolio-2/paws-on-fraser-veterinary-ho
 Veterinary; Vancouver, BC; 1,178 sq ft; Modern & Contemporary Design
 
 Paws on Fraser Veterinary Hospital is a full service hospital offering wellness exams with a focus on preventive medicine, thorough diagnostics and treatment for medical cases, surgery, and comprehensive dental assessments and cleaning. We designed a veterinary clinic equipped with the newest in-house laboratory analysis, on-site whole body digital radiography, dental radiography, and multiparameter anesthetic monitoring equipment to provide the highest standard of care for your pet.
-
-## CüR Laser and Skin, West Vancouver, BC
-URL: https://www.medicoconstruction.com/portfolio-2/cur-laser-and-skin-west-vancouver-bc/
-Medical Clinic; West Vancouver, BC; 2,578 sq ft; Modern & Contemporary Design
-
-CüR Laser and Skin is a boutique style medi-spa dedicated to making you look and feel fantastic. Dr. Kumar is known for his gentle and understanding approach, guiding patients through experiences they may be uncomfortable with. Being physician directed, we have the highest standards of care available, provided in a hygienic and professional environment. He loves to make his clients feel better and that starts with a comfortable environment where you are at ease.
 
 ## Pulse Medical Clinic, Surrey, BC
 URL: https://www.medicoconstruction.com/portfolio-2/pulse-medical-clinic-surrey-bc/
@@ -1685,12 +1632,6 @@ URL: https://www.medicoconstruction.com/portfolio-2/dr-sarai-optometry/
 Optometry Clinic; Surrey, BC; 880 sq ft; Space Optimization
 
 This eye exam primary clinic is located in Surrey, BC. Dr. Sarai Optometry is 880 sq ft in size. It includes two full eye exam lanes, a full eye pre-test room, full kitchen and an accessible washroom for patients. Dr. Sarai went with cool colors with unique gold fixtures. The gold fixtures fit perfectly with the large white marble slabs and wood accents. Team Medico helped Dr. Sarai design and construct this medical clinic from the ground up. This tenant improvement was done from shell status to what it looks like today.
-
-## Crescent Health Clinic, South Surrey BC
-URL: https://www.medicoconstruction.com/portfolio-2/crescent-health-clinic/
-Naturopathy; South Surrey, BC; 1,004 sq ft; Modern Coastal Design
-
-Crescent Health Clinic is located in South Surrey / White Rock, BC. The clinic is 1,004 sq ft in size. The narrowness of the clinic did not prevent the desired look from being achieved, rather it served as an effective means to create a polished and inviting look. The maximization of the space emphasized a healing and alluring office.
 
 ## Colebrook Eye Clinic, Surrey BC
 URL: https://www.medicoconstruction.com/portfolio-2/colebrook-eye-clinic/

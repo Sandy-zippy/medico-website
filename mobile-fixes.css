@@ -151,3 +151,6 @@ html body #nav-sheet.sheet ul.sh-svc li{display:flex}html body #nav-sheet.sheet 
 html body .ft-offices li{transform:none!important}
 @media (min-width:760px){html body .ft-offices li:nth-child(odd){padding-left:0!important;border-left:0!important}}
 .sv-stages[style*="--cols:2"]{max-width:920px}
+
+/* Clinics we built: the slide photo fills the whole pinned screen at every width (the 3/2 ratio left a dark block on portrait tablets) */
+.js section.rooms .rm-slide .rm-img{aspect-ratio:auto!important}

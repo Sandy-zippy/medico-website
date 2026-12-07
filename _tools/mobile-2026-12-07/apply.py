@@ -84,8 +84,9 @@ def footer(s):
                r'\1', 'footer: Marketing once', regex=True, flags=re.S, n=1)
 
 def css(s):
-    if 'mobile-fixes.css' in s: return s
-    return sub(s, r'(<link rel="stylesheet" href="' + B + r'/dal-fixes\.css\?v=\d+">)', r'\1<link rel="stylesheet" href="' + B + '/mobile-fixes.css?v=1">', 'css linked', regex=True, n=1)
+    if 'mobile-fixes.css?v=2' in s: return s
+    if 'mobile-fixes.css' in s: return re.sub(r'mobile-fixes\.css\?v=\d+', 'mobile-fixes.css?v=2', s)
+    return sub(s, r'(<link rel="stylesheet" href="' + B + r'/dal-fixes\.css\?v=\d+">)', r'\1<link rel="stylesheet" href="' + B + '/mobile-fixes.css?v=2">', 'css linked', regex=True, n=1)
 
 RVJS = ('<script>(()=>{const e=[...document.querySelectorAll(".sv [data-rv]")];if(!("IntersectionObserver"in window)){e.forEach(x=>x.classList.add("in"));return}'
         'const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}}),{rootMargin:"0px 0px -10% 0px"});e.forEach(x=>o.observe(x))})();</script>')
