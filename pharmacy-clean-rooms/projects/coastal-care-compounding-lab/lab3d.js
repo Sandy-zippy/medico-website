@@ -155,7 +155,7 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
 
   // state
   let e = reduced ? 1 : 0, t0 = null, started = reduced, visible = false, sel = null, hover = null;
-  let drag = null, dTheta = 0, dPhi = 0;
+  let dTheta = 0; const dPhi = 0;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function pick(ev) {
     const r = canvas.getBoundingClientRect();
@@ -164,22 +164,18 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
     const hit = ray.intersectObjects(meshes, false)[0];
     return hit ? hit.object.userData.id : null;
   }
-  canvas.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, th: dTheta, ph: dPhi, moved: false }; canvas.setPointerCapture(ev.pointerId); });
-  canvas.addEventListener('pointermove', (ev) => {
-    if (drag) {
-      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
-      dTheta = Math.max(-0.75, Math.min(0.75, drag.th - dx * 0.006));
-      if (ev.pointerType === 'mouse') dPhi = Math.max(-0.35, Math.min(0.25, drag.ph - dy * 0.004));
-      canvas.style.cursor = 'grabbing';
-    } else { hover = pick(ev); canvas.style.cursor = hover ? 'pointer' : 'grab'; }
-  });
-  const end = (ev) => {
-    if (drag && !drag.moved) { const id = pick(ev); if (id) onPick(id); }
-    drag = null; canvas.style.cursor = 'grab';
+  // no drag (site rule): tap picks a room, and the model turns as the page scrolls past it
+  canvas.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse') return; hover = pick(ev); canvas.style.cursor = hover ? 'pointer' : 'default'; });
+  canvas.addEventListener('click', (ev) => { const id = pick(ev); if (id) onPick(id); });
+  const scrollTurn = () => {
+    if (reduced) return;
+    const r = stage.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));   // 0 entering, 1 leaving
+    dTheta = (p - 0.5) * 0.9;
+    if (visible) loop();
   };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', () => { drag = null; });
+  addEventListener('scroll', scrollTurn, { passive: true });
+  scrollTurn();
   canvas.addEventListener('pointerleave', () => { hover = null; });
 
   function select(id) {
@@ -203,7 +199,7 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
     if (started && e < 1) { if (t0 === null) t0 = now; e = Math.min(1, (now - t0) / 2600); }
     const k = ease(e);
     meshes.forEach((m) => { const tp = top(m.userData.id, k); m.scale.y = tp - BASE; });
-    const sway = reduced || drag ? 0 : Math.sin(now / 2200) * 0.035 * k;
+    const sway = reduced ? 0 : Math.sin(now / 2200) * 0.035 * k;
     place(theta1 * k + dTheta + sway, 0.12 + (phi1 - 0.12) * k + dPhi, fit);
     // particles
     const show = !reduced && k > 0.85;

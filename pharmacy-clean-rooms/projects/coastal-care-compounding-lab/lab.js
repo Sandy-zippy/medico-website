@@ -124,16 +124,42 @@ function model() {
   const select = (id) => {
     rooms.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.room === id)));
     const b = rooms.find((x) => x.dataset.room === id);
-    if (note && b) note.innerHTML = `<b>${b.querySelector('.lx-rn').textContent}, ${b.querySelector('.lx-pa').textContent.trim()}.</b> ${b.dataset.what}`;
+    if (note && b) note.innerHTML = `<b>${b.dataset.name}, ${b.querySelector('.lx-pa').textContent.trim()}.</b> ${b.dataset.what}`;
     api && api.select(id);
   };
   rooms.forEach((b) => b.addEventListener('click', () => select(b.dataset.room)));
   once(stage, async () => {
     try {
-      const mod = await import('./lab3d.js?v=4');
+      const mod = await import('./lab3d.js?v=5');
       api = await mod.start(stage, { reduced: RM, onPick: select });
     } catch (e) { console.warn('3D model unavailable', e); }
   }, '0px 0px 25% 0px');
+}
+
+// scroll-scrubbed sections: --p runs 0 to 1 as the element moves from the bottom of the screen to its middle
+function scrub() {
+  const els = [...document.querySelectorAll('[data-scrub]')];
+  if (!els.length) return;
+  const rail = (el, p) => {
+    if (!el.classList.contains('lx-rail')) return;
+    const lit = [...el.querySelectorAll('li.done, li.now')];
+    lit.forEach((li, i) => { const k = Math.max(0, Math.min(1, p * lit.length * 1.6 - i)); li.style.setProperty('--k', k.toFixed(3)); li.classList.toggle('lit', k > 0.02); });
+  };
+  if (RM) { els.forEach((el) => { el.style.setProperty('--p', '1'); rail(el, 1); }); return; }
+  let q = 0;
+  const run = () => {
+    q = 0;
+    const vh = innerHeight;
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.45)));
+      el.style.setProperty('--p', p.toFixed(3));
+      rail(el, p);
+    });
+  };
+  addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(run); }, { passive: true });
+  addEventListener('resize', run);
+  run();
 }
 
 // keep one call to action on screen: hide the header button while an in-page one shows
@@ -158,7 +184,7 @@ function oneCta() {
 function init() {
   if (document.documentElement.dataset.lxInit === location.pathname) return;
   document.documentElement.dataset.lxInit = location.pathname;
-  route(); scope(); split(); model(); oneCta();
+  route(); scope(); split(); model(); scrub(); oneCta();
 }
 if (document.querySelector('.lx-hero')) init();
 document.addEventListener('astro:page-load', () => { if (document.querySelector('.lx-hero')) init(); else delete document.documentElement.dataset.lxInit; });
