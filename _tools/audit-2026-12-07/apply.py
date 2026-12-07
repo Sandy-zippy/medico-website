@@ -51,13 +51,15 @@ def repic(pic, base):
 # Dal's six, in his order. (small() renames Pulse Pharmacy first, so the collage swap matches its new name.)
 # Dal's six, in his order. (category, clinic, place, photo, page, meta)
 SIX = [('Medical', 'Axis Primary Care', 'Surrey, BC', 'img/2021/09/Axis_care_clinic_10', 'axis-primary-care', 'Medical Clinic'),
-       ('Dental', 'Smile Plus Dentistry', 'Surrey, BC', 'img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-1', 'smile-plus-dentistry-surrey-bc', 'Dental Clinic'),
+       # Dal 5 Dec: show a sharp dental exam room, not the Smile Plus front desk (Smile Plus has no other photo) -> Chilliwack Dental exam room
+       ('Dental', 'Chilliwack Dental', 'Chilliwack, BC', 'img/2021/09/sd_3', 'chilliwack-dental', 'Dental Clinic'),
        ('Veterinary', 'Woodland Veterinary Clinic', 'Vancouver, BC', 'img/2026/05/Woodland-veterinary-19', 'woodland-veterinary-clinic-vancouver-bc', 'Veterinary Clinic'),
        ('Optometry', 'Mishe Optometry', 'Surrey, BC', 'img/2023/05/mishe-optometry-31', 'mishe-optometry-surrey-bc', 'Optometry Clinic'),
-       ('Pharmacy', 'Meadowcure Pharmacy + Coffee', 'Victoria, BC', 'img/2026/02/Meadowcure-8', 'meadowcure-pharmacy-coffee-victoria-bc', 'Pharmacy'),
+       # Dal 5 Dec + Sandy 7 Dec: no coffee counter for Pharmacy -> Coastal Care, fully stocked aisle
+       ('Pharmacy', 'Coastal Care Pharmacy', 'Surrey, BC', 'img/2021/09/Coastal_care_pharmacy_06-1', 'coastal-care-pharmacy', 'Pharmacy'),
        ('Physiotherapy', 'Legend Physiotherapy and Wellness', 'Surrey, BC', 'img/2022/08/legend-physiotherapy-04', 'legend-physiotherapy-and-wellness-surrey-bc', 'Physiotherapy Clinic')]
 
-DAL_PHOTO = ('Dental', 'Pharmacy')  # Dal picked these photos himself on 5 Dec (sharp dental exam room, Coastal Care): keep them
+DAL_PHOTO = ()  # Dal picked these photos himself on 5 Dec (sharp dental exam room, Coastal Care): keep them
 def find_a_clinic(s):
     i = s.find('<ol class="ti-list"')
     if i < 0: return s
@@ -310,6 +312,67 @@ def small(s):
     return s
 
 
+
+# ---------- Dal's 5 Dec checklist, every open point (Sandy 7 Dec 14:26Z) ----------
+WALK = [('Reception', 'freya-medical-surrey-2', 'Reception at Freya Medical, Surrey'), ('Waiting Room', 'freya-medical-surrey-4', 'Waiting area at Freya Medical'), ('Exam Room', 'freya-medical-surrey-15', 'Exam room at Freya Medical'), ('Clinical Work Area', 'freya-medical-surrey-12-real', 'Sterilization and clinical work area at Freya Medical'), ('Staff Room', 'freya-medical-surrey-13', 'Staff room at Freya Medical'), ('Hallway', 'freya-medical-surrey-7', 'Hallway to the exam rooms at Freya Medical')]
+DENOVO = '<li {c}><span class="pf-logo" {c}><span class="pf-wordmark" role="img" aria-label="De Novo Home Health and Wellness" style="font:700 clamp(.8rem,1.05vw,1.05rem)/1.1 var(--display);letter-spacing:-.01em;text-align:center;color:#16324f">De Novo<br>Home Health</span></span></li>'
+def dal_checklist(s, path):
+    # 1 no rotating clinic names above the form (Dal 1:56)
+    s = sub(s, r'<figcaption data-astro-cid-kokrr3jq>Pictured: [^<]*</figcaption>', '', 'form photo: no clinic names', regex=True)
+    # 2 form Pharmacy photo: the stocked Coastal Care aisle, not the half-empty dispensary
+    s = sub(s, r'(<figure class="cf-shot[^"]*" data-k="Pharmacy".*?)(<picture.*?</picture>)', lambda m: m.group(1) + repic(m.group(2), 'img/2021/09/Coastal_care_pharmacy_06-1'), 'form Pharmacy photo: stocked aisle', regex=True, flags=re.S)
+    # 3 Calgary address showed two unit numbers
+    s = sub(s, '#301 14 St NW #309', '#309, 301 14 St NW', 'Calgary address: one unit number')
+    # 4 Z8000 gets its own place under Labs & Clean Rooms
+    m = re.search(r'<li class (data-astro-cid-\w+)> <a href="' + re.escape(B) + r'/pharmacy-clean-rooms/" data-astro-cid-\w+>Labs &amp; Clean Rooms</a>  </li>', s)
+    if m:
+        c = m.group(1)
+        items = [('pharmacy-clean-rooms/', 'Pharmacy Clean Rooms'), ('pharmacy-clean-rooms/projects/coastal-care-compounding-lab/', 'Compounding Lab'),
+                 ('csa-z8000-standard/', 'CSA Z8000'), ('pharmacy-clean-rooms/guides/', 'Clean Room Guides')]
+        lab_sub = (f'<li class="has-sub" {c}> <a href="{B}/pharmacy-clean-rooms/" {c}>Labs &amp; Clean Rooms</a> <ul class="sub glass" {c}> '
+                   + ''.join(f'<li {c}><a href="{B}/{u}" {c}>{t}</a></li>' for u, t in items) + ' </ul> </li>')
+        s = s[:m.start()] + lab_sub + s[m.end():]; count['nav: Labs & Clean Rooms menu with CSA Z8000'] = count.get('nav: Labs & Clean Rooms menu with CSA Z8000', 0) + 1
+    s = sub(s, r'(<li (data-astro-cid-\w+)><a href="' + re.escape(B) + r'/pharmacy-clean-rooms/" data-astro-cid-\w+>Labs &amp; Clean Rooms</a></li>)(?!<li[^>]*><a href="[^"]*/csa-z8000)',
+            lambda m: m.group(1) + f'<li {m.group(2)}><a href="{B}/csa-z8000-standard/" {m.group(2)}>CSA Z8000</a></li>', 'mobile menu: CSA Z8000', regex=True)
+    # 5 copy
+    s = sub(s, 'Pharmacy Clean Room Construction For Hospitals And Compounding Pharmacies', 'Pharmacy clean room construction for hospitals and compounding pharmacies', 'clean rooms hub H1: sentence case')
+    s = sub(s, 'Clinic Millwork has to be', 'Clinic millwork has to be', 'Millwork copy')
+    s = sub(s, 'Hardware is chosen the same way, and coordinate sinks, power and data so the Millwork and the trades meet exactly.', 'Hardware is chosen the same way, and we coordinate sinks, power and data so the millwork and the trades meet exactly.', 'Millwork copy')
+    s = sub(s, 'years designing and constructing Medical clinics', 'years designing and constructing healthcare clinics', '15+ years line: healthcare clinics')
+    s = sub(s, r'(<b data-astro-cid-\w+>)Dr\. Gupta(</b>)', r'\1Dr. Gupta, Optometrist\2', 'Dr. Gupta: role under the quote', regex=True)
+    if path == 'index.html':
+        s = walk(s); s = denovo(s)
+    return s
+
+def walk(s):
+    """Homepage walk-through: Freya Medical (newest) instead of 7 Harvard Place photos (Dal 1:57)."""
+    i = s.find('<section class="walk"')
+    if i < 0 or 'Harvard-Place' not in s[i:s.find('</section>', i)]: return s
+    j = s.find('</section>', i)
+    sec = s[i:j]
+    sec = re.sub(r'(<header class="wk-head"[^>]*>.*?<p[^>]*>)[^<]*', lambda m: m.group(1) + 'Freya Medical, Surrey, BC. Every room, planned, designed and built by Medico.', sec, count=1, flags=re.S)
+    rooms = re.findall(r'<li class="wk-room".*?</li>', sec, re.S)
+    new = []
+    for li, (card, base, alt) in zip(rooms, WALK):
+        li = re.sub(r'<picture.*?</picture>', lambda m: repic(m.group(0), 'img/2026/11/freya/' + base), li, count=1, flags=re.S)
+        li = re.sub(r'alt="[^"]*"', f'alt="{alt}"', li, count=1)
+        li = re.sub(r'(<p class="wk-card"[^>]*>)[^<]*', lambda m: m.group(1) + card, li, count=1)
+        new.append(li)
+    a = sec.find(rooms[0]); b = sec.find(rooms[-1]) + len(rooms[-1])
+    sec = sec[:a] + ''.join(new) + sec[b:]
+    sec = re.sub(r'(<a class="wk-all" href=")[^"]*harvard-place-medical-clinic/("[^>]*>)See every photo of Harvard Place', lambda m: m.group(1) + f'{B}/portfolio-2/freya-medical-surrey-bc/' + m.group(2) + 'See every photo of Freya Medical', sec)
+    count['homepage walk-through: Freya, not Harvard'] = 1
+    return s[:i] + sec + s[j:]
+
+def denovo(s):
+    """Client logos: De Novo Home Health and Wellness (Dal 1:55). No logo file exists, so it is set in type like a wordmark."""
+    if 'De Novo' in s: return s
+    m = re.search(r'<li (data-astro-cid-\w+)><span class="pf-logo" data-astro-cid-\w+><img src="[^"]*pharmachoice.svg"[^>]*></span></li>', s)
+    if not m: return s
+    c = m.group(1)
+    count['client logos: De Novo added'] = 1
+    return s[:m.end()] + DENOVO.format(c=c) + s[m.end():]
+
 # ---------- re-audit 7 Dec (independent thread) ----------
 def _close_div(s, i):
     d = 0
@@ -318,19 +381,19 @@ def _close_div(s, i):
         if d == 0: return i + m.end()
 
 def projects(s):
-    """Projects page: Dal's six first, in his order; stagger index renumbered."""
+    """Projects page: newest first as built; the compounding lab card moves up to 4th, next to the newest builds (Dal: "a big one")."""
     st = [m.start() for m in re.finditer(r'<div class="pg-it"', s)]
     if not st: return s
     items = [s[x:_close_div(s, x)] for x in st]
     end = st[-1] + len(items[-1])
-    slug = lambda t: (re.search(r'(?:portfolio-2|projects)/([^/"]+)/?"', t) or re.search(r'href="[^"]*/([^/"]+)/?"', t)).group(1)
-    six = [c[4] for c in SIX]
-    first = [t for k in six for t in items if slug(t) == k]
-    rest = [t for t in items if slug(t) not in six]
+    lab = [t for t in items if '/coastal-care-compounding-lab/' in t[:900]]
+    if not lab or items.index(lab[0]) == 3: return s
+    rest = [t for t in items if t is not lab[0]]
+    order = rest[:3] + lab + rest[3:]
     k = iter(range(1000))
-    new = ' '.join(re.sub(r'--o:\d+', lambda m: f'--o:{next(k)}', t, count=1) for t in first + rest)
+    new = ' '.join(re.sub(r'--o:\d+', lambda m: f'--o:{next(k)}', t, count=1) for t in order)
     t = s[:st[0]] + new + s[end:]
-    if t != s: count["Projects page: Dal's six first"] = 1
+    if t != s: count["Projects page: lab card 4th"] = 1
     return t
 
 def testimonials_page(s):
@@ -447,7 +510,8 @@ for path in sorted(glob.glob('**/*.html', recursive=True)):
     if 'tn-card' in s: s = collage(s)
     if path == 'marketing/index.html': s = marketing(s)
     if path == 'telehealth-equipment-integration/index.html': s = telehealth(s)
-    # Projects page keeps its own order, newest first (Sandy 7 Dec 13:43Z: Dal's six are featured on the home page and image sections, not pushed to the top of Projects)
+    if path == 'portfolio/index.html': s = projects(s)  # newest first kept (Sandy 7 Dec 13:43Z); only the lab card moves up
+    s = dal_checklist(s, path)
     if path == 'sectors/index.html': s = sectors(s)
     if path == 'testimonials/index.html': s = testimonials_page(s)
     s = offer_words(s)
