@@ -318,3 +318,4 @@ html.lx-cta-on .nav-btn,html.lx-cta-on .ft-top .btn,html.lx-foot-on .nav-btn{opa
 
 /* Footer offices: no slide-in offset, so the 2x2 grid lines up even while it fades in */
 .ft-offices li{transform:none!important}
+@media (min-width:760px){.ft-offices li:nth-child(odd){padding-left:0!important;border-left:0!important}}

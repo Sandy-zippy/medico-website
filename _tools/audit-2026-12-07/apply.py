@@ -363,6 +363,11 @@ def llms(t):
             i += 1
             while i < len(lines) and not lines[i].startswith('## '): i += 1
             continue
+        if L.startswith('- [Pulse Pharmacy, Surrey') or L.startswith('## Pulse Pharmacy, Surrey'):  # same clinic as Pulse Medical Clinic; the Projects grid lists it once
+            i += 1
+            if L.startswith('## '):
+                while i < len(lines) and not lines[i].startswith('## '): i += 1
+            continue
         if L.strip() == '#### HEARING': i += 3; continue
         if L.strip() == '### Hearing': i += 2; continue
         out.append(L); i += 1
@@ -374,6 +379,10 @@ def llms(t):
                      ('BC Building Code', 'building code')] + BLOG:
         t = t.replace(old, new)
     t = re.sub(r'\bHVAC\b', 'mechanical', t)
+    m = re.search(r'## Completed projects \(\d+\)\n(.*?)(?=\n## |\Z)', t, re.S)
+    if m:  # the count must match the list (and the Projects grid)
+        n = sum(1 for x in m.group(1).split('\n') if x.startswith('- ['))
+        t = t[:m.start()] + f'## Completed projects ({n})\n' + m.group(1) + t[m.end():]
     return t
 
 SECT = {'t-medical': 0, 't-dental': 1, 't-veterinary': 2, 't-optometry': 3, 't-pharmacy': 4, 't-physiotherapy': 5}
