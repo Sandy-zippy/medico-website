@@ -1,7 +1,7 @@
 """Design page rebuilt like Construction (Sandy 8 Dec 8:56 PM IST: "other pages also, in as much detail").
 
 Runs AFTER _tools/construction-2026-12-08/apply.py (it reuses that script's helpers and the page's zs-con-css).
-- /design/ main = a drawing sheet that draws itself on scroll (_astro/des-sheet.js, driven by con-scroll.js with data-mod="des"):
+- /design/ main = a 3D clinic built up from Medico's real V4 space plan on scroll (_astro/des-plan3d.js, driven by con-scroll.js with data-mod="des"):
   Planning, Space planning, Architectural design, Interior design, Engineering, Permits and CSA Z8000, Virtual walk-through,
   ending on a real finished clinic (Freya Medical reception).
 - "What design covers" accordion: every chapter has its own REAL visual (Medico's V4 space plan from Dal's Drive,
@@ -21,32 +21,32 @@ H1 = 'Walk through your clinic before it is built.'
 LEDE = 'We design around how you see patients, then model it in 3D so you can walk it before construction starts.'
 CH = [  # (rail, title, line, [(label, one-liner, anchor xyz, offset px, t)])
     ('Planning', 'Planning', 'The space is inspected and planned before design starts.',
-     [('Site assessments', 'An inspection against city requirements.', '1.2,1.2,0', '60,40', .12),
-      ('Zoning and feasibility', 'Checked before design starts.', '15.8,12,0', '40,-120', .4),
-      ('Preliminary budget', 'A first number, set early.', '24.5,4.2,0', '-230,40', .62)]),
+     [('Site assessments', 'An inspection against city requirements.', '-6.3,3,-6.7', '-60,-150', .12),
+      ('Zoning and feasibility', 'Checked before design starts.', '5.65,2.7,-6.7', '150,-150', .4),
+      ('Preliminary budget', 'A first number, set early.', '0,0,8.45', '150,40', .62)]),
     ('Space planning', 'Space planning', 'A layout built around patient flow, privacy, staff and storage.',
-     [('Patient flow', 'The route from the front door to the exam room.', '15.4,10,0', '60,-40', .45),
-      ('Privacy', 'Exam rooms set away from the waiting room.', '6,2.2,0', '-40,40', .25),
-      ('Staff and storage', 'Room for the team behind the front desk.', '18,2.2,0', '-40,120', .6)]),
+     [('Patient flow', 'The route from the front door to the exam room.', '3.14,0.1,-0.74', '150,60', .45),
+      ('Privacy', 'Exam rooms set away from the waiting room.', '-5.04,0.1,0.29', '-60,-150', .25),
+      ('Staff and storage', 'Room for the team behind the front desk.', '-4.71,0.1,5.45', '-60,80', .6)]),
     ('Architectural design', 'Architectural design', 'Sketches, feasibility, schematics, approvals and tender documents.',
-     [('Conceptual and schematic designs', 'Every wall drawn before it is built.', '4,2.5,0', '40,-120', .2),
-      ('Tender documents', 'Drawings every trade can price and build from.', '24.5,12.6,0', '-250,-100', .55)]),
+     [('Conceptual and schematic designs', 'Every wall drawn before it is built.', '-1.93,2.7,-2.31', '-40,-160', .2),
+      ('Tender documents', 'Drawings every trade can price and build from.', '3.95,2.7,2.17', '150,-150', .55)]),
     ('Interior design', 'Interior design', '3D renderings, lighting, finishes and fixtures.',
-     [('Finishes', 'Floors, walls and counters, chosen with you.', '16,10.6,0', '40,-110', .3),
-      ('Lighting', 'Planned room by room.', '2,5.5,0', '40,50', .72),
-      ('Fixtures', 'Reception, cabinets and seating, drawn to fit.', '10,7.7,0', '-40,-120', .5)]),
+     [('Finishes', 'Floors, walls and counters, chosen with you.', '4.44,0,-5.4', '150,-140', .3),
+      ('Lighting', 'Planned room by room.', '3,2.86,2.62', '150,60', .72),
+      ('Fixtures', 'Reception, cabinets and seating, drawn to fit.', '-0.92,1,-4.42', '-60,-150', .5)]),
     ('Engineering', 'Engineering', 'Structural, mechanical and electrical, coordinated with the consultants your clinic needs.',
-     [('Plumbing', 'Water and drains to every sink.', '1.2,4,0', '40,20', .2),
-      ('Electrical', 'Power and data, drawn with the room layout.', '19.1,7,0', '30,70', .38),
-      ('Mechanical', 'Heating, cooling and fresh air to every room.', '10,5.5,0', '40,40', .55),
-      ('Sub-consultant management', 'We hire and manage the consultants.', '4.6,13.2,0', '40,-90', .7)]),
+     [('Plumbing', 'Water and drains to every sink.', '-5.74,0.05,-0.07', '-60,-150', .2),
+      ('Electrical', 'Power and data, drawn with the room layout.', '-2.53,2.45,-2.76', '150,-150', .38),
+      ('Mechanical', 'Heating, cooling and fresh air to every room.', '3.14,2.7,1.05', '150,60', .55),
+      ('Sub-consultant management', 'We hire and manage the consultants.', '5.65,2.7,5.54', '150,40', .7)]),
     ('Permits', 'Permits and CSA Z8000', 'Permit drawings, approvals and tender drawings, to the national standard.',
-     [('Permit drawings', 'Drawn and submitted for your city permit.', '13.6,3.4,0', '60,-110', .2),
-      ('Approvals', 'Followed through to approval.', '17.6,9.6,0', '-240,20', .4),
-      ('CSA Z8000', 'The Canadian standard for healthcare facilities.', '23.5,10.4,0', '-250,-30', .6)]),
+     [('Permit drawings', 'Drawn and submitted for your city permit.', '-2.82,0,8.45', '-60,40', .2),
+      ('Approvals', 'Followed through to approval.', '4.35,0,8.45', '150,40', .4),
+      ('CSA Z8000', 'The Canadian standard for healthcare facilities.', '0.87,3.2,-0.85', '150,-150', .6)]),
     ('Walk-through', 'Virtual walk-through', 'Walk your clinic before construction starts.',
-     [('Virtual walk-throughs', 'Every room at eye height, on screen.', '13.2,8.8,0', '50,-130', .35),
-      ('Your sign-off', 'What you approve on screen is what gets built.', '17.6,9.6,0', '40,30', .7)]),
+     [('Virtual walk-throughs', 'Every room at eye height, on screen.', '3.14,1.2,0.38', '150,-150', .35),
+      ('Your sign-off', 'What you approve on screen is what gets built.', '1.66,1,2.35', '-60,-150', .7)]),
 ]
 REAL = ('img/2026/11/freya/freya-medical-surrey-1', 'Reception at Freya Medical in Surrey, designed and built by Medico', 'Freya Medical, Surrey. Designed and built by Medico.')
 
@@ -64,7 +64,7 @@ def sv_section():
     arts = []
     for i, (_, title, line, labs) in enumerate(CH):
         li = ''.join(f'<li class="sv-lab" data-a="{a_}" data-o="{o_}" data-t="{t_}" {C}><b {C}>{l}</b><span {C}>{d}</span></li>' for l, d, a_, o_, t_ in labs)
-        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{B}/design/des-{i + 1}.webp" alt="Medico drawing sheet for a medical clinic at the {title.lower()} stage of design" width="1200" height="800" loading="lazy" decoding="async" {C}> '
+        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{B}/design/des-{i + 1}.webp" alt="3D model of a ten-exam-room medical clinic built from Medico\u2019s space plan, at the {title.lower()} stage of design" width="1200" height="800" loading="lazy" decoding="async" {C}> '
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
@@ -139,6 +139,9 @@ s = ns['construction'](s0)
 s = s.replace('<p class="sv-kick" ' + C + '>Clinic design</p>', '<p class="sv-kick" ' + C + '>Design</p>')
 DES_CSS = ('<style id="zs-des-css">@media(min-width:768px)and (prefers-reduced-motion:no-preference){.js .sv.con[data-mod=des]:not(.sv-static) .sv-stick:before{content:"";position:absolute;top:0;bottom:0;left:0;width:52%;z-index:2;pointer-events:none;'
            'background:linear-gradient(90deg,rgb(7 13 20 / .78),rgb(7 13 20 / .45) 55%,rgb(7 13 20 / 0))}}</style>')
+PRE = '<link rel="preload" href="/medico-website/img/design/des-space-plan-v4-1440.jpg" as="image">'
+if PRE not in s:
+    s = s.replace('</title>', '</title>' + PRE, 1)
 if 'id="zs-des-css"' not in s:
     s = s.replace('<style id="zs-con-css">', DES_CSS + '<style id="zs-con-css">', 1)
 if s != s0:

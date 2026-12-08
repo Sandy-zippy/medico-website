@@ -1,7 +1,7 @@
 """Labs & Clean Rooms hub rebuilt like Construction (Sandy 8 Dec 8:56 PM IST: "other pages also, in as much detail").
 
 Runs AFTER _tools/construction-2026-12-08/apply.py (reuses its helpers and zs-con-css).
-- /pharmacy-clean-rooms/ main = a section cut through a compounding suite, with moving air and live pressures (_astro/lab-air.js, driven by con-scroll.js with data-mod="lab"):
+- /pharmacy-clean-rooms/ main = a 3D compounding suite (gowning, anterooms, sterile and hazardous clean rooms, non-sterile room) with HEPA air, exhaust and pressures (_astro/lab-suite.js, driven by con-scroll.js with data-mod="lab"):
   what you compound -> non-sterile rooms -> gowning and anterooms -> sterile clean room -> hazardous clean room -> pressure cascade
   -> certification, ending on the real Coastal Care Pharmacy compounding lab window.
   The 3D layout is generic (drawn for this page), not traced from a client drawing.
@@ -28,26 +28,26 @@ H1 = 'Clean rooms and compounding labs, built to NAPRA.'
 LEDE = 'Sterile, hazardous and non-sterile compounding rooms for hospital and private Pharmacies in BC and Alberta.'
 CH = [
     ('Planning', 'What you compound', 'What you compound decides the rooms.',
-     [('Sterile or non-sterile', 'Sterile work needs ISO 7 clean rooms behind anterooms.', '9.5,4.5,0', '40,60', .2),
-      ('Hazardous drugs', 'Hazardous work adds negative pressure and outside exhaust.', '19,4.5,0', '-40,60', .55)]),
+     [('Sterile or non-sterile', 'Sterile work needs ISO 7 clean rooms behind anterooms.', '2,0.1,-2.25', '40,-60', .2),
+      ('Hazardous drugs', 'Hazardous work adds negative pressure and outside exhaust.', '2,0.1,2.25', '40,40', .55)]),
     ('Non-sterile', 'Non-sterile compounding rooms', 'Creams, capsules and other non-sterile preparations, in their own rooms.',
-     [('Containment hood', 'Powders handled inside a ventilated hood.', '2.4,2.6,0', '60,-120', .45),
-      ('Hazardous non-sterile', 'Negative pressure, exhausted outside.', '2.4,-0.6,0', '60,-20', .72)]),
+     [('Containment hood', 'Powders handled inside a ventilated hood.', '6.6,1.4,-3.9', '50,-110', .45),
+      ('Hazardous non-sterile', 'Negative pressure, exhausted outside.', '6.6,3.8,-3.9', '50,-40', .72)]),
     ('Anterooms', 'Gowning and anterooms', 'Staff wash, gown and step through an anteroom before every clean room.',
-     [('Gowning', 'Hand washing and garbing at the clean line.', '5.55,2.2,0', '60,-110', .3),
-      ('Anterooms', 'ISO 7 or ISO 8 air, depending on the work.', '8.5,2.5,0', '60,60', .55)]),
+     [('Gowning', 'Hand washing and garbing at the clean line.', '-5.25,0.9,-1.2', '-60,-110', .3),
+      ('Anterooms', 'ISO 7 or ISO 8 air, depending on the work.', '-1.75,1,-2.25', '50,40', .55)]),
     ('Clean room', 'Sterile clean room', 'ISO 7 air, HEPA filtered, at positive pressure.',
-     [('ISO 5 hood', 'Where the sterile preparation is made.', '12.55,2.4,0', '70,-120', .5),
-      ('HEPA filters', 'Filtered supply air from the ceiling.', '10.9,1.2,0', '-60,-100', .75)]),
+     [('ISO 5 hood', 'Where the sterile preparation is made.', '1.6,1.4,-4', '50,-110', .5),
+      ('HEPA filters', 'Filtered supply air from the ceiling.', '3.1,2.65,-1', '50,40', .75)]),
     ('Hazardous', 'Hazardous drug clean room', 'Negative pressure, at least 30 air changes an hour, exhausted outside.',
-     [('Negative pressure', 'At least 2.5 Pa below its anteroom.', '16.5,3,0', '-60,-120', .2),
-      ('Outside exhaust', 'Return air taken low on the walls and sent outside.', '21.55,-1,0', '-60,-20', .6)]),
+     [('Negative pressure', 'At least 2.5 Pa below its anteroom.', '2,0.1,2.25', '-60,40', .2),
+      ('Outside exhaust', 'Return air taken low on the walls and sent outside.', '2.4,4.4,4', '50,-80', .6)]),
     ('Pressure', 'Pressure cascade', 'Air moves from the cleanest room outward, room by room.',
-     [('Positive rooms', 'Clean air pushes out, never in.', '12.5,2.55,0', '-60,-140', .3),
-      ('Negative rooms', 'Hazardous air is held in and exhausted.', '20.5,2.55,0', '40,-140', .5)]),
+     [('Positive rooms', 'Clean air pushes out, never in.', '2,3.4,-2.25', '-60,-100', .3),
+      ('Negative rooms', 'Hazardous air is held in and exhausted.', '2,3.4,2.25', '40,-90', .5)]),
     ('Certification', 'Certification and handover', 'Rooms and hoods tested before the first preparation, then every six months.',
-     [('Certification', 'Tested to NAPRA, with the CETA guides.', '12.55,2.85,0', '60,-140', .4),
-      ('Handover', 'Reports and records, handed to your team.', '21.55,2.85,0', '-60,-140', .6)]),
+     [('Certification', 'Tested to NAPRA, with the CETA guides.', '1.6,3.05,-4', '50,-100', .4),
+      ('Handover', 'Reports and records, handed to your team.', '-5.25,3,0', '-60,-100', .6)]),
 ]
 REAL = ('img/2021/09/Coastal_care_pharmacy_02-1', 'Coastal Care Pharmacy in Surrey, with its compounding lab behind the glass, built by Medico', 'Coastal Care Pharmacy, Surrey. The compounding lab behind the glass, built by Medico.')
 
@@ -65,7 +65,7 @@ def sv_section():
     arts = []
     for i, (_, title, line, labs) in enumerate(CH):
         li = ''.join(f'<li class="sv-lab" data-a="{a_}" data-o="{o_}" data-t="{t_}" {C}><b {C}>{l}</b><span {C}>{d}</span></li>' for l, d, a_, o_, t_ in labs)
-        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{PCR}/lab-{i + 1}.webp" alt="Section through a compounding suite: {title.lower()}" width="1200" height="800" loading="lazy" decoding="async" {C}> '
+        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{PCR}/lab-{i + 1}.webp" alt="3D model of a compounding suite built by Medico: {title.lower()}" width="1200" height="800" loading="lazy" decoding="async" {C}> '
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
