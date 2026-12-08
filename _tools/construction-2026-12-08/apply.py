@@ -48,6 +48,7 @@ def sv_section():
     t = re.sub(r'(<p class="sv-kick" ' + C + r'>).*?(</p>)', r'\1Construction\2', t)
     t = re.sub(r'(<h1 id="sv-h1" ' + C + r'>).*?(</h1>)', r'\1Built and managed by the team that created it.\2', t)
     t = re.sub(r'(<p class="sv-lede" ' + C + r'>).*?(</p>)', r'\1Medical, dental, optometry, pharmacy and veterinary clinics, on one fixed-price contract.\2', t)
+    t = re.sub(r'(<p class="sv-cue")', f'<div class="svh-ctas" {C}><a class="btn btn-primary" href="#consult" {C}>Check My Unit</a></div> ' + r'\1', t, count=1)
     rail = ''.join(f'<li {C}>{r}<i {C}><b {C}></b></i></li>' for r in RAIL)
     t = re.sub(r'(<ol class="sv-rail"[^>]*>).*?(</ol>)', lambda m: m.group(1) + ' ' + rail + ' ' + m.group(2), t, flags=re.S)
     def ch(m):
@@ -107,20 +108,29 @@ def scope_section():
             f'<h2 id="scope-h" {C}>What construction covers</h2> <p {C}>One team on the contract, from demolition to keys. Open any line for the detail.</p> </header> '
             f'<div class="sc-cols" {C}> ' + ' '.join(arts) + ' </div> </div> </section>')
 
+import ast
+_MOB = ast.parse(open('_tools/mobile-2026-12-07/apply.py', encoding='utf-8').read())
+SXJS = next(ast.literal_eval(n.value) for n in _MOB.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'SXJS')
+
 SVC_JS = [m for m in re.findall(r'<script type="module" src="/medico-website/_astro/services\.astro[^"]+"></script>', SVC)]
 
 def construction(s):
     m0 = s.find('<main id="main">'); cf = s.find('<section class="cf', m0)
     lead_js = re.match(r'<main id="main">(<script type="module">.*?</script>)', s[m0:], re.S)
     keep = lead_js.group(1) if lead_js else ''
-    body = '<main id="main">' + keep + '<style id="zs-con-css">#sv-h1{max-width:11.5ch}</style>' + sv_section() + ' ' + scope_section() + ' '
+    body = '<main id="main">' + keep + '<style id="zs-con-css">#sv-h1{max-width:11.5ch}.sv-hero .svh-ctas{margin:22px 0 6px}</style>' + sv_section() + ' ' + scope_section() + ' '
     if s[m0:cf] != body:
         s = s[:m0] + body + s[cf:]; bump('construction main rebuilt')
     # old page scripts (reveal + hero CTA toggle that hid the nav button) go; Services scene scripts come in
     for pat in [r'<script>\(\(\)=>\{const e=\[\.\.\.document\.querySelectorAll\("\.sv \[data-rv\]"\)\].*?</script>',
-                r'<script>\(\(\)=>\{const hb=document\.querySelector\("\.svh-ctas \.btn"\).*?</script>']:
+]:
         t = re.sub(pat, '', s, flags=re.S)
         if t != s: s = t; bump('old service-page script removed')
+    if SXJS not in s:
+        s = s.replace('</body>', SXJS + '</body>', 1); bump('one-CTA toggle script added')
+    t = re.sub(r'(<img class="ft-logo" src="/medico-website/brand/the-medico-group\.png" alt="")(?: aria-hidden="true")+', r'\1 aria-hidden="true"', s)
+    t = re.sub(r'(<img class="ft-logo" src="/medico-website/brand/the-medico-group\.png" alt="") (?!aria-hidden)', r'\1 aria-hidden="true" ', t)
+    if t != s: s = t; bump('footer logo marked decorative')
     for js in SVC_JS:
         if js not in s:
             s = s.replace('<script type="module" src="/medico-website/_astro/Base.astro', js + '<script type="module" src="/medico-website/_astro/Base.astro', 1); bump('services scene script added')
