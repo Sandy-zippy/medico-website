@@ -14,7 +14,7 @@ const lerp = (a, b, t) => a + (b - a) * t, fr = x => x - Math.floor(x), rnd = i 
 export const PH = { hero: [0, 0.04], ch: [[0.04, 0.16], [0.16, 0.28], [0.28, 0.4], [0.4, 0.52], [0.52, 0.64], [0.64, 0.76], [0.76, 0.88]], real: [0.9, 0.98] };
 const chp = (p, i) => rng(p, PH.ch[i][0], PH.ch[i][1]);
 const H = 1.9, K = 0.0118; // plan scale: metres per plan pixel (Exam 1 is 8'-7" = 222 px)
-const PLAN = '/medico-website/csa-z8000-standard/vida-plan-sheet.webp', U0 = 36, V0 = 156, CW = 812, CH = 1350; // crop of the plan that holds the clinic; the sheet is drawn by _tools/z8000-2026-12-09/sheet.py (ezdxf) at 2x this crop
+const PLAN = new URL('../csa-z8000-standard/vida-plan-sheet.webp', import.meta.url).href, U0 = 36, V0 = 156, CW = 812, CH = 1350; // crop of the plan that holds the clinic; the sheet is drawn by _tools/z8000-2026-12-09/sheet.py (ezdxf) at 2x this crop
 // plan pixel (u right, v down) -> world [x, z]; the plan is turned a quarter so its long side runs across the screen
 const X = v => (v - 800) * K, Z = u => (463 - u) * K;
 // walls traced from the plan [u1, v1, u2, v2]; door openings are the gaps
