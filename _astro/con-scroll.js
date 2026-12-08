@@ -48,12 +48,11 @@ async function start() {
 }
 
 function minis() {
-  const cs = [...document.querySelectorAll('canvas[data-con-mini]:not([data-on])')]; if (!cs.length) return;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; const c = e.target.querySelector('canvas[data-con-mini]'); io.unobserve(e.target);
-    import('./con-minis.js').then(m => { c.parentElement.classList.add('live'); (window.__conMini ||= {})[c.dataset.conMini] = m.mountConMini(c, c.dataset.conMini); }).catch(() => c.parentElement.classList.remove('live'));
-  }), { rootMargin: '300px 0px' });
-  cs.forEach(c => { c.dataset.on = '1'; io.observe(c.parentElement); });
+  // Real footage loops: play only on screen, and not at all for reduced motion.
+  const vs = [...document.querySelectorAll('video.con-vid')]; if (!vs.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vs.forEach(v => { v.removeAttribute('autoplay'); v.pause(); }); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '200px 0px' });
+  vs.forEach(v => io.observe(v));
 }
 
 let stop;
