@@ -76,7 +76,7 @@ def sv_section():
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
-    real = f'<figure class="con-real" {C}>' + pic(REAL[0], REAL[1], sizes='100vw', bg='220,222,226') + f'<figcaption {C}>{REAL[2]}</figcaption></figure>'
+    real = f'<figure class="con-real" {C}>' + pic(REAL[0], REAL[1], sizes='(min-width: 768px) 200vw, 150vw', bg='220,222,226') + f'<figcaption {C}>{REAL[2]}</figcaption></figure>'
     t = t.replace('</article> </div>', '</article> ' + real + ' </div>', 1) if 'con-real' not in t else t
     return t
 
@@ -104,7 +104,7 @@ SIX = [('Medical', 'Axis Primary Care', 'Surrey', 'img/2021/09/Axis_care_clinic_
        ('Pharmacy', 'Meadowcure Pharmacy + Coffee', 'Victoria', 'img/2026/02/Meadowcure-8', 'meadowcure-pharmacy-coffee-victoria-bc'),
        ('Physiotherapy', 'Legend Physiotherapy and Wellness', 'Surrey', 'img/2022/08/legend-physiotherapy-04', 'legend-physiotherapy-and-wellness-surrey-bc')]
 def six_fig():
-    cards = ''.join(f'<a class="con-six-c" href="{B}/portfolio-2/{slug}/" {C}>' + pic(img, f'{name}, {city}: a {cat} clinic built by Medico', sizes='(min-width: 1024px) 220px, 50vw') +
+    cards = ''.join(f'<a class="con-six-c" href="{B}/portfolio-2/{slug}/" {C}>' + pic(img, f'{name}, {city}: a {cat} clinic built by Medico', sizes='(min-width: 600px) 480px, 100vw') +
                     f'<span {C}><b {C}>{name}</b> {cat} · {city}</span></a>' for cat, name, city, img, slug in SIX)
     return f'<div class="con-six" {C}>{cards}</div>'
 
