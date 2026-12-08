@@ -11,7 +11,7 @@ import { R as RoomEnv } from './RoomEnvironment.DTAE0OLq.js';
 
 const cl = t => Math.min(Math.max(t, 0), 1), rng = (t, a, b) => cl((t - a) / (b - a)), eo = t => 1 - (1 - t) ** 3, ss = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t, fr = x => x - Math.floor(x), rnd = i => fr(Math.sin(i * 127.1 + 311.7) * 43758.5453);
-export const PH = { hero: [0, 0.04], ch: [[0.04, 0.16], [0.16, 0.28], [0.28, 0.4], [0.4, 0.52], [0.52, 0.64], [0.64, 0.76], [0.76, 0.88]], real: [0.9, 0.98] };
+export const PH = { hero: [0, 0.04], ch: [[0.04, 0.16], [0.16, 0.28], [0.28, 0.4], [0.4, 0.52], [0.52, 0.64], [0.64, 0.76], [0.76, 0.88]], get real() { return innerWidth < 768 ? null : [0.9, 0.98]; } }; // phones end on the live room: the wide render is too small on a tall screen
 const chp = (p, i) => rng(p, PH.ch[i][0], PH.ch[i][1]);
 const RX = 2.175, RZ = 1.36, H = 2.7, T = 0.13; // room half-width, half-depth (from the drawing), ceiling, wall thickness
 const SINK = [-1.45, 0.92, -1.06], DIFF = [-0.35, H, 0.25], RET = [1.35, H, -0.75], DOOR = [RX, 0.25, 1.25]; // door in the right wall, z 0.25..1.25
@@ -21,9 +21,9 @@ const NAMES = [['Hand-hygiene sink', ...SINK, 2, 1], ['Exam table', TABLE[0], 1.
   ['Return air', RET[0], H + 0.25, RET[2], 3, 0], ['Insulated wall', 1.2, 2.0, -RZ, 1, 0], ['Door', RX, 1.55, 0.75, 4, 1], ['Clear floor', 1.0, 0.1, 0.62, 4, 0],
   ['Water and drain', SINK[0] - 0.35, 0.5, -RZ - 0.1, 5, 0], ['Supply duct', DIFF[0], H + 0.75, DIFF[2] - 0.6, 5, 0]];
 // camera per stop [target x, y, z, azimuth, polar, distance]: hero, then one per chapter
-const CAMS = [[0.1, 1.0, -0.1, -38, 58, 10.5], [0, 0.4, 0, -10, 18, 11], [0.9, 1.3, -0.6, -22, 70, 7.4], [-1.2, 1.0, -0.6, -28, 64, 6.2],
-  [0.4, 1.8, -0.1, -40, 72, 8.8], [1.1, 0.8, 0.5, -55, 52, 7.6], [-0.6, 1.4, -0.8, -48, 66, 8.2], [0.1, 1.1, -0.1, -36, 58, 10.5]];
-const PF = [1.15, 1.2, 0.95, 0.9, 1.05, 0.95, 1.0, 1.15]; // phones: a little more room around the wide shots
+const CAMS = [[0.1, 1.0, -0.1, -38, 58, 10.5], [0, 0.4, 0, -10, 18, 11], [0.9, 1.3, -0.6, -22, 70, 10], [-1.2, 1.0, -0.6, -28, 64, 9.6],
+  [0.4, 1.8, -0.1, -40, 72, 10.6], [0.2, 0.8, 0.3, -50, 52, 10.5], [-0.6, 1.4, -0.8, -48, 66, 10.2], [0.1, 1.1, -0.1, -36, 58, 10.5]];
+const PF = [1.45, 1.2, 0.7, 0.58, 0.87, 0.69, 0.8, 1.45]; // phones: a little more room around the wide shots
 
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new CanvasTex(c); t.colorSpace = SRGB; t.anisotropy = 8; return t; };
 const pillTex = (txt, dot = '#1a73bb', bg = '#ffffff', fg = '#0b1a33') => { const m = document.createElement('canvas').getContext('2d'); m.font = '700 58px Inter, Arial, sans-serif'; const cw = Math.ceil(m.measureText(txt).width) + 140;
@@ -148,7 +148,7 @@ export function createBuild(canvas) {
     const sv = eo(rng(c[5], 0.05, 0.3)) * (1 - eo(rng(c[5], 0.88, 1))); svc.visible = sv > 0.01; svc.position.y = (1 - sv) * 0.6; duct.scale.z = Math.max(sv, 0.01);
     [M.wall, M.board].forEach(m => { m.transparent = sv > 0.01; m.opacity = 1 - 0.65 * sv; m.depthWrite = sv < 0.5; });
     // labels: all on the finished room, the chapter's own in focus
-    const FIN = 1 - ss(rng(p, 0.02, 0.07)), anyF = Math.max(...c.map(x => rng(x, 0, 0.15) * (1 - rng(x, 0.92, 1)))), ls = D / zoom / asp / 11 * (phone ? 1.35 : 1);
+    const FIN = 1 - ss(rng(p, 0.02, 0.07)), anyF = Math.max(...c.map(x => rng(x, 0, 0.15) * (1 - rng(x, 0.92, 1)))), ls = D / zoom / asp / 11 * (phone ? 1.35 : 0.78);
     names.forEach(({ o, ch, show }) => { const f = ch >= 0 ? rng(c[ch], 0.1, 0.3) * (1 - rng(c[ch], 0.92, 1)) : 0, base = (show ? 1 : 0) * Math.max(FIN, rng(c[6], 0.4, 0.7));
       o.material.opacity = Math.max(anyF > 0.3 ? 0 : base, f) * Math.max(wh, ch === 0 ? 1 : 0); o.visible = o.material.opacity > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
     ticks.forEach(({ o, t }) => { const v = eo(rng(c[6], 0.1 + t, 0.25 + t)) * (1 - rng(c[6], 0.95, 1) * 0); o.material.opacity = v; o.visible = v > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(Math.max(v, 1e-3) * Math.max(1, ls * 0.8)); });
