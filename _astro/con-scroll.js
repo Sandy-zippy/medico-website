@@ -4,7 +4,7 @@ const cl = t => Math.min(Math.max(t, 0), 1), rng = (t, a, b) => cl((t - a) / (b 
 async function start() {
   const sec = document.querySelector('[data-con]');
   if (!sec || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return () => {};
-  const [{ gsap }, { ScrollTrigger }, { createBuild, PH }] = await Promise.all([import('./index.Bvu9zNsI.js'), import('./ScrollTrigger.7Zy99s9Q.js'), import('./con-build.js')]);
+  const [{ gsap }, { ScrollTrigger }, { createBuild, PH }] = await Promise.all([import('./index.Bvu9zNsI.js'), import('./ScrollTrigger.7Zy99s9Q.js'), import({ des: './des-build.js', lab: './lab-build.js' }[sec.dataset.mod] || './con-build.js')]);
   gsap.registerPlugin(ScrollTrigger);
   const stick = sec.querySelector('.sv-stick'), cv = sec.querySelector('.sv-cv');
   let u; try { u = createBuild(cv); } catch { sec.classList.add('sv-static'); return () => {}; }

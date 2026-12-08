@@ -47,9 +47,9 @@ CH = [  # (rail, title, line, [(label, one-liner, anchor xyz, offset px, t)])  S
      [('Drywall', 'Every wall boarded, taped and painted.', '-3.5,2.2,-2', '-60,-160', .1),
       ('Flooring', 'Laid wall to wall.', '-3,0,2.4', '-60,120', .5)]),
     ('Millwork', 'Millwork', 'Drawn with your clinic and installed with the build.',
-     [('Reception desk', 'The first thing every patient sees.', '3.1,1.1,2.6', '150,60', .05),
-      ('Instrument cabinets', 'Sized for each room and each instrument.', '-1.95,1.6,-4.1', '-60,-160', .3),
-      ('Medical-grade laminates', 'Non-porous where hands and fluids are.', '-5.6,0.9,0.55', '-80,110', .55)]),
+     [('Instrument cabinets', 'Sized for each room and each instrument.', '-1.95,1.6,-4.1', '-60,-160', .05),
+      ('Medical-grade laminates', 'Non-porous where hands and fluids are.', '-5.6,0.9,0.55', '-80,110', .3),
+      ('Reception desk', 'The first thing every patient sees.', '3.1,1.1,2.6', '150,60', .55)]),
     ('Final occupancy', 'Inspections and final occupancy', 'Inspected, signed off and handed over.',
      [('City inspections', 'Booked and attended through to final occupancy.', '-5.25,3.4,-3', '-60,-150', .3),
       ('Final college approvals', 'Ready for your college’s sign-off.', '1.75,3.4,-3', '150,-150', .45),
@@ -76,7 +76,7 @@ def sv_section():
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
-    real = f'<figure class="con-real" {C}>' + pic(REAL[0], REAL[1], sizes='(min-width: 768px) 200vw, 150vw', bg='220,222,226') + f'<figcaption {C}>{REAL[2]}</figcaption></figure>'
+    real = f'<figure class="con-real" {C}>' + pic(REAL[0], REAL[1], sizes='(min-width: 768px) 200vw, 340vw', bg='220,222,226') + f'<figcaption {C}>{REAL[2]}</figcaption></figure>'
     t = t.replace('</article> </div>', '</article> ' + real + ' </div>', 1) if 'con-real' not in t else t
     return t
 
@@ -94,8 +94,10 @@ def article(i, fig, h, lead, items, dark=False, after=''):
 
 def mini(kind, still, alt):
     # Real Medico site footage (Sandy 8 Dec 7:39 PM): muted loops cut from Medico's own Instagram reels.
-    return (f'<video class="con-vid" src="{B}/construction/{kind}.mp4" poster="{B}/construction/{kind}.webp" width="720" height="480" '
-            f'autoplay muted loop playsinline preload="metadata" aria-label="{alt}" {C}></video>')
+    # Moving clips, never a still (Sandy 8 Dec 9:11 PM): WebM first, MP4 for older Safari.
+    return (f'<video class="con-vid" poster="{B}/construction/{kind}.webp" width="720" height="480" '
+            f'autoplay muted loop playsinline preload="auto" aria-label="{alt}" {C}>'
+            f'<source src="{B}/construction/{kind}.webm" type="video/webm"><source src="{B}/construction/{kind}.mp4" type="video/mp4"></video>')
 
 MAINT = f'<a class="link" href="{B}/maintenance/">maintenance</a>'
 # Dal's six featured clinics, in his order (rink board, 5 Dec). Handover shows real finished clinics (Sandy 8 Dec 7:14 PM).
@@ -112,7 +114,7 @@ def six_fig():
 
 def scope_section():
     arts = [
-        article(0, mini('con-build', None, 'Real Medico site footage: steel stud framing, plumbing and electrical rough-in, then the finished Coquitlam Animal Hospital'), 'Construction', 'From an empty shell or an old fit-out to finished rooms.', [
+        article(0, mini('con-build', None, 'Real Medico site footage: Coquitlam Animal Hospital as an empty shell, steel studs cut and framed, plumbing and electrical rough-in, drywall and paint, then the finished reception'), 'Construction', 'From an empty shell or an old fit-out to finished rooms.', [
             ('Demolition and build-out', 'Framing, plumbing, electrical, mechanical, ceilings, flooring and finishes.',
              'We take the unit back to the shell, or keep what an old fit-out can give. Then framing, plumbing, electrical, mechanical, ceilings, flooring and finishes, in that order, to the drawings you approved. In an existing unit, the plumbing, electrical and mechanical are checked first: if they are too small for a clinic, the upgrade is priced before you sign.'),
             ('Construction management', 'Trades are coordinated early to avoid change orders and schedule delays.',
@@ -123,7 +125,7 @@ def scope_section():
              'We book and attend every inspection through the build, through to final occupancy. When the designer and the builder are the same team, what you approve on screen is what gets built.'),
             ('Signage', 'Interior and exterior signage for your clinic’s brand.',
              'Interior and exterior signage for your clinic’s brand, made and installed with the build so it is up for opening day.')]),
-        article(1, mini('con-mill', None, 'Real Medico millwork: reception desk at Babylon by TELUS Health, frame displays at CU Vision, storage and cabinets at EPIC Veterinary and Paws on Fraser'), 'Millwork', 'Reception desks, instrument cabinets and displays, drawn with your clinic and installed with the build.', [
+        article(1, mini('con-mill', None, 'Real Medico millwork: laminate exam-room cabinets at Axis Primary Care, instrument cabinets and pull-out drawers at CU Vision, cabinets levelled on site and exam-room counters at Apra'), 'Millwork', 'Instrument cabinets, medical-grade laminates and displays, drawn with your clinic and installed with the build.', [
             ('Medical-grade laminates', 'Non-porous where hands and fluids are.',
              'Porous materials hold moisture and are hard to disinfect. Exam rooms, labs and counters get non-porous, medical-grade laminates and sealed edges that stand up to daily cleaning.'),
             ('Instrument cabinets', 'Sized for each room and each instrument.',
@@ -132,7 +134,7 @@ def scope_section():
              f'Frame walls for Optometry clinics and display units for Dental clinics, pre-built and fitted on site. More on our <a class="link" href="{B}/millwork/">millwork</a>.'),
             ('Reception desks', 'The first thing every patient sees.',
              'Drawn with your brand and your front-desk workflow, in the same medical-grade materials.')]),
-        article(2, f'<canvas class="sc-3d" data-mini="plan" aria-hidden="true" {C}></canvas>' + pic('img/2021/09/design-side', 'Medico floor plan drawing for a clinic build'),
+        article(2, mini('con-trades', None, 'Every trade on a Medico site under one contract: framing, mechanical, electrical, paint and millwork, then one fixed price'),
                 'One fixed-price contract', 'The price is agreed before the first wall goes up.', [
             ('CCDC 2', 'The standard Canadian contract for a fixed-price build.',
              'CCDC 2 is the standard Canadian stipulated-price contract. The price for the agreed scope is fixed when you sign, so there are no surprise costs.'),
