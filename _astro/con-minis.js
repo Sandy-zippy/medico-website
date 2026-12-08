@@ -27,22 +27,29 @@ function wall(root) {
   const pv = riser(0.06, 2.2, 0.06, mat(C.pipe), -1.55, 0, g, 0), ph = box(1.6, 0.06, 0.06, mat(C.pipe), -0.8, 0.9, 0, g);
   const ev = riser(0.035, 2.4, 0.035, mat(C.elec), 0.95, 0, g, 0.3), eh = box(2.2, 0.035, 0.035, mat(C.elec), 1.2, 2.3, 0.02, g);
   const jb = box(0.14, 0.18, 0.06, mat(0x5a6573), 0.95, 0.4, 0.06, g);
-  const duct = box(L + 1, 0.36, 0.5, mat(C.duct, { metalness: 0.4, roughness: 0.4 }), 0, Hh + 0.32, -0.5, g);
-  const boards = []; for (let i = 0; i < 4; i++) { const b = box(1.2, Hh - 0.02, 0.03, mat(C.board), -L / 2 + 0.6 + i * 1.22, Hh / 2, 0.09, g); boards.push(b); }
-  const base = box(4.9, 0.1, 0.02, mat(0xb9a07c), -0.05, 0.05, 0.115, g);
-  const tiles = []; for (let x = 0; x < 5; x++) tiles.push(box(1.0, 0.03, 0.6, mat(0xe3e7ec), -2.0 + x * 1.0, Hh + 0.04, 0.45, g));
+  const duct = box(L + 1, 0.36, 0.5, mat(C.duct, { metalness: 0.4, roughness: 0.4 }), 0, Hh + 0.32, 0.6, g);
+  const diffs = [-1.5, 1.5].map(x => box(0.5, 0.04, 0.5, mat(0xffffff), x, Hh + 0.06, 0.6, g));
+  const tiles = []; for (let x = 0; x < 6; x++) tiles.push(box(0.98, 0.03, 0.98, mat(0xe9edf1), -2.5 + x * 1.0, Hh + 0.04, 0.6, g));
+  const boards = []; for (let i = 0; i < 4; i++) boards.push(box(1.24, Hh - 0.02, 0.03, mat(C.board), -L / 2 + 0.62 + i * 1.25, Hh / 2, 0.09, g));
+  const base = box(5, 0.1, 0.02, mat(0xb9a07c), 0, 0.05, 0.115, g);
   const outlet = box(0.1, 0.14, 0.01, mat(0xffffff), 0.95, 0.4, 0.11, g), sink = box(0.7, 0.2, 0.45, mat(0xffffff, { roughness: 0.3 }), -0.8, 0.85, 0.35, g);
-  return { cam: [5.6, 2.6, 8.6], look: [0, 1.35, 0], update(t) {
-    show(tb, eo(rng(t, 0, 0.08)), 'x'); show(tt, eo(rng(t, 0.04, 0.12)), 'x');
-    studs.forEach((s, i) => show(s, eb(rng(t, 0.08 + i * 0.015, 0.16 + i * 0.015))));
-    show(pv, eo(rng(t, 0.3, 0.37))); show(ph, eo(rng(t, 0.34, 0.4)), 'x');
-    show(ev, eo(rng(t, 0.38, 0.45))); show(eh, eo(rng(t, 0.42, 0.48)), 'x'); show(jb, eb(rng(t, 0.46, 0.5)));
-    show(duct, eo(rng(t, 0.48, 0.55)), 'x');
-    boards.forEach((b, i) => { const k = eo(rng(t, 0.57 + i * 0.03, 0.63 + i * 0.03)); b.visible = k > 0.001 && i < 3; b.position.z = 0.09 + (1 - k) * 1.5; b.material.opacity = k; b.material.transparent = k < 1; });
-    const pk = rng(t, 0.72, 0.78); boards.forEach(b => b.material.color.setHex(C.board).lerp(new b.material.color.constructor(C.paint), pk));
-    show(base, eo(rng(t, 0.76, 0.8)), 'x'); show(outlet, rng(t, 0.76, 0.78)); show(sink, eb(rng(t, 0.78, 0.83)));
-    show(floor, eo(rng(t, 0.8, 0.86)), 'x');
-    tiles.forEach((p, i) => { const k = eo(rng(t, 0.85 + i * 0.004, 0.9 + i * 0.004)); p.visible = k > 0.001; p.position.y = Hh + 0.04 + (1 - k) * 0.8; });
+  const paint = new (boards[0].material.color.constructor)(C.paint), raw = new (boards[0].material.color.constructor)(C.board);
+  return { cam: [5.4, 1.0, 8.6], look: [0, 1.75, 0],
+    tags: [['Steel studs', [-2.4, 2.2, 0.1], 0.04, 0.29, '#8e99a6'], ['Plumbing', [-1.55, 1.6, 0.05], 0.29, 0.38, '#2f7fd8'], ['Electrical', [0.95, 2.0, 0.05], 0.38, 0.47, '#e8892c'],
+      ['Mechanical', [2.4, 3.05, 0.6], 0.47, 0.56, '#8e99a6'], ['Ceilings', [-2.2, 2.75, 0.9], 0.56, 0.65, '#1a73bb'], ['Drywall and paint', [-1.9, 1.7, 0.12], 0.65, 0.8, '#1a73bb'],
+      ['Flooring', [2.6, 0.02, 1.4], 0.8, 0.88, '#c79a64'], ['Ready for millwork', [-0.8, 1.05, 0.5], 0.88, 1.01, '#22a861']],
+    update(t) {
+    show(tb, eo(rng(t, 0, 0.07)), 'x'); show(tt, eo(rng(t, 0.03, 0.1)), 'x');
+    studs.forEach((s, i) => show(s, eb(rng(t, 0.06 + i * 0.018, 0.14 + i * 0.018))));
+    show(pv, eo(rng(t, 0.29, 0.34))); show(ph, eo(rng(t, 0.32, 0.37)), 'x');
+    show(ev, eo(rng(t, 0.38, 0.43))); show(eh, eo(rng(t, 0.41, 0.45)), 'x'); show(jb, eb(rng(t, 0.44, 0.47)));
+    show(duct, eo(rng(t, 0.47, 0.53)), 'x'); diffs.forEach((d, i) => show(d, eb(rng(t, 0.52 + i * 0.02, 0.55 + i * 0.02))));
+    tiles.forEach((p, i) => { const k = eo(rng(t, 0.56 + i * 0.012, 0.61 + i * 0.012)); p.visible = k > 0.001; p.position.y = Hh + 0.04 + (1 - k) * 0.8; });
+    duct.visible = duct.visible && t < 0.64;
+    boards.forEach((b, i) => { const k = eo(rng(t, 0.65 + i * 0.025, 0.7 + i * 0.025)); b.visible = k > 0.001; b.position.z = 0.09 + (1 - k) * 1.5; b.material.opacity = k; b.material.transparent = k < 1;
+      b.material.color.copy(raw).lerp(paint, rng(t, 0.76, 0.8)); });
+    show(base, eo(rng(t, 0.78, 0.81)), 'x'); show(floor, eo(rng(t, 0.8, 0.87)), 'x');
+    show(outlet, rng(t, 0.88, 0.9)); show(sink, eb(rng(t, 0.88, 0.93)));
   } };
 }
 
@@ -65,9 +72,17 @@ function desk(root) {
   for (let i = 0; i < 4; i++) add(box(0.9, 0.7, 0.4, mat(C.lam), -1.4 + i * 0.94, 2.0, -1.93, g), [0, 1.6, 0], 0.68 + i * 0.03, 0.76 + i * 0.03);
   for (let i = 0; i < 4; i++) add(box(0.88, 0.68, 0.03, mat(C.wood), -1.4 + i * 0.94, 2.0, -1.72, g), [0, 0, 1.2], 0.8 + i * 0.025, 0.86 + i * 0.025);
   const mon = box(0.5, 0.32, 0.03, mat(0x1b1f25, { roughness: 0.3 }), 0.6, 1.33, -0.1, g);
-  return { cam: [4.6, 3.4, 5.6], look: [0, 0.9, -0.2], update(t) {
+  // pre-built display wall (Optometry frames) on the right
+  const disp = new Group(); disp.position.set(2.45, 0, -1.95); g.add(disp);
+  box(1.1, 2.3, 0.4, mat(C.lam), 0, 1.15, 0, disp); box(1.0, 2.1, 0.02, mat(0xf7f4ee), 0, 1.15, -0.18, disp);
+  for (let r = 0; r < 5; r++) { box(1.0, 0.03, 0.3, mat(C.wood), 0, 0.45 + r * 0.38, 0.1, disp); for (let k = 0; k < 3; k++) box(0.24, 0.08, 0.05, mat([0x1b1f25, 0x8a5a3c, 0x2f7fd8, 0x9aa4ae][(r + k) % 4]), -0.33 + k * 0.33, 0.52 + r * 0.38, 0.17, disp); }
+  disp.userData = { home: disp.position.clone(), from: [0, 2.6, 0], a: 0.88, b: 0.95 }; parts.push(disp);
+  return { cam: [4.4, 3.2, 6.6], look: [0.5, 1.1, -0.6],
+    tags: [['Reception desk', [-1.3, 1.1, 0.4], 0.04, 0.42, '#1a73bb'], ['Medical-grade laminates', [-1.2, 1.12, 0.1], 0.42, 0.66, '#1a73bb'],
+      ['Instrument cabinets', [-1.4, 2.4, -1.9], 0.66, 0.88, '#c79a64'], ['Pre-built displays', [2.45, 2.4, -1.8], 0.88, 1.01, '#22a861']],
+    update(t) {
     parts.forEach(o => { const { home, from, a, b } = o.userData, k = eo(rng(t, a, b)); o.visible = k > 0.001; o.position.set(home.x + from[0] * (1 - k), home.y + from[1] * (1 - k), home.z + from[2] * (1 - k)); });
-    show(mon, eb(rng(t, 0.9, 0.95)));
+    show(mon, eb(rng(t, 0.62, 0.66)));
   } };
 }
 
@@ -108,14 +123,20 @@ export function mountConMini(canvas, kind) {
   const scene = new Scene(), cam = new PerspCam(32, 1, 0.1, 100);
   scene.add(new HemiLight(0xffffff, 0xcfd6de, 1.6)); const sun = new DirLight(0xffffff, 1.5); sun.position.set(5, 9, 6); scene.add(sun);
   const s = (KINDS[kind] || wall)(scene); cam.position.set(...s.cam); cam.lookAt(...s.look);
-  const dur = 8000, hold = 2200;
+  const V = new (cam.position.constructor)(), host = canvas.parentElement;
+  const tags = (s.tags || []).map(([text, at, a, b, c]) => { const el = document.createElement('span'); el.className = 'con-tag'; el.textContent = text; el.style.setProperty('--tc', c); host.appendChild(el); return { el, at, a, b }; });
+  const place = t => { const w = canvas.clientWidth, h = canvas.clientHeight;
+    tags.forEach(g => { const on = t >= g.a && t < g.b; g.el.style.opacity = on ? 1 : 0; if (!on) return;
+      V.set(...g.at).project(cam); const x = Math.min(Math.max((V.x + 1) / 2 * w, 8), w - g.el.offsetWidth - 8), y = Math.min(Math.max((1 - V.y) / 2 * h - 14, 8), h - 40);
+      g.el.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px)`; }); };
+  const dur = kind === 'wall' ? 14000 : 11000, hold = 2600;
   const size = () => { const w = canvas.clientWidth || 600, h = canvas.clientHeight || 400; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  let raf = 0, on = false; const t0 = performance.now();
-  const draw = (t, now) => { s.update(t, now); r.render(scene, cam); };
-  const tick = now => { const k = ((now - t0) % (dur + hold)) / dur; draw(Math.min(k, 1), now); if (on) raf = requestAnimationFrame(tick); };
+  let raf = 0, on = false, frozen = null; const t0 = performance.now();
+  const draw = (t, now) => { s.update(t, now); r.render(scene, cam); place(t); };
+  const tick = now => { const k = ((now - t0) % (dur + hold)) / dur; draw(frozen ?? Math.min(k, 1), now); if (on) raf = requestAnimationFrame(tick); };
   size(); addEventListener('resize', size);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(1, 0); return { still: () => (draw(1, 0), canvas.toDataURL('image/webp', 0.85)) }; }
   const io = new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !on) { on = true; raf = requestAnimationFrame(tick); } else if (!v) { on = false; cancelAnimationFrame(raf); } });
   io.observe(canvas);
-  return { at: t => draw(t, 0), still: (t = 1) => { draw(t, 0); return canvas.toDataURL('image/png'); } };
+  return { at: t => { frozen = t; draw(t, 0); }, still: (t = 1) => { draw(t, 0); return canvas.toDataURL('image/png'); } };
 }

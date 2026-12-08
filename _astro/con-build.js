@@ -10,7 +10,8 @@ const eo = t => 1 - (1 - t) ** 3;
 const ss = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export const PH = { hero: [0, 0.05], ch: [[0.05, 0.2], [0.2, 0.36], [0.36, 0.52], [0.52, 0.68], [0.68, 0.84], [0.84, 1]] };
+// 7 chapters, then the build hands over to a real finished clinic photo (REAL) at the end of the scroll.
+export const PH = { hero: [0, 0.04], ch: [[0.04, 0.16], [0.16, 0.28], [0.28, 0.4], [0.4, 0.52], [0.52, 0.64], [0.64, 0.76], [0.76, 0.88]], real: [0.9, 0.98] };
 const chp = (p, i) => rng(p, PH.ch[i][0], PH.ch[i][1]);
 
 const R = 14, Z = 9, H = 2.7, X0 = -R / 2, Z0 = -Z / 2, FRONT = Z / 2;
@@ -102,11 +103,13 @@ export function createBuild(canvas, opts = {}) {
   ducts.push(run(-4, -0.7, -4, 2.6, 2.8, 0.35, 0.22, M.duct));
   [...pipes, ...elec, ...ducts].forEach(o => scene.add(o));
 
-  // 3 Ceilings, flooring, finishes: drywall closes the walls, the floor goes down, ceiling grid and lights
+  // 3 Mechanical and ceilings: ducts above the rooms, then the T-bar ceiling grid, diffusers and lights
+  const diff = ROOMS.map(([x]) => box(0.6, 0.05, 0.6, M.white, x, 2.86, -2.8, false)); diff.push(box(0.6, 0.05, 0.6, M.white, -4, 2.86, 2.2, false)); diff.forEach(o => scene.add(o));
+  // 4 Drywall, flooring and finishes
   const boards = WALLS.map(([a, b, c, d]) => { const o = run(a, b, c, d, 0, 0.16, H, M.board); scene.add(o); return o; });
   const floor = box(R - 0.2, 0.025, Z - 0.2, M.floor, X0 + 0.1, 0.005, 0, false, true); scene.add(floor);
   const cg = []; for (let x = -7; x <= 7; x += 1.2) cg.push(x, 2.92, Z0, x, 2.92, FRONT); for (let z = Z0; z <= FRONT; z += 0.6) cg.push(-7, 2.92, z, 7, 2.92, z);
-  const ceil = lines(cg, lm(0xffffff, 0)); scene.add(ceil);
+  const ceil = lines(cg, lm(0x8fa6bb, 0)); scene.add(ceil);
   const lamps = []; for (const [x, z] of [...ROOMS, [-4, 2.4], [0, 2.4], [3, 2.6], [-1, -0.7], [4, -0.7]]) { const o = box(0.6, 0.04, 0.6, M.lamp, x, 2.88, z, false); scene.add(o); lamps.push(o); }
 
   // 4 Millwork: reception desk, exam room cabinets, staff storage
@@ -132,7 +135,7 @@ export function createBuild(canvas, opts = {}) {
   });
 
   // camera path: [p, azimuth deg, polar deg (from straight down), distance]
-  const CAM = [[0, 30, 32, 40], [0.2, 26, 40, 33], [0.36, 34, 50, 29], [0.52, 22, 44, 27], [0.68, 30, 46, 30], [0.84, 36, 54, 25], [1, 22, 56, 31]];
+  const CAM = [[0, 30, 32, 40], [0.16, 26, 40, 33], [0.28, 34, 50, 29], [0.4, 24, 42, 28], [0.52, 30, 34, 30], [0.64, 26, 46, 28], [0.76, 34, 50, 27], [0.88, 22, 56, 31], [1, 22, 56, 31]];
   let VW = 1, VH = 1, zoom = 1;
   const tmp = new Vec3();
   const grow = (o, t, axis = 'y') => { const u = Math.max(t, 1e-4); o.scale[axis] = u; o.visible = t > 0; };
@@ -142,7 +145,7 @@ export function createBuild(canvas, opts = {}) {
     const [p0, a0, b0, d0] = CAM[i], [p1, a1, b1, d1] = CAM[i + 1], t = ss(rng(p, p0, p1));
     const az = lerp(a0, a1, t) * Math.PI / 180, po = lerp(b0, b1, t) * Math.PI / 180, dist = lerp(d0, d1, t) * Math.max(1, 1.45 / (VW / VH)) * zoom;
     cam.position.set(target.x + Math.sin(po) * Math.sin(az) * dist, target.y + Math.cos(po) * dist, target.z + Math.sin(po) * Math.cos(az) * dist); cam.lookAt(target);
-    const c0 = chp(p, 0), c1 = chp(p, 1), c2 = chp(p, 2), c3 = chp(p, 3), c4 = chp(p, 4), c5 = chp(p, 5);
+    const c0 = chp(p, 0), c1 = chp(p, 1), c2 = chp(p, 2), cM = chp(p, 3), c3 = chp(p, 4), c4 = chp(p, 5), c5 = chp(p, 6);
     grid.material.opacity = 0.16 * eo(rng(p, 0, 0.06)) * (1 - 0.7 * c3);
     // demolition
     old.forEach((o, k) => { const u = 1 - eo(rng(c0, 0.1 + k * 0.08, 0.4 + k * 0.08)); o.scale.y = Math.max(u, 1e-4); o.visible = u > 0.001; });
@@ -153,16 +156,19 @@ export function createBuild(canvas, opts = {}) {
     tracks.forEach(s => grow(s, eo(rng(c1, s.userData.w * 0.05, 0.25 + s.userData.w * 0.05)), 'x'));
     // services
     pipes.forEach((o, k) => grow(o, eo(rng(c2, 0.02 + k * 0.03, 0.3 + k * 0.03)), k < 6 || k === pipes.length - 1 ? 'x' : 'y'));
-    elec.forEach((o, k) => grow(o, eo(rng(c2, 0.25 + k * 0.025, 0.5 + k * 0.025)), k === elec.length - 1 ? 'x' : 'y'));
-    ducts.forEach((o, k) => grow(o, eo(rng(c2, 0.45 + k * 0.035, 0.75 + k * 0.035)), 'x'));
-    const hideMep = rng(c3, 0.2, 0.6); [...elec, ...ducts].forEach(o => { if (hideMep >= 1) o.visible = false; });
+    elec.forEach((o, k) => grow(o, eo(rng(c2, 0.35 + k * 0.03, 0.65 + k * 0.03)), k === elec.length - 1 ? 'x' : 'y'));
+    // mechanical (HVAC) runs in the ceiling space, then the ceiling closes under it
+    ducts.forEach((o, k) => grow(o, eo(rng(cM, 0.02 + k * 0.04, 0.3 + k * 0.04)), 'x'));
+    ducts.forEach(o => { if (cM >= 1 && c3 > 0.3) o.visible = false; });
+    diff.forEach((o, k) => { const u = eo(rng(cM, 0.6 + k * 0.04, 0.75 + k * 0.04)); o.visible = u > 0; o.position.y = 2.86 + (1 - u) * 0.6; });
+    elec.forEach(o => { if (c3 > 0.5) o.visible = false; });
     // finishes
     boards.forEach((o, k) => grow(o, eo(rng(c3, 0.05 + k * 0.03, 0.35 + k * 0.03))));
     studs.forEach(s => { if (c3 > 0.6) s.visible = false; }); tracks.forEach(s => { if (c3 > 0.6) s.visible = false; });
     grow(floor, eo(rng(c3, 0.35, 0.75)), 'x');
-    ceil.material.opacity = 0.55 * eo(rng(c3, 0.6, 0.85)) * (1 - rng(c4, 0, 0.25));
-    M.lamp.emissiveIntensity = 1.4 * rng(c3, 0.75, 1);
-    lamps.forEach(o => { o.visible = c3 > 0.7; });
+    ceil.material.opacity = 0.9 * eo(rng(cM, 0.4, 0.7)) * (1 - 0.6 * rng(c4, 0, 0.25));
+    M.lamp.emissiveIntensity = 1.4 * rng(cM, 0.8, 1);
+    lamps.forEach(o => { o.visible = cM > 0.75; });
     // millwork
     mill.forEach(m => { const u = eo(rng(c4, m.t, m.t + 0.35)); m.o.visible = u > 0; m.o.position.y = (1 - u) * 2.2; m.o.scale.setScalar(lerp(0.75, 1, u)); });
     // inspections and keys

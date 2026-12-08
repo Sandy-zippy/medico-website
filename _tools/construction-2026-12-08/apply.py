@@ -30,24 +30,25 @@ def pic(base, alt, sizes='(min-width: 1024px) 640px, 100vw', bg='232,232,232', e
 # Own scene (_astro/con-build.js + con-scroll.js): every chapter SHOWS its step. Words = Dal's (4 Dec page he approved, 5 Dec stage list).
 H1 = 'From an empty shell to a finished clinic.'
 LEDE = 'Medical, Dental, Optometry, Pharmacy and Veterinary clinics, built on one fixed-price contract.'
-CH = [  # (rail, title, line, [(label, one-liner, anchor xyz, offset px, t)])
+CH = [  # (rail, title, line, [(label, one-liner, anchor xyz, offset px, t)])  Sandy 8 Dec 7:14 PM: ceilings go with mechanical (HVAC), then flooring.
     ('Demolition', 'Demolition and build-out', 'From an empty shell or an old fit-out.',
      [('Demolition', 'The old fit-out comes out, down to the shell.', '-1,1.6,-3.4', '-60,-150', .1),
       ('Build-out', 'The new plan is set out on the slab.', '2,0,-1.4', '140,80', .65)]),
     ('Framing', 'Framing', 'Every new wall, framed in steel studs.',
      [('Framing', 'Steel studs and track, built to the drawings.', '-3.5,2.7,-3', '-40,-160', .15),
       ('Sub-trade management', 'We hire and manage every trade on site.', '3.5,1.4,-1.4', '150,-120', .5)]),
-    ('Plumbing and electrical', 'Plumbing, electrical and mechanical', 'Run inside the walls before they close.',
+    ('Plumbing and electrical', 'Plumbing and electrical', 'Run inside the walls before they close.',
      [('Plumbing', 'Water and drains to every sink.', '-4.35,0.6,-3.85', '-60,-160', .1),
-      ('Electrical', 'Power and data to every room.', '0,2.55,-1.2', '150,-150', .4),
-      ('Mechanical', 'Heating, cooling and fresh air.', '-4,2.8,1.6', '-80,120', .65)]),
-    ('Ceilings and flooring', 'Ceilings, flooring and finishes', 'The walls close and the rooms appear.',
-     [('Finishes', 'Drywall, paint and trims.', '-3.5,2.2,-2', '-60,-160', .1),
-      ('Flooring', 'Laid wall to wall.', '-3,0,2.4', '-60,120', .45),
-      ('Ceilings', 'Grid, tiles and lighting.', '3,2.9,2.6', '150,-150', .7)]),
+      ('Electrical', 'Power and data to every room.', '0,2.55,-1.2', '150,-150', .45)]),
+    ('Mechanical and ceilings', 'Mechanical and ceilings', 'Heating, cooling and fresh air, then the ceiling closes under it.',
+     [('Mechanical', 'Ducts and diffusers to every room.', '-4,2.8,1.6', '-80,120', .1),
+      ('Ceilings', 'T-bar grid, tiles and lighting.', '3,2.9,2.6', '150,-150', .6)]),
+    ('Flooring and finishes', 'Drywall, flooring and finishes', 'The walls close and the rooms appear.',
+     [('Drywall', 'Every wall boarded, taped and painted.', '-3.5,2.2,-2', '-60,-160', .1),
+      ('Flooring', 'Laid wall to wall.', '-3,0,2.4', '-60,120', .5)]),
     ('Millwork', 'Millwork', 'Drawn with your clinic and installed with the build.',
      [('Reception desk', 'The first thing every patient sees.', '3.1,1.1,2.6', '150,60', .05),
-      ('Exam room cabinets', 'Sized for each room and each instrument.', '-1.95,1.6,-4.1', '-60,-160', .3),
+      ('Instrument cabinets', 'Sized for each room and each instrument.', '-1.95,1.6,-4.1', '-60,-160', .3),
       ('Medical-grade laminates', 'Non-porous where hands and fluids are.', '-5.6,0.9,0.55', '-80,110', .55)]),
     ('Final occupancy', 'Inspections and final occupancy', 'Inspected, signed off and handed over.',
      [('City inspections', 'Booked and attended through to final occupancy.', '-5.25,3.4,-3', '-60,-150', .3),
@@ -55,6 +56,7 @@ CH = [  # (rail, title, line, [(label, one-liner, anchor xyz, offset px, t)])
       ('Signage', 'Interior and exterior signage for your clinic’s brand.', '0,2.9,4.6', '150,40', .6),
       ('Keys', 'Handoff, client move-in and your first patient.', '0.9,1.2,4.5', '-80,90', .8)]),
 ]
+REAL = ('img/2021/08/Axis_care_clinic_03-1', 'Axis Primary Care reception and waiting room, built by Medico', 'Axis Primary Care, Surrey. Built by Medico.')
 
 def sv_section():
     a = SVC.find('<section class="sv"'); b = SVC.find('<section class="scope"')
@@ -74,6 +76,8 @@ def sv_section():
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
+    real = f'<figure class="con-real" {C}>' + pic(REAL[0], REAL[1], sizes='100vw', bg='220,222,226') + f'<figcaption {C}>{REAL[2]}</figcaption></figure>'
+    t = t.replace('</article> </div>', '</article> ' + real + ' </div>', 1) if 'con-real' not in t else t
     return t
 
 # ------------------------------------------------------------------ What construction covers (Services accordion)
@@ -84,32 +88,60 @@ def item(title, line, body=''):
             f'<div class="sc-body" {C}> <p {C}>{body}</p> </div> </details>')
 
 def article(i, fig, h, lead, items, dark=False, after=''):
-    return (f'<article class="sc-ch" aria-labelledby="sc-h-{i}" {C}> <figure class="sc-doc{" dark" if dark else ""}" {C}>{fig}</figure> '
+    six = 'con-six' in fig
+    return (f'<article class="sc-ch" aria-labelledby="sc-h-{i}" {C}> <figure class="{"con-six-fig" if six else "sc-doc"}{" dark" if dark else ""}" {C}>{fig}</figure> '
             f'<div class="sc-col" {C}> <h3 id="sc-h-{i}" {C}>{h}</h3> <p class="sc-lead" {C}>{lead}</p> ' + ''.join(item(*x) for x in items) + after + ' </div> </article>')
 
 def mini(kind, still, alt):
     return f'<canvas class="sc-3d" data-con-mini="{kind}" aria-hidden="true" {C}></canvas><picture class style="background:rgb(238,243,248);"><img src="{B}/construction/{still}" alt="{alt}" width="1200" height="800" loading="lazy" decoding="async"></picture>'
 
 MAINT = f'<a class="link" href="{B}/maintenance/">maintenance</a>'
+# Dal's six featured clinics, in his order (rink board, 5 Dec). Handover shows real finished clinics (Sandy 8 Dec 7:14 PM).
+SIX = [('Medical', 'Axis Primary Care', 'Surrey', 'img/2021/09/Axis_care_clinic_10', 'axis-primary-care'),
+       ('Dental', 'Smile Plus Dentistry', 'Surrey', 'img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-1', 'smile-plus-dentistry-surrey-bc'),
+       ('Veterinary', 'Woodland Veterinary Clinic', 'Vancouver', 'img/2026/05/Woodland-veterinary-19', 'woodland-veterinary-clinic-vancouver-bc'),
+       ('Optometry', 'Mishe Optometry', 'Surrey', 'img/2023/05/mishe-optometry-31', 'mishe-optometry-surrey-bc'),
+       ('Pharmacy', 'Meadowcure Pharmacy + Coffee', 'Victoria', 'img/2026/02/Meadowcure-8', 'meadowcure-pharmacy-coffee-victoria-bc'),
+       ('Physiotherapy', 'Legend Physiotherapy and Wellness', 'Surrey', 'img/2022/08/legend-physiotherapy-04', 'legend-physiotherapy-and-wellness-surrey-bc')]
+def six_fig():
+    cards = ''.join(f'<a class="con-six-c" href="{B}/portfolio-2/{slug}/" {C}>' + pic(img, f'{name}, {city}: a {cat} clinic built by Medico', sizes='(min-width: 1024px) 220px, 50vw') +
+                    f'<span {C}><b {C}>{name}</b> {cat} · {city}</span></a>' for cat, name, city, img, slug in SIX)
+    return f'<div class="con-six" {C}>{cards}</div>'
+
 def scope_section():
     arts = [
-        article(0, mini('wall', 'acc-wall.webp', '3D model of a clinic wall built from steel studs, plumbing and wiring to paint'), 'Construction', 'From an empty shell or an old fit-out to finished rooms.', [
-            ('Demolition and build-out', 'Framing, plumbing, electrical, mechanical, ceilings, flooring and finishes.', 'From an empty shell or an old fit-out to finished rooms: framing, plumbing, electrical, mechanical, ceilings, flooring and finishes.'),
-            ('Construction management', 'Trades are coordinated early to avoid change orders and schedule delays.', 'You get one schedule and one budget to track.'),
-            ('Sub-trade management', 'We hire and manage every trade on site.', 'Every trade we hire has years of healthcare experience and is accredited. We manage them all on site, so you never chase a plumber or an electrician yourself.'),
-            ('City inspections', 'We book and attend the inspections through the build.', 'We book and attend the inspections through the build and through to final occupancy.'),
-            ('Signage', 'Interior and exterior signage for your clinic’s brand.', 'Installed with the build.')]),
-        article(1, mini('desk', 'acc-desk.webp', '3D model of a reception desk and cabinets being assembled'), 'Millwork', 'Reception desks, exam room cabinets and storage, drawn with your clinic and installed with the build.', [
-            ('Medical-grade laminates', 'Non-porous where hands and fluids are.', 'Porous surfaces hold moisture and are hard to disinfect, so clinical areas get non-porous, medical-grade laminates and sealed edges.'),
-            ('Instrument cabinets', 'Sized for each room and each instrument.', 'Upper and lower cabinets, counters and sinks, laid out with the room.'),
-            ('Pre-built displays', 'For Optometry and Dental clinics.', f'Frame walls and displays, built and fitted on site. More on our <a class="link" href="{B}/millwork/">millwork</a>.')]),
+        article(0, mini('wall', 'acc-wall.webp', '3D model of a clinic wall built from steel studs, plumbing, electrical and mechanical to drywall, ceiling and floor'), 'Construction', 'From an empty shell or an old fit-out to finished rooms.', [
+            ('Demolition and build-out', 'Framing, plumbing, electrical, mechanical, ceilings, flooring and finishes.',
+             'We take the unit back to the shell, or keep what an old fit-out can give. Then framing, plumbing, electrical, mechanical, ceilings, flooring and finishes, in that order, to the drawings you approved. In an existing unit, the plumbing, electrical and mechanical are checked first: if they are too small for a clinic, the upgrade is priced before you sign.'),
+            ('Construction management', 'Trades are coordinated early to avoid change orders and schedule delays.',
+             'Trades and materials are coordinated before the first wall goes up, so change orders and schedule delays are avoided. You get one schedule and one budget to track, start to finish.'),
+            ('Sub-trade management', 'We hire and manage every trade on site.',
+             'We hire and manage every trade on site, so you never chase a plumber or an electrician yourself. Every sub-trade we use is accredited and brings years of experience.'),
+            ('City inspections', 'We book and attend the inspections through the build.',
+             'We book and attend every inspection through the build, through to final occupancy. When the designer and the builder are the same team, what you approve on screen is what gets built.'),
+            ('Signage', 'Interior and exterior signage for your clinic’s brand.',
+             'Interior and exterior signage for your clinic’s brand, made and installed with the build so it is up for opening day.')]),
+        article(1, mini('desk', 'acc-desk.webp', '3D model of a reception desk, instrument cabinets and a display wall being assembled'), 'Millwork', 'Reception desks, instrument cabinets and displays, drawn with your clinic and installed with the build.', [
+            ('Medical-grade laminates', 'Non-porous where hands and fluids are.',
+             'Porous materials hold moisture and are hard to disinfect. Exam rooms, labs and counters get non-porous, medical-grade laminates and sealed edges that stand up to daily cleaning.'),
+            ('Instrument cabinets', 'Sized for each room and each instrument.',
+             'Upper and lower cabinets sized for each room and each instrument, with counters and sinks set out with the plumbing.'),
+            ('Pre-built displays', 'For Optometry and Dental clinics.',
+             f'Frame walls for Optometry clinics and display units for Dental clinics, pre-built and fitted on site. More on our <a class="link" href="{B}/millwork/">millwork</a>.'),
+            ('Reception desks', 'The first thing every patient sees.',
+             'Drawn with your brand and your front-desk workflow, in the same medical-grade materials.')]),
         article(2, f'<canvas class="sc-3d" data-mini="plan" aria-hidden="true" {C}></canvas>' + pic('img/2021/09/design-side', 'Medico floor plan drawing for a clinic build'),
                 'One fixed-price contract', 'The price is agreed before the first wall goes up.', [
-            ('CCDC 2', 'The standard Canadian contract for a fixed-price build.', 'No surprise costs.'),
-            ('One number', 'Scope changes are priced and approved by you first.', 'Every change is documented and signed off before the work is done.'),
-            ('Every trade', 'Hired, scheduled and managed by us.', 'One team from the first wall to the keys.')]),
-        article(3, mini('door', 'acc-door.webp', '3D model of the clinic entrance at handover: checks, sign, keys, doors open'), 'Handover', 'Six steps from the last trade to your first patient.', [
-            ('Client walk-throughs', ''), ('Deficiency checklist', ''), ('Final city inspections', ''), ('Final occupancy', ''), ('Final college approvals', ''), ('Handoff and move-in', '')],
+            ('CCDC 2', 'The standard Canadian contract for a fixed-price build.',
+             'CCDC 2 is the standard Canadian stipulated-price contract. The price for the agreed scope is fixed when you sign, so there are no surprise costs.'),
+            ('One number', 'Scope changes are priced and approved by you first.',
+             'Every change during the build is documented, priced and approved by you before the work is done. The number you signed stays the number unless you change the scope.'),
+            ('Every trade', 'Hired, scheduled and managed by us.',
+             'One contract covers every trade, from demolition to keys. Because the designer and the builder are the same team, the price is checked against real construction costs while the design is drawn.')]),
+        article(3, six_fig(), 'Handover', 'Six steps from the last trade to your first patient. Clinics we have handed over:', [
+            ('Client walk-throughs', 'We walk every room with you before handover.'), ('Deficiency checklist', 'Anything not right goes on one list, closed before move-in.'),
+            ('Final city inspections', 'Booked and attended by us.'), ('Final occupancy', 'The permit to open your doors to patients.'),
+            ('Final college approvals', 'The clinic is ready for your college’s sign-off.'), ('Handoff and move-in', 'Keys in hand, and we help you move in.')],
             after=f'<p class="sc-after" {C}>After handover, the same team stays on for {MAINT}.</p>'),
     ]
     return (f'<section class="scope" aria-labelledby="scope-h" {C}> <div class="wrap" {C}> <header class="sc-head" {C}> '
@@ -127,7 +159,7 @@ def construction(s):
     m0 = s.find('<main id="main">'); cf = s.find('<section class="cf', m0)
     lead_js = re.match(r'<main id="main">(<script type="module">.*?</script>)', s[m0:], re.S)
     keep = lead_js.group(1) if lead_js else ''
-    body = '<main id="main">' + keep + '<style id="zs-con-css">#sv-h1{max-width:12ch}.sv-hero .svh-ctas{margin:22px 0 6px}.sc-item summary:not(:has(.sc-plus)){cursor:default}.sc-after{margin-top:var(--s-4,16px);font-size:var(--fs-sm)}.con .sv-rail li{font-size:12px}</style>' + sv_section() + ' ' + scope_section() + ' '
+    body = '<main id="main">' + keep + '<style id="zs-con-css">#sv-h1{max-width:12ch}@media(min-width:768px)and (prefers-reduced-motion:no-preference){.js .sv.con[data-astro-cid-mjittxup]:not(.sv-static){height:900svh}.js .sv.con[data-astro-cid-mjittxup]:not(.sv-static) .sv-hero[data-astro-cid-mjittxup]{bottom:auto;top:calc(50% + 32px);transform:translateY(calc(-50% + (1 - var(--hero, 1)) * -40px))}.js .sv.con:not(.sv-static) .con-real{position:absolute;inset:0;z-index:5;margin:0;border-radius:0;aspect-ratio:auto;opacity:0;visibility:hidden}}.con-real{position:relative;margin:var(--s-7,32px) 0 0;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-md,12px);background:#dcdee2}.con-real picture,.con-real img{display:block;width:100%;height:100%;object-fit:cover}.con-real figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px max(var(--gutter),calc((100vw - var(--container)) / 2)) 28px;font:600 var(--fs-sm)/1.3 var(--display);color:#fff;background:linear-gradient(transparent,rgb(3 13 25 / .7))}.con-six-fig{margin:0}.con-six{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:600px){.con-six{grid-template-columns:repeat(3,1fr)}}.con-six-c{display:block;color:inherit;text-decoration:none}.con-six-c picture{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-sm,8px)}.con-six-c img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}.con-six-c:hover img{transform:scale(1.04)}.con-six-c span{display:block;margin-top:8px;font-size:12px;line-height:1.35;color:#5b6570}.con-six-c b{display:block;font:600 13px/1.25 var(--display);color:#0b1218}.con-tag{position:absolute;left:0;top:0;z-index:2;pointer-events:none;font:600 12px/1.2 var(--display);background:#fff;color:#0b1218;border:1px solid rgb(11 18 24 / .12);border-radius:999px;padding:6px 10px 6px 8px;box-shadow:0 4px 14px rgb(11 18 24 / .1);white-space:nowrap;opacity:0;transition:opacity .35s}.con-tag:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--tc,#1a73bb);vertical-align:1px}.sv-hero .svh-ctas{margin:22px 0 6px}.sc-item summary:not(:has(.sc-plus)){cursor:default}.sc-after{margin-top:var(--s-4,16px);font-size:var(--fs-sm)}.con .sv-rail li{font-size:12px}</style>' + sv_section() + ' ' + scope_section() + ' '
     if s[m0:cf] != body:
         s = s[:m0] + body + s[cf:]; bump('construction main rebuilt')
     # old page scripts (reveal + hero CTA toggle that hid the nav button) go; Services scene scripts come in
