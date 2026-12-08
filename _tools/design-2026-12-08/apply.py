@@ -1,7 +1,7 @@
 """Design page rebuilt like Construction (Sandy 8 Dec 8:56 PM IST: "other pages also, in as much detail").
 
 Runs AFTER _tools/construction-2026-12-08/apply.py (it reuses that script's helpers and the page's zs-con-css).
-- /design/ main = a scroll-built 3D scene (_astro/des-build.js, driven by con-scroll.js with data-mod="des"):
+- /design/ main = a drawing sheet that draws itself on scroll (_astro/des-sheet.js, driven by con-scroll.js with data-mod="des"):
   Planning, Space planning, Architectural design, Interior design, Engineering, Permits and CSA Z8000, Virtual walk-through,
   ending on a real finished clinic (Freya Medical reception).
 - "What design covers" accordion: every chapter has its own REAL visual (Medico's V4 space plan from Dal's Drive,
@@ -21,32 +21,32 @@ H1 = 'Walk through your clinic before it is built.'
 LEDE = 'We design around how you see patients, then model it in 3D so you can walk it before construction starts.'
 CH = [  # (rail, title, line, [(label, one-liner, anchor xyz, offset px, t)])
     ('Planning', 'Planning', 'The space is inspected and planned before design starts.',
-     [('Site assessments', 'An inspection against city requirements.', '-7,0,0', '-60,-150', .12),
-      ('Zoning and feasibility', 'Checked before design starts.', '0,0,5.7', '150,40', .4),
-      ('Preliminary budget', 'A first number, set early.', '7,0,-2', '150,-150', .62)]),
+     [('Site assessments', 'An inspection against city requirements.', '1.2,1.2,0', '60,40', .12),
+      ('Zoning and feasibility', 'Checked before design starts.', '15.8,12,0', '40,-120', .4),
+      ('Preliminary budget', 'A first number, set early.', '24.5,4.2,0', '-230,40', .62)]),
     ('Space planning', 'Space planning', 'A layout built around patient flow, privacy, staff and storage.',
-     [('Patient flow', 'The route from the front door to the exam room.', '0,0,3.6', '150,60', .45),
-      ('Privacy', 'Exam rooms set away from the waiting room.', '-5.25,0,-3', '-60,-150', .25),
-      ('Staff and storage', 'Room for the team behind the front desk.', '5.8,0,1', '150,-130', .6)]),
+     [('Patient flow', 'The route from the front door to the exam room.', '15.4,10,0', '60,-40', .45),
+      ('Privacy', 'Exam rooms set away from the waiting room.', '6,2.2,0', '-40,40', .25),
+      ('Staff and storage', 'Room for the team behind the front desk.', '18,2.2,0', '-40,120', .6)]),
     ('Architectural design', 'Architectural design', 'Sketches, feasibility, schematics, approvals and tender documents.',
-     [('Conceptual and schematic designs', 'Every wall drawn before it is built.', '-3.5,2.7,-3', '-40,-160', .2),
-      ('Tender documents', 'Drawings every trade can price and build from.', '3.5,2.7,-3', '150,-150', .55)]),
+     [('Conceptual and schematic designs', 'Every wall drawn before it is built.', '4,2.5,0', '40,-120', .2),
+      ('Tender documents', 'Drawings every trade can price and build from.', '24.5,12.6,0', '-250,-100', .55)]),
     ('Interior design', 'Interior design', '3D renderings, lighting, finishes and fixtures.',
-     [('Finishes', 'Floors, walls and counters, chosen with you.', '-4.3,1.4,0.32', '-60,-150', .3),
-      ('Lighting', 'Planned room by room.', '3,2.9,2.6', '150,-140', .72),
-      ('Fixtures', 'Reception, cabinets and seating, drawn to fit.', '3.1,1.1,2.6', '150,70', .5)]),
+     [('Finishes', 'Floors, walls and counters, chosen with you.', '16,10.6,0', '40,-110', .3),
+      ('Lighting', 'Planned room by room.', '2,5.5,0', '40,50', .72),
+      ('Fixtures', 'Reception, cabinets and seating, drawn to fit.', '10,7.7,0', '-40,-120', .5)]),
     ('Engineering', 'Engineering', 'Structural, mechanical and electrical, coordinated with the consultants your clinic needs.',
-     [('Plumbing', 'Water and drains to every sink.', '-4.35,0.6,-3.85', '-60,-160', .2),
-      ('Electrical', 'Power and data, drawn with the room layout.', '0,2.55,-1.2', '150,-150', .38),
-      ('Mechanical', 'Heating, cooling and fresh air to every room.', '-4,2.8,1.6', '-80,120', .55),
-      ('Sub-consultant management', 'We hire and manage the consultants.', '5.25,2.8,-2.8', '150,60', .7)]),
+     [('Plumbing', 'Water and drains to every sink.', '1.2,4,0', '40,20', .2),
+      ('Electrical', 'Power and data, drawn with the room layout.', '19.1,7,0', '30,70', .38),
+      ('Mechanical', 'Heating, cooling and fresh air to every room.', '10,5.5,0', '40,40', .55),
+      ('Sub-consultant management', 'We hire and manage the consultants.', '4.6,13.2,0', '40,-90', .7)]),
     ('Permits', 'Permits and CSA Z8000', 'Permit drawings, approvals and tender drawings, to the national standard.',
-     [('Permit drawings', 'Drawn and submitted for your city permit.', '-5.25,3.4,-3', '-60,-150', .2),
-      ('Approvals', 'Followed through to approval.', '1.75,3.4,-3', '150,-150', .4),
-      ('CSA Z8000', 'The Canadian standard for healthcare facilities.', '-4.3,3.4,-0.6', '-80,110', .6)]),
+     [('Permit drawings', 'Drawn and submitted for your city permit.', '13.6,3.4,0', '60,-110', .2),
+      ('Approvals', 'Followed through to approval.', '17.6,9.6,0', '-240,20', .4),
+      ('CSA Z8000', 'The Canadian standard for healthcare facilities.', '23.5,10.4,0', '-250,-30', .6)]),
     ('Walk-through', 'Virtual walk-through', 'Walk your clinic before construction starts.',
-     [('Virtual walk-throughs', 'Every room at eye height, on screen.', '3.1,1.1,2.6', '150,-150', .35),
-      ('Your sign-off', 'What you approve on screen is what gets built.', '-1.75,1.2,-3.6', '-60,-150', .7)]),
+     [('Virtual walk-throughs', 'Every room at eye height, on screen.', '13.2,8.8,0', '50,-130', .35),
+      ('Your sign-off', 'What you approve on screen is what gets built.', '17.6,9.6,0', '40,30', .7)]),
 ]
 REAL = ('img/2026/11/freya/freya-medical-surrey-1', 'Reception at Freya Medical in Surrey, designed and built by Medico', 'Freya Medical, Surrey. Designed and built by Medico.')
 
@@ -64,7 +64,7 @@ def sv_section():
     arts = []
     for i, (_, title, line, labs) in enumerate(CH):
         li = ''.join(f'<li class="sv-lab" data-a="{a_}" data-o="{o_}" data-t="{t_}" {C}><b {C}>{l}</b><span {C}>{d}</span></li>' for l, d, a_, o_, t_ in labs)
-        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{B}/design/des-{i + 1}.webp" alt="3D model of the clinic unit at the {title.lower()} stage of design" width="1200" height="800" loading="lazy" decoding="async" {C}> '
+        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{B}/design/des-{i + 1}.webp" alt="Medico drawing sheet for a medical clinic at the {title.lower()} stage of design" width="1200" height="800" loading="lazy" decoding="async" {C}> '
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
@@ -76,9 +76,15 @@ Z8 = f'<a class="link" href="{B}/csa-z8000-standard/">CSA Z8000 guide</a>'
 MILL = f'<a class="link" href="{B}/millwork/">millwork</a>'
 BUILD = f'<a class="link" href="{B}/construction/">builds it</a>'
 
+def vid(kind, alt):
+    # Moving clips in every section (Sandy 8 Dec 9:52 PM IST): cut from Medico's own reels, WebM first, MP4 for older Safari.
+    return (f'<video class="con-vid" poster="{B}/design/{kind}.webp" width="720" height="480" '
+            f'autoplay muted loop playsinline preload="auto" aria-label="{alt}" {C}>'
+            f'<source src="{B}/design/{kind}.webm" type="video/webm"><source src="{B}/design/{kind}.mp4" type="video/mp4"></video>')
+
 def scope_section():
     arts = [
-        article(0, pic('img/design/des-space-plan-v4', 'A Medico space plan for a ten-room medical clinic: exam rooms, treatment rooms, waiting, admin and staff room, version 4', sizes=FIG),
+        article(0, vid('des-plan', 'Medico site check of an empty unit: site access and slab height measured, then every room drawn on the space plan'),
                 'Planning', 'Before design starts, the space is inspected and planned.', [
             ('Site assessments', 'An inspection against city requirements.',
              'We inspect the unit against city requirements before design starts: zoning, access, and the plumbing, electrical and mechanical already in place. If a unit can’t work as a clinic, you find out early.'),
@@ -90,7 +96,7 @@ def scope_section():
              'We confirm the clinic use is allowed in the unit and that the space can meet the code for a healthcare clinic.'),
             ('Preliminary budget', 'A first number, set early.',
              'A preliminary budget is set before design starts, then checked against real construction costs as the design develops.')]),
-        article(1, pic('img/2021/09/design-side', 'A Medico 3D rendering of an Optometry clinic: reception desk, frame displays and patterned feature wall', sizes=FIG),
+        article(1, vid('des-arch', 'A Medico design sketch of a clinic room, then the same room built'),
                 'Architectural design', 'Sketches, feasibility, schematics, approvals and tender documents.', [
             ('Sketches, plans and renderings', 'Every room drawn and rendered in 3D.',
              'Every room is drawn, then rendered in 3D, so you see the clinic as patients will see it, not only as lines on a plan.'),
@@ -100,7 +106,7 @@ def scope_section():
              'The design starts as a concept, then becomes a schematic design that the engineers and consultants work from.'),
             ('Sub-consultant management', 'We hire and manage the consultants your clinic needs.',
              'Structural, mechanical and electrical engineers, and any specialist the clinic needs, are hired and managed by us. You deal with one team.')]),
-        article(2, pic('img/2021/10/interior-design', 'A Medico finishes board: four countertop options shown side by side with the current spec and the colour palette', sizes=FIG),
+        article(2, vid('des-int', 'Finished Medico interiors: quartz and wood reception, cove lighting, exam room fixtures and cabinets'),
                 'Interior design', 'Permit drawings, 3D renderings, lighting, finishes and fixtures.', [
             ('Finishes', 'Floors, walls and counters, chosen with you.',
              'You choose from real samples, shown side by side on one board like the countertop options here. Exam rooms and counters get non-porous, medical-grade surfaces that stand up to daily cleaning.'),
@@ -108,7 +114,7 @@ def scope_section():
              'Exam rooms, treatment areas and the waiting room each get the light they need, drawn on the plan before the ceiling goes in.'),
             ('Fixtures and millwork', 'Reception desks, cabinets and displays, drawn to fit.',
              f'Reception desks, instrument cabinets and displays are drawn with the rooms, so they fit the first time. More on our {MILL}.')]),
-        article(3, pic('img/2026/11/vida/vida-medical-clinic-vancouver-corridor-arches', 'The finished corridor at Vida Medical Clinic in Vancouver, designed and built by Medico', sizes=FIG),
+        article(3, vid('des-eng', 'Mechanical above the ceiling, materials and fire stops checked, drawings followed on site, permit drawings approved'),
                 'Engineering and permits', 'Structural, mechanical and electrical, then permits and approvals, to the CSA Z8000 standard.', [
             ('Engineering', 'Structural, mechanical and electrical, coordinated in house.',
              'Structural, mechanical and electrical work is drawn with the consultants your clinic needs and coordinated with the layout, so ducts, pipes and power land where the rooms need them.'),
