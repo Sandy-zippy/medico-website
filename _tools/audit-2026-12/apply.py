@@ -22,7 +22,7 @@ def nav_html(c):
     a = lambda href, t: f'<a href="{B}{href}" {c}>{t}</a>'
     li = lambda inner, cls='': f'<li class="{cls}" {c}> {inner} </li>' if cls else f'<li class {c}> {inner}  </li>'
     sub = lambda items: f'<ul class="sub glass" {c}> ' + ''.join(f'<li {c}>{a(h, t)}</li>' for h, t in items) + ' </ul>'
-    more = [('/equipment/', 'Equipment <span class="mx-soon">Coming Soon</span>'), ('/millwork/', 'Millwork'),
+    more = [('/equipment/', 'Equipment <span class="mx-soon">Coming Soon</span>'),
             ('/marketing/', 'Marketing'), ('/maintenance/', 'Maintenance'), ('/services/', 'All Services')]
     proj = [('/portfolio/', 'All Projects'), ('/medical-clinic/', 'Medical Clinics'), ('/dental-clinic/', 'Dental Clinics'),
             ('/optometry-clinic/', 'Optometry Clinics'), ('/pharmacy-clinic/', 'Pharmacies'),
@@ -38,14 +38,14 @@ def nav_html(c):
 
 def sheet_ul(c):
     items = [('/construction/', 'Construction'), ('/design/', 'Design'), ('/pharmacy-clean-rooms/', 'Labs &amp; Clean Rooms'),
-             ('/equipment/', 'Equipment <span class="mx-soon">Coming Soon</span>'), ('/millwork/', 'Millwork'),
+             ('/equipment/', 'Equipment <span class="mx-soon">Coming Soon</span>'),
              ('/marketing/', 'Marketing'), ('/maintenance/', 'Maintenance'), ('/portfolio/', 'Projects'),
              ('/about-us/', 'About'), ('/blog/', 'Blog'), ('/contact-us/', 'Contact')]
     return f'<ul {c}> ' + ''.join(f'<li {c}><a href="{B}{h}" {c}>{t}</a></li>' for h, t in items) + ' </ul>'
 
 FOOT_SERVICES = ('<ul class="ft-svc"><li><a href="{B}/construction/">Construction</a></li><li><a href="{B}/design/">Design</a></li>'
                  '<li><a href="{B}/pharmacy-clean-rooms/">Labs &amp; Clean Rooms</a></li><li><a href="{B}/equipment/">Equipment</a></li>'
-                 '<li><a href="{B}/millwork/">Millwork</a></li><li><a href="{B}/marketing/">Marketing</a></li>'
+                 '<li><a href="{B}/marketing/">Marketing</a></li>'
                  '<li><a href="{B}/maintenance/">Maintenance</a></li></ul>').replace('{B}', B)
 
 def fix_chrome(s):
@@ -142,7 +142,6 @@ STRIP = '''<section class="mx-group" aria-labelledby="mx-group-h"><div class="mx
 <li><a href="{B}/design/"><b>Design</b><span>Space planning, permit drawings and a 3D walk-through before anything is built.</span></a></li>
 <li><a href="{B}/pharmacy-clean-rooms/"><b>Labs &amp; Clean Rooms</b><span>Compounding labs and sterile clean rooms for pharmacies.</span></a></li>
 <li><a href="{B}/equipment/"><b>Equipment <em class="mx-soon">Coming Soon</em></b><span>Clinical and office equipment, supplied and installed.</span></a></li>
-<li><a href="{B}/millwork/"><b>Millwork</b><span>Reception desks, dispensaries and cabinetry made for clinical use.</span></a></li>
 <li><a href="{B}/marketing/"><b>Marketing</b><span>New patients after opening: content, ads and booked enquiries.</span></a></li>
 <li><a href="{B}/maintenance/"><b>Maintenance</b><span>Repairs and changes after handover, from the team that built it.</span></a></li>
 </ul></div></section>'''.replace('{B}', B)

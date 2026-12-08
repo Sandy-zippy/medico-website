@@ -131,7 +131,7 @@ def scope_section():
             ('Instrument cabinets', 'Sized for each room and each instrument.',
              'Upper and lower cabinets sized for each room and each instrument, with counters and sinks set out with the plumbing.'),
             ('Pre-built displays', 'For Optometry and Dental clinics.',
-             f'Frame walls for Optometry clinics and display units for Dental clinics, pre-built and fitted on site. More on our <a class="link" href="{B}/millwork/">millwork</a>.'),
+             f'Frame walls for Optometry clinics and display units for Dental clinics, pre-built and fitted on site.'),
             ('Reception desks', 'The first thing every patient sees.',
              'Drawn with your brand and your front-desk workflow, in the same medical-grade materials.')]),
         article(2, mini('con-trades', None, 'Every trade on a Medico site under one contract: framing, mechanical, electrical, paint and millwork, then one fixed price'),

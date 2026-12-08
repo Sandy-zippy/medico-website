@@ -113,7 +113,7 @@ def scope_section():
             ('Lighting', 'Planned room by room.',
              'Exam rooms, treatment areas and the waiting room each get the light they need, drawn on the plan before the ceiling goes in.'),
             ('Fixtures and millwork', 'Reception desks, cabinets and displays, drawn to fit.',
-             f'Reception desks, instrument cabinets and displays are drawn with the rooms, so they fit the first time. More on our {MILL}.')]),
+             f'Reception desks, instrument cabinets and displays are drawn with the rooms, so they fit the first time.')]),
         article(3, vid('des-eng', 'Mechanical, plumbing and electrical coordinated in the 3D model, ducts run on site as drawn, and permit drawings approved by the city'),
                 'Engineering and permits', 'Structural, mechanical and electrical, then permits and approvals, to the CSA Z8000 standard.', [
             ('Engineering', 'Structural, mechanical and electrical, coordinated in house.',
