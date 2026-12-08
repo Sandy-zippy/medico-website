@@ -3,8 +3,9 @@
 
 Runs AFTER _tools/construction-2026-12-08/apply.py (reuses its helpers and zs-con-css) and before millwork-off.
 - /csa-z8000-standard/ main = a 3D clinic wing (_astro/z8k-clinic.js, data-mod="z8k") that shows what the standard changes:
-  scope -> hand-hygiene sinks -> clean and soiled apart -> air (isolation exam at negative pressure) -> acoustic walls
-  -> building inside a working clinic (hoarding, negative air) -> commissioning and handover; ends on a real Freya exam room.
+  built on a REAL plan (Sandy 9 Dec 1:00 AM IST): Vida Medical Clinic, Vancouver (vida-plan.json, CAD sheet by sheet.py/ezdxf):
+  plan -> waiting in view of reception -> accessible washroom -> a sink in every exam room -> acoustic walls -> air
+  -> commissioning; ends on the real Vida exam room, the same clinic.
 - "What it means for your clinic" accordion: four clips rendered from the same model, plus common questions.
 - The old blog body (Core Values list, long FAQ) goes.
 Facts: CSA Group's health care facilities pages (Z8000 covers all facility types regardless of size, expanded ambulatory care
@@ -26,32 +27,33 @@ Z = f'{B}/csa-z8000-standard'
 PCR = f'{B}/pharmacy-clean-rooms'
 
 H1 = 'Clinics built to the Canadian healthcare standard.'
-LEDE = 'CSA Z8000 sets how healthcare spaces in Canada are planned, designed and built. We build every clinic to it.'
+LEDE = 'CSA Z8000 sets how healthcare spaces in Canada are planned, designed and built. Here it is in a real Medico clinic.'
+# The model is Vida Medical Clinic, Vancouver: Medico's plan (vida-plan.json, drawn as a CAD sheet by sheet.py with ezdxf).
 CH = [
-    ('Scope', 'One standard, every clinic', 'From a hospital to a three-room clinic, CSA Z8000 covers every healthcare space.',
-     [('Every room', 'Exam rooms, waiting, utility and washrooms.', '-5.75,0.1,-2.75', '-60,-120', .3),
-      ('Accessible', 'Room to turn a wheelchair in the washroom.', '2.3,0.1,2.6', '80,40', .65)]),
-    ('Hand hygiene', 'A sink at every exam room door', 'On the latch side, so hands are washed on the way in and on the way out.',
-     [('Hand-hygiene sink', 'Its own sink, never used for waste.', '-6.15,1,-1.75', '-60,-130', .3),
-      ('Every exam room', 'The same in each room, isolation too.', '0.85,1,-1.75', '80,-120', .6)]),
-    ('Clean and soiled', 'Clean and soiled, kept apart', 'Clean supply and soiled utility get separate rooms and separate doors.',
-     [('Clean supply', 'Stored off the floor, away from waste.', '4.1,1.4,-4.1', '-60,-140', .3),
-      ('Soiled utility', 'Its own door and its own sink.', '6.95,1,-3.95', '80,-110', .6)]),
-    ('Air', 'Air that moves the right way', 'Heating, ventilation and air conditioning designed to CSA Z317.2.',
-     [('Supply air', 'Fresh, filtered air to every room.', '-2.25,2.2,-2.75', '-60,-130', .2),
-      ('Isolation exam', 'Held negative, exhausted outside.', '2.6,2.4,-4.2', '80,-120', .55)]),
-    ('Privacy', 'Walls that keep conversations in', 'Exam rooms built for speech privacy, then tested.',
-     [('Insulated walls', 'Steel studs, insulation and layered board.', '-4,1.6,-2.75', '-60,-130', .35),
-      ('Acoustic testing', 'Part of commissioning under CSA Z8001.', '-4,2.3,-1.4', '80,-110', .6)]),
-    ('Working clinic', 'Building inside a working clinic', 'Infection control during construction, to CSA Z317.13.',
-     [('Sealed hoarding', 'Dust stays inside the work zone.', '3.72,1.6,2.6', '-60,-130', .25),
-      ('Negative air', 'Work-zone air filtered and sent outside.', '6.6,1.2,3.7', '80,-110', .5)]),
+    ('The plan', 'Built on a real plan', 'Vida Medical Clinic in Vancouver, drawn and built by Medico.',
+     [('Vida Medical Clinic', 'Vancouver. Drawn and built by Medico.', '-5.66,0.3,3.22', '-60,-120', .4),
+      ('Seven exam rooms', 'Plus waiting, washroom and staff areas.', '2.18,0.3,0.15', '80,-110', .6)]),
+    ('Front of house', 'Waiting in view of reception', 'The front desk can see every chair in the waiting area.',
+     [('Reception', 'The desk faces the waiting area.', '-5.55,1.1,0.15', '-60,-130', .3),
+      ('Waiting area', 'Every chair in view of the desk.', '-5.9,0.6,4.17', '80,-110', .6)]),
+    ('Washroom', 'An accessible washroom', 'Room to turn a wheelchair, right off the waiting area.',
+     [('Accessible washroom', 'Off the waiting area.', '-2.6,1.2,3.3', '-60,-130', .3),
+      ('Turning circle', 'Clear floor to turn a wheelchair.', '-2.83,0.1,3.46', '80,-110', .6)]),
+    ('Hand hygiene', 'A sink in every exam room', 'Seven exam rooms, seven hand-hygiene sinks.',
+     [('Hand-hygiene sink', 'In every exam room.', '-2.81,1,0.41', '-60,-130', .3),
+      ('Every room the same', 'Exam 1 to Exam 7.', '3.42,1,-0.4', '80,-110', .6)]),
+    ('Privacy', 'Walls that keep conversations in', 'Exam room walls built for speech privacy.',
+     [('Insulated walls', 'Steel studs, insulation and layered board.', '2.18,1.6,-1.38', '-60,-130', .35),
+      ('Exam 4 and Exam 5', 'What is said stays in the room.', '2.18,1,0.15', '80,-110', .6)]),
+    ('Air', 'Fresh air to every room', 'Supply and return air in every room, drawn with the mechanical engineer.',
+     [('Supply air', 'Fresh, filtered air to every room.', '0.4,2.3,0.2', '-60,-130', .2),
+      ('Return air', 'A return grille in every room.', '2.9,2.3,0.15', '80,-120', .55)]),
     ('Commissioning', 'Commissioned and handed over', 'Systems tested to CSA Z8001, then handed to your team.',
-     [('Commissioning', 'Air, water, power and walls, tested.', '-0.75,2.6,2.75', '-60,-130', .3),
-      ('Handover', 'Records for upkeep, to CSA Z8002.', '2.3,2.6,2.75', '80,-120', .6)]),
+     [('Commissioning', 'Air, water, power and walls, tested.', '-1.77,2.6,-0.55', '-60,-130', .3),
+      ('Handover', 'Records for upkeep, to CSA Z8002.', '4.84,2.6,0.39', '80,-120', .6)]),
 ]
-REAL = ('img/2026/11/freya/freya-medical-surrey-9-real', 'Exam room at Freya Medical in Surrey with its hand-hygiene sink by the door, built by Medico',
-        'Freya Medical, Surrey. A hand-hygiene sink in every exam room. Built by Medico.')
+REAL = ('img/2026/11/vida/vida-medical-clinic-vancouver-8', 'Exam room at Vida Medical Clinic in Vancouver with its hand-hygiene sink, built by Medico',
+        'Vida Medical Clinic, Vancouver. The clinic in the model, finished.')
 
 def sv_section():
     a = SVC.find('<section class="sv"'); b = SVC.find('<section class="scope"')
@@ -67,7 +69,7 @@ def sv_section():
     arts = []
     for i, (_, title, line, labs) in enumerate(CH):
         li = ''.join(f'<li class="sv-lab" data-a="{a_}" data-o="{o_}" data-t="{t_}" {C}><b {C}>{l}</b><span {C}>{d}</span></li>' for l, d, a_, o_, t_ in labs)
-        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{Z}/z8k-{i + 1}.webp" alt="3D model of a clinic wing built to CSA Z8000: {title.lower()}" width="1200" height="800" loading="lazy" decoding="async" {C}> '
+        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{Z}/z8k-{i + 1}.webp" alt="3D model of Vida Medical Clinic, Vancouver, built on the Medico plan: {title.lower()}" width="1200" height="800" loading="lazy" decoding="async" {C}> '
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
@@ -94,17 +96,17 @@ FAQ = [
 
 def scope_section():
     arts = [
-        article(0, vid('z8k-hand', '3D clinic wing: a hand-hygiene sink lights up at every exam room door, then clean supply and soiled utility are shown as separate rooms with separate doors'),
+        article(0, vid('z8k-hand', '3D model of Vida Medical Clinic: a hand-hygiene sink lights up in each of the seven exam rooms'),
                 'Infection prevention', 'Infection control, drawn into the plan.', [
-            ('Hand-hygiene sinks', 'One in every exam room, by the door.',
-             'A dedicated sink in every exam room, near the latch side of the door, so hands are washed on the way in and on the way out. It is never used for waste.'),
+            ('Hand-hygiene sinks', 'One in every exam room.',
+             'A dedicated hand-hygiene sink in every exam room, so hands are washed before and after every patient.'),
             ('Clean and soiled utility', 'Separate rooms, separate doors.',
              'Clean supplies are stored in their own room, off the floor. Soiled items go to a separate utility room with its own door and its own sink.'),
             ('Medical-grade laminates', 'Non-porous where hands and fluids are.',
              'Counters, cabinets and exam room surfaces in medical-grade laminates that wipe down and stand up to disinfectants.'),
             ('Waiting room in view', 'Reception can see the whole room.',
              'Waiting is laid out so reception sees every chair, with room between seats.')]),
-        article(1, vid('z8k-air', '3D clinic wing: fresh air falls from every ceiling diffuser while the isolation exam room is held at negative pressure and exhausted outside'),
+        article(1, vid('z8k-air', '3D model of Vida Medical Clinic: fresh air falls from a ceiling diffuser in every room'),
                 'Air, water and power', 'The systems behind the walls, to their own CSA standards.', [
             ('Heating, ventilation and air conditioning', 'Designed to CSA Z317.2.',
              'Fresh, filtered air to every room, with air changes and pressures set by the room’s use, designed to CSA Z317.2.'),
@@ -112,7 +114,7 @@ def scope_section():
              'Where a risk assessment calls for one, an airborne isolation exam room is held at negative pressure, so air flows in from the corridor and leaves the building.'),
             ('Plumbing', 'Designed to CSA Z317.1.',
              'Water and drains to every sink, with the special requirements of healthcare plumbing in CSA Z317.1.')]),
-        article(2, vid('z8k-reno', '3D clinic wing: a renovation zone is sealed with hoarding and a negative-air machine, then opens as a finished exam room'),
+        article(2, vid('z8k-reno', '3D model of Vida Medical Clinic: Exam 7 is sealed with hoarding and a negative-air machine while the rest of the clinic stays open'),
                 'Building in a working clinic', 'Your patients keep coming while we build.', [
             ('CSA Z317.13', 'Infection control during construction.',
              'Before work starts in an open clinic, the zone is assessed and sealed: hoarding to the ceiling, a sticky mat at the door and negative air filtered and sent outside.'),
@@ -120,7 +122,7 @@ def scope_section():
              'The job is split into zones, so the rest of the clinic stays open and patients never walk through the work.'),
             ('Health authority work', 'Built to their design requirements.',
              'Health authority projects name CSA Z8000 and CSA Z317.13 in their contracts. We plan the job around them from the first drawing.')]),
-        article(3, vid('z8k-comm', '3D clinic wing: every room and system is ticked off as it is commissioned, then the clinic is handed over'),
+        article(3, vid('z8k-comm', '3D model of Vida Medical Clinic: every room is ticked off as it is commissioned'),
                 'Commissioning and handover', 'Tested before the first patient.', [
             ('Commissioning', 'Tested to CSA Z8001.',
              'Air, water, power and room assemblies are tested against the design, acoustic barriers included, before your first patient.'),
