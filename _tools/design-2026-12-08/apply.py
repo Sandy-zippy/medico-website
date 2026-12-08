@@ -138,3 +138,8 @@ if 'id="zs-des-css"' not in s:
 if s != s0:
     open(p, 'w', encoding='utf-8').write(s)
 print('\n'.join(f'{v:4}  {k}' for k, v in sorted(ns['count'].items())) or 'nothing to change')
+
+# Footer: the Telehealth link pointed to /design/ (the page was cloned from the Telehealth template).
+_p = 'design/index.html'; _s = open(_p, encoding='utf-8').read()
+_t = _s.replace('<a href="/medico-website/design/" data-astro-cid-sz7xmlte>Telehealth<', '<a href="/medico-website/telehealth-equipment-integration/" data-astro-cid-sz7xmlte>Telehealth<')
+if _t != _s: open(_p, 'w', encoding='utf-8').write(_t); print('footer Telehealth link fixed')
