@@ -2,10 +2,8 @@
 ... go in depth as you went for construction, design and labs"; Dal 5 Dec: "a separate section for Z8000").
 
 Runs AFTER _tools/construction-2026-12-08/apply.py (reuses its helpers and zs-con-css) and before millwork-off.
-- /csa-z8000-standard/ main = one treatment room in 3D (_astro/z8k-room.js, data-mod="z8k"), sized from the construction
-  drawing of a Medico Medical clinic and Pharmacy in Vancouver (not open yet, so the page does not name it). Sandy 9 Dec
-  4:13 AM IST: the whole-clinic plan was too big to read while scrolling. Chapters: the room on the drawing, speech-private
-  walls, the hand-hygiene sink, supply and return air, door and clear floor, plumbing and mechanical, commissioning.
+- /csa-z8000-standard/ main = a compact hero with one real Medico clip (Sandy 9 Dec 5:20 AM IST: "kill the 3D motion graphic
+  on the banner"). No 3D, no floor plan, nothing pinned on scroll. Clip cut by makehero.py beside this file.
 - "What it means for your clinic" accordion: one REAL Medico clip per row (Sandy 9 Dec 4:13 AM IST: "pick real videos"),
   cut from Medico's own Instagram reels (cutter: makezr.py, kept beside this file), plus common questions.
 - The old blog body (Core Values list, long FAQ) goes.
@@ -28,54 +26,29 @@ Z = f'{B}/csa-z8000-standard'
 PCR = f'{B}/pharmacy-clean-rooms'
 
 H1 = 'Clinics built to the Canadian healthcare standard.'
-LEDE = 'CSA Z8000 sets how healthcare spaces in Canada are planned, designed and built. Here it is in a Medico Medical clinic and Pharmacy in Vancouver, modelled from its construction drawings.'
-# Not open yet, so the page does not name the clinic (Sandy 9 Dec) and the banner ends on the finished room, not a photo.
-CH = [  # world anchors are in metres inside the treatment room (_astro/z8k-room.js)
-    ('The room', 'Built on real drawings', 'A treatment room in a Medico Medical clinic and Pharmacy in Vancouver, modelled to scale from its construction drawings.',
-     [('Treatment room', '4.35 m by 2.72 m, from the drawing.', '0,0.05,-1.36', '-60,-120', .4),
-      ('One of 14 rooms', 'Exam, treatment and cosmetic rooms.', '2.175,0.05,1.36', '80,-110', .6)]),
-    ('Privacy', 'Walls that keep conversations in', 'Treatment and exam room walls built for speech privacy.',
-     [('Steel studs', 'The frame of the wall.', '1.2,1.6,-1.42', '-60,-130', .3),
-      ('Insulation and board', 'Fills the wall, closes both sides.', '1.2,2.2,-1.0', '80,-110', .6)]),
-    ('Hand hygiene', 'A sink where hands meet patients', 'A hand-hygiene sink in the room, on the drawing.',
-     [('Hand-hygiene sink', 'In the room, not down the hall.', '-1.45,0.95,-1.06', '-60,-130', .3),
-      ('Counter and cabinets', 'Laminate that wipes clean.', '-0.6,0.9,-0.8', '80,-110', .6)]),
-    ('Air', 'Fresh air to every room', 'A new energy recovery ventilator brings fresh air to every room.',
-     [('Supply air', 'Comes in through the ceiling diffuser.', '-0.35,2.7,0.25', '-60,-130', .2),
-      ('Return air', 'Leaves through the return grille.', '1.35,2.7,-0.75', '80,-120', .55)]),
-    ('Access', 'Room to move', 'A wide door and clear floor beside the table.',
-     [('Door', 'Swings clear of the table.', '2.175,1.2,0.75', '-60,-130', .3),
-      ('Clear floor', 'Space to turn beside the table.', '1.05,0.05,0.62', '80,-110', .6)]),
-    ('Services', 'Plumbing and mechanical, planned together', 'Water and drain run in the wall to the sink. The duct feeds the diffuser.',
-     [('Water and drain', 'Inside the wall, to the sink.', '-1.45,0.6,-1.42', '-60,-130', .3),
-      ('Supply duct', 'Above the ceiling, to the diffuser.', '-0.35,3.25,-0.85', '80,-120', .6)]),
-    ('Commissioning', 'Commissioned and handed over', 'Systems tested to CSA Z8001, then handed to your team.',
-     [('Air balancing', 'Every grille measured and reported.', '-0.35,2.5,0.25', '-60,-130', .3),
-      ('Handover', 'Records for upkeep, to CSA Z8002.', '0.75,1.0,-0.62', '80,-120', .6)]),
-]
-REAL = ('z8k-end', '3D model of the finished treatment room, modelled from the construction drawings of a Medico Medical clinic and Pharmacy in Vancouver',
-        'Treatment room, a Medico Medical clinic and Pharmacy, Vancouver. Modelled from its construction drawings.')
+LEDE = 'CSA Z8000 sets how healthcare spaces in Canada are planned, designed and built. We build every Medico clinic to it.'
+# Sandy 9 Dec 5:20 AM IST: "kill the 3D motion graphic on the banner". The banner is a compact two-column hero with one
+# real Medico clip (finished rooms at Babylon by TELUS Health, cut by makehero.py beside this file). Nothing pins on scroll.
+HERO = ('z8k-hero', 'Real Medico footage: reception, waiting area, corridor and exam room at Babylon by TELUS Health')
+HCSS = ('<style id="zs-z8kh-css">.zh{background:#040d1c;color:#fff;padding:clamp(112px,14vh,148px) 0 clamp(48px,7vh,80px)}'
+        '.zh .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}'
+        '.zh-crumbs{display:flex;gap:8px;font:500 13px/1 var(--body,Inter,sans-serif);color:rgb(255 255 255/.6);margin:0 0 22px}.zh-crumbs a{color:inherit;text-decoration:none}.zh-crumbs a:hover{color:#fff}'
+        '.zh-kick{font:400 12px/1 var(--brand,Michroma,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#7fb3e6;margin:0 0 18px}'
+        '.zh h1{font:700 clamp(36px,4.6vw,64px)/1.02 var(--display,Inter Tight,sans-serif);letter-spacing:-.035em;margin:0 0 20px;color:#fff;max-width:13ch}'
+        '.zh-lede{font:400 clamp(16px,1.3vw,19px)/1.55 var(--body,Inter,sans-serif);color:rgb(255 255 255/.78);max-width:46ch;margin:0 0 30px}'
+        '.zh-media{margin:0;justify-self:end;width:min(100%,calc(68vh*.8));aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#0b1a33;box-shadow:0 30px 80px rgb(0 0 0/.45)}'
+        '.zh-media video,.zh-media img{display:block;width:100%;height:100%;object-fit:cover}'
+        '@media(max-width:860px){.zh{padding-top:104px}.zh .wrap{grid-template-columns:1fr;gap:28px}.zh-media{justify-self:stretch;width:100%}}'
+        '</style>')
 
 def sv_section():
-    a = SVC.find('<section class="sv"'); b = SVC.find('<section class="scope"')
-    t = SVC[a:b].rstrip()
-    t = t.replace('<section class="sv" data-sv ', '<section class="sv con" data-con data-mod="z8k" ', 1)
-    t = re.sub(r'(<span aria-current="page" ' + C + r'>)Services(</span>)', r'\1CSA Z8000\2', t)
-    t = re.sub(r'(<p class="sv-kick" ' + C + r'>).*?(</p>)', r'\1CSA Z8000\2', t)
-    t = re.sub(r'(<h1 id="sv-h1" ' + C + r'>).*?(</h1>)', r'\g<1>' + H1 + r'\2', t)
-    t = re.sub(r'(<p class="sv-lede" ' + C + r'>).*?(</p>)', r'\g<1>' + LEDE + r'\2', t)
-    t = re.sub(r'(<p class="sv-cue")', f'<div class="svh-ctas" {C}><a class="btn btn-primary" href="#consult" {C}>Check My Unit</a></div> ' + r'\1', t, count=1)
-    rail = ''.join(f'<li {C}>{c[0]}<i {C}><b {C}></b></i></li>' for c in CH)
-    t = re.sub(r'(<ol class="sv-rail"[^>]*>).*?(</ol>)', lambda m: m.group(1) + ' ' + rail + ' ' + m.group(2), t, flags=re.S)
-    arts = []
-    for i, (_, title, line, labs) in enumerate(CH):
-        li = ''.join(f'<li class="sv-lab" data-a="{a_}" data-o="{o_}" data-t="{t_}" {C}><b {C}>{l}</b><span {C}>{d}</span></li>' for l, d, a_, o_, t_ in labs)
-        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{Z}/z8k-{i + 1}.webp" alt="3D model of a Medico Medical clinic and Pharmacy in Vancouver, from its construction drawings: {title.lower()}" width="1200" height="800" loading="lazy" decoding="async" {C}> '
-                    f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
-    t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
-    t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
-    real = f'<figure class="con-real" {C}><img src="{Z}/{REAL[0]}.webp" alt="{REAL[1]}" width="1920" height="1080" loading="lazy" decoding="async" style="background:#040d1c" {C}><figcaption {C}>{REAL[2]}</figcaption></figure>'
-    return t.replace('</article> </div>', '</article> ' + real + ' </div>', 1)
+    v = (f'<video class="con-vid zh-v on" data-anim="{Z}/{HERO[0]}.anim.webp" poster="{Z}/{HERO[0]}.webp" width="720" height="900" autoplay muted loop playsinline preload="auto" aria-label="{HERO[1]}" {C}>'
+         f'<source src="{Z}/{HERO[0]}.webm" type="video/webm"><source src="{Z}/{HERO[0]}.mp4" type="video/mp4"></video>')
+    return (f'<section class="zh" aria-labelledby="zh-h1" data-dark {C}> <div class="wrap" {C}> <header class="zh-txt" {C}> '
+            f'<nav aria-label="Breadcrumb" class="zh-crumbs" {C}><a href="{B}/" {C}>Home</a><span aria-hidden="true" {C}>/</span><span aria-current="page" {C}>CSA Z8000</span></nav> '
+            f'<p class="zh-kick" {C}>CSA Z8000</p> <h1 id="zh-h1" {C}>{H1}</h1> <p class="zh-lede" {C}>{LEDE}</p> '
+            f'<div class="svh-ctas" {C}><a class="btn btn-primary" href="#consult" {C}>Check My Unit</a></div> </header> '
+            f'<figure class="zh-media" {C}>{v}</figure> </div> </section>')
 
 def lk(href, text): return f'<a class="link" href="{href}">{text}</a>'
 
@@ -159,6 +132,7 @@ ZJS = ('<script id="zs-z8k-js">(function(){'
        # phones in low-power mode, and browsers without the video type, never start the clip: swap in the animated WebP of the same clip
        'function fb(x){if(x.tagName!=="VIDEO"||x.dataset.fb)return;x.dataset.fb=1;var i=new Image();i.src=x.dataset.anim;i.alt=x.getAttribute("aria-label")||"";i.className=x.className;i.dataset.k=x.dataset.k;i.width=720;i.height=480;x.pause();x.replaceWith(i)}'
        'function go(x){if(x.tagName!=="VIDEO")return;x.preload="auto";var e=x.querySelectorAll("source");e.length&&e[e.length-1].addEventListener("error",function(){fb(x)});var p=x.play();p&&p.catch(function(){fb(x)});setTimeout(function(){if(x.isConnected&&x.classList.contains("on")&&((x.paused&&x.currentTime===0)||x.networkState===3||(x.readyState<2&&x.networkState!==2)))fb(x)},3000)}'
+       'document.querySelectorAll(".zh-v").forEach(function(x){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go(x);o.disconnect()}}).observe(x)});'
        'document.querySelectorAll(".z8k-fig").forEach(function(f){var a=f.closest("article");'
        'function show(k){f.querySelectorAll(".z8k-v").forEach(function(x){var on=x.dataset.k===k;x.classList.toggle("on",on);if(on)go(x);else if(x.tagName==="VIDEO")x.pause()})}'
        'new IntersectionObserver(function(e,o){if(e[0].isIntersecting){var c=f.querySelector(".z8k-v.on");c&&go(c);o.disconnect()}}).observe(f);'
@@ -183,5 +157,6 @@ s = re.sub(r'<script type="application/ld\+json" id="zs-z8k-faq">.*?</script>', 
 s = re.sub(r'<script type="application/ld\+json">\{"@context":"https://schema.org","@type":"FAQPage".*?</script>', '', s, flags=re.S)
 s = s.replace('</head>', faq + '</head>', 1)
 s = re.sub(r'<script id="zs-z8k-js">.*?</script>', '', s, flags=re.S); s = re.sub(r'<style id="zs-z8k-css">.*?</style>', '', s, flags=re.S)
-s = s.replace('</head>', ZCSS + '</head>', 1).replace('</body>', ZJS + '</body>', 1)
+s = re.sub(r'<style id="zs-z8kh-css">.*?</style>', '', s, flags=re.S)
+s = s.replace('</head>', ZCSS + HCSS + '</head>', 1).replace('</body>', ZJS + '</body>', 1)
 if s != s0: open(p, 'w', encoding='utf-8').write(s); print('z8000 rebuilt')
