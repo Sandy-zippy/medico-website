@@ -84,7 +84,7 @@ def vid(kind, alt):
 
 def scope_section():
     arts = [
-        article(0, vid('des-plan', 'Medico site check of an empty unit: site access and slab height measured, then every room drawn on the space plan'),
+        article(0, vid('des-plan', 'An empty unit at its site check, the space plan drawn room by room, then the rooms zoned around patient flow in 3D'),
                 'Planning', 'Before design starts, the space is inspected and planned.', [
             ('Site assessments', 'An inspection against city requirements.',
              'We inspect the unit against city requirements before design starts: zoning, access, and the plumbing, electrical and mechanical already in place. If a unit can’t work as a clinic, you find out early.'),
@@ -96,7 +96,7 @@ def scope_section():
              'We confirm the clinic use is allowed in the unit and that the space can meet the code for a healthcare clinic.'),
             ('Preliminary budget', 'A first number, set early.',
              'A preliminary budget is set before design starts, then checked against real construction costs as the design develops.')]),
-        article(1, vid('des-arch', 'A Medico design sketch of a clinic room, then the same room built'),
+        article(1, vid('des-arch', 'Every wall of the clinic drawn and modelled in 3D, then the reception and waiting room of a Medico clinic, built as designed'),
                 'Architectural design', 'Sketches, feasibility, schematics, approvals and tender documents.', [
             ('Sketches, plans and renderings', 'Every room drawn and rendered in 3D.',
              'Every room is drawn, then rendered in 3D, so you see the clinic as patients will see it, not only as lines on a plan.'),
@@ -106,7 +106,7 @@ def scope_section():
              'The design starts as a concept, then becomes a schematic design that the engineers and consultants work from.'),
             ('Sub-consultant management', 'We hire and manage the consultants your clinic needs.',
              'Structural, mechanical and electrical engineers, and any specialist the clinic needs, are hired and managed by us. You deal with one team.')]),
-        article(2, vid('des-int', 'Finished Medico interiors: quartz and wood reception, cove lighting, exam room fixtures and cabinets'),
+        article(2, vid('des-int', 'Finished Medico interiors: plank floors and seating, corridor lighting, exam room fixtures and cove lighting'),
                 'Interior design', 'Permit drawings, 3D renderings, lighting, finishes and fixtures.', [
             ('Finishes', 'Floors, walls and counters, chosen with you.',
              'You choose from real samples, shown side by side on one board like the countertop options here. Exam rooms and counters get non-porous, medical-grade surfaces that stand up to daily cleaning.'),
@@ -114,7 +114,7 @@ def scope_section():
              'Exam rooms, treatment areas and the waiting room each get the light they need, drawn on the plan before the ceiling goes in.'),
             ('Fixtures and millwork', 'Reception desks, cabinets and displays, drawn to fit.',
              f'Reception desks, instrument cabinets and displays are drawn with the rooms, so they fit the first time. More on our {MILL}.')]),
-        article(3, vid('des-eng', 'Mechanical above the ceiling, materials and fire stops checked, drawings followed on site, permit drawings approved'),
+        article(3, vid('des-eng', 'Mechanical, plumbing and electrical coordinated in the 3D model, ducts run on site as drawn, and permit drawings approved by the city'),
                 'Engineering and permits', 'Structural, mechanical and electrical, then permits and approvals, to the CSA Z8000 standard.', [
             ('Engineering', 'Structural, mechanical and electrical, coordinated in house.',
              'Structural, mechanical and electrical work is drawn with the consultants your clinic needs and coordinated with the layout, so ducts, pipes and power land where the rooms need them.'),

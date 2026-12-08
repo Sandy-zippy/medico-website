@@ -14,7 +14,6 @@ Idempotent.
 import os, re, glob, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
-from mg import MG, CSS as MG_CSS
 os.chdir(os.path.join(HERE, '..', '..'))
 src = open('_tools/construction-2026-12-08/apply.py', encoding='utf-8').read()
 ns = {'__file__': os.path.abspath('_tools/construction-2026-12-08/apply.py')}
@@ -31,23 +30,23 @@ CH = [
      [('Sterile or non-sterile', 'Sterile work needs ISO 7 clean rooms behind anterooms.', '2,0.1,-2.25', '40,-60', .2),
       ('Hazardous drugs', 'Hazardous work adds negative pressure and outside exhaust.', '2,0.1,2.25', '40,40', .55)]),
     ('Non-sterile', 'Non-sterile compounding rooms', 'Creams, capsules and other non-sterile preparations, in their own rooms.',
-     [('Containment hood', 'Powders handled inside a ventilated hood.', '6.6,1.4,-3.9', '50,-110', .45),
-      ('Hazardous non-sterile', 'Negative pressure, exhausted outside.', '6.6,3.8,-3.9', '50,-40', .72)]),
+     [('Containment hood', 'Powders handled inside a ventilated hood.', '6.55,1.4,-4.05', '50,-110', .45),
+      ('Hazardous non-sterile', 'Negative pressure, exhausted outside.', '6.55,3.4,-4.05', '50,-40', .72)]),
     ('Anterooms', 'Gowning and anterooms', 'Staff wash, gown and step through an anteroom before every clean room.',
      [('Gowning', 'Hand washing and garbing at the clean line.', '-5.25,0.9,-1.2', '-60,-110', .3),
       ('Anterooms', 'ISO 7 or ISO 8 air, depending on the work.', '-1.75,1,-2.25', '50,40', .55)]),
     ('Clean room', 'Sterile clean room', 'ISO 7 air, HEPA filtered, at positive pressure.',
      [('ISO 5 hood', 'Where the sterile preparation is made.', '1.6,1.4,-4', '50,-110', .5),
-      ('HEPA filters', 'Filtered supply air from the ceiling.', '3.1,2.65,-1', '50,40', .75)]),
+      ('HEPA filters', 'Filtered supply air from the ceiling.', '3.1,2.15,-1', '50,40', .75)]),
     ('Hazardous', 'Hazardous drug clean room', 'Negative pressure, at least 30 air changes an hour, exhausted outside.',
      [('Negative pressure', 'At least 2.5 Pa below its anteroom.', '2,0.1,2.25', '-60,40', .2),
-      ('Outside exhaust', 'Return air taken low on the walls and sent outside.', '2.4,4.4,4', '50,-80', .6)]),
+      ('Outside exhaust', 'Return air taken low on the walls and sent outside.', '2.35,4.6,4', '50,-80', .6)]),
     ('Pressure', 'Pressure cascade', 'Air moves from the cleanest room outward, room by room.',
-     [('Positive rooms', 'Clean air pushes out, never in.', '2,3.4,-2.25', '-60,-100', .3),
-      ('Negative rooms', 'Hazardous air is held in and exhausted.', '2,3.4,2.25', '40,-90', .5)]),
+     [('Positive rooms', 'Clean air pushes out, never in.', '2,2.65,-1.35', '-60,-100', .3),
+      ('Negative rooms', 'Hazardous air is held in and exhausted.', '2,2.65,3.15', '40,-90', .5)]),
     ('Certification', 'Certification and handover', 'Rooms and hoods tested before the first preparation, then every six months.',
-     [('Certification', 'Tested to NAPRA, with the CETA guides.', '1.6,3.05,-4', '50,-100', .4),
-      ('Handover', 'Reports and records, handed to your team.', '-5.25,3,0', '-60,-100', .6)]),
+     [('Certification', 'Tested to NAPRA, with the CETA guides.', '1.6,2.55,-3.6', '50,-100', .4),
+      ('Handover', 'Reports and records, handed to your team.', '-5.25,2.55,0.6', '-60,-100', .6)]),
 ]
 REAL = ('img/2021/09/Coastal_care_pharmacy_02-1', 'Coastal Care Pharmacy in Surrey, with its compounding lab behind the glass, built by Medico', 'Coastal Care Pharmacy, Surrey. The compounding lab behind the glass, built by Medico.')
 
@@ -90,9 +89,15 @@ GUIDES = [
     ('Hospital Pharmacy phasing', 'How to keep compounding during a NAPRA upgrade.', f'{PCR}/guides/hospital-pharmacy-phasing/'),
 ]
 
+def vid(kind, alt):
+    # Sandy 8 Dec 11 PM IST: sections were still flat 2D diagrams. Each is now a clip rendered from the 3D compounding suite.
+    return (f'<video class="con-vid" poster="{PCR}/{kind}.webp" width="720" height="480" '
+            f'autoplay muted loop playsinline preload="auto" aria-label="{alt}" {C}>'
+            f'<source src="{PCR}/{kind}.webm" type="video/webm"><source src="{PCR}/{kind}.mp4" type="video/mp4"></video>')
+
 def scope_section():
     arts = [
-        article(0, MG[0](),
+        article(0, vid('lab-ster', '3D compounding suite: the sterile clean room at +20 Pa pushes air out, the hazardous clean room at −15 Pa holds it in and exhausts it outside'),
                 'Sterile and hazardous compounding', 'Clean rooms for IV, TPN, eye drops and hazardous drugs.', [
             ('Sterile compounding rooms', 'ISO 7 clean rooms behind an anteroom, at positive pressure.',
              f'ISO 7 clean rooms behind an anteroom, with HEPA-filtered air, a positive pressure cascade and an ISO 5 hood, built to the NAPRA model standards. {lk(PCR + "/sterile-compounding/", "Sterile compounding rooms")}'),
@@ -100,7 +105,7 @@ def scope_section():
              f'At least 2.5 Pa negative to the anteroom, at least 30 air changes an hour, and return air exhausted outside, low on the walls. {lk(PCR + "/hazardous-compounding/", "Hazardous drug compounding rooms")}'),
             ('Hospital Pharmacy NAPRA upgrades', 'IV rooms and compounding suites, phased so the Pharmacy stays open.',
              f'For hospital and health authority Pharmacy teams: IV rooms and sterile compounding suites, phased so the Pharmacy keeps compounding during the work. {lk(PCR + "/hospital-pharmacy/", "Hospital Pharmacy upgrades")}')]),
-        article(1, MG[1](),
+        article(1, vid('lab-pod', '3D compounding suite laid out room by room: gowning, anterooms, sterile and hazardous clean rooms and a non-sterile room'),
                 'Compounding labs', 'Non-sterile rooms, full labs, and the choice between a pod and a built room.', [
             ('Non-sterile compounding labs', 'Rooms for NAPRA Level A, B and C work.',
              f'Dedicated rooms for NAPRA Level A, B and C non-sterile compounding, and full labs that combine them with sterile clean rooms. {lk(PCR + "/non-sterile-compounding-lab/", "Compounding lab design")}'),
@@ -108,13 +113,13 @@ def scope_section():
              f'One team plans, designs and builds the lab, from the site check and the College paperwork to certified rooms. {lk(PCR + "/compounding-pharmacy-design-build/", "Compounding Pharmacy design-build")}'),
             ('Modular or built-in', 'A factory-built pod, or a room built on site.',
              f'Cost, schedule and disruption compared, and what the builder still does around a pod. {lk(PCR + "/modular-vs-built-in/", "Modular vs built-in")}')]),
-        article(2, MG[2](),
+        article(2, vid('lab-cert', '3D compounding suite: each room and hood is ticked off as it is tested and certified'),
                 'Certification and handover', 'Tested before the first preparation, then every six months.', [
             ('Certification and commissioning', 'NAPRA tests, the six-month cycle and the CETA guides.',
              f'Rooms and hoods are tested and certified before the first preparation, then every six months. We book the certifier and hand the reports to your team. {lk(PCR + "/certification-commissioning/", "Certification and commissioning")}'),
             ('College approval', 'The CPBC change-of-layout steps, planned from day one.',
              f'The College of Pharmacists of BC steps for a new or changed layout are planned into the schedule. {lk(PCR + "/guides/pharmacy-renovation-approval/", "Renovation approval guide")}')]),
-        article(3, MG[3](),
+        article(3, vid('lab-z8k', 'The finished 3D compounding suite, planned, designed and built to CSA Z8000 and NAPRA'),
                 'CSA Z8000', 'The Canadian standard for healthcare facilities.', [
             ('What CSA Z8000 is', 'The standard health authorities write into their contracts.',
              f'CSA Z8000 is the Canadian standard for planning, designing and building healthcare facilities. Health authorities write it into their contracts. {lk(B + "/csa-z8000-standard/", "Our CSA Z8000 guide")}'),
@@ -133,7 +138,7 @@ def scope_section():
             f'<h2 id="scope-h" {C}>What we build</h2> <p {C}>Clean rooms and compounding labs, from one team. Open any line for the detail.</p> </header> '
             f'<div class="sc-cols" {C}> ' + ' '.join(arts) + ' </div> ' + guides + ' </div> </section>')
 
-LAB_CSS = ('<style id="zs-lab-css">' + MG_CSS + '@media(max-width:767px){.con-real img{object-position:14% 50%!important}}.lab-two{grid-template-columns:1fr 1fr!important}.lab-guides{max-width:760px;margin:clamp(40px,5vw,64px) 0 0 auto}'
+LAB_CSS = ('<style id="zs-lab-css">@media(max-width:767px){.con-real img{object-position:14% 50%!important}}.lab-two{grid-template-columns:1fr 1fr!important}.lab-guides{max-width:760px;margin:clamp(40px,5vw,64px) 0 0 auto}'
            '.lab-guides h3{font:600 var(--fs-xl,1.5rem)/1.2 var(--display);margin:0 0 12px}</style>')
 
 ns['sv_section'], ns['scope_section'] = sv_section, scope_section

@@ -1,10 +1,12 @@
-// Labs & Clean Rooms hero (Sandy 8 Dec 10:28 PM IST: "It needs to be in 3D" — its own build, not the Construction unit).
-// A compounding suite in 3D, laid out the way Medico's compounding labs are built: a gowning hub, a non-hazardous anteroom
-// and sterile clean room (positive), a hazardous anteroom and clean room (negative, exhausted outside), and a non-sterile room.
-// Moving air: HEPA supply falls through the clean rooms, hood exhaust rises through the roof, pressure signs read each room.
+// Labs & Clean Rooms hero (Sandy 8 Dec: "It needs to be in 3D"; 11 PM: "pretty basic, confusing too").
+// A compounding suite as a cutaway model, laid out the way Medico's compounding labs are built: a gowning hub, a non-hazardous
+// anteroom and sterile clean room (positive), a hazardous anteroom and clean room (negative, exhausted outside), a non-sterile room.
+// Opens on the finished suite with every room named and the air moving; each chapter then puts one room in focus.
 // Same API as con-build (set, render, resize, project, still, dispose, setZoom), so con-scroll.js drives it.
 import { W as Renderer, l as SRGB, o as ACES, P as PCFSoft, S as Scene, p as PerspCam, H as HemiLight, D as DirLight,
-  d as StdMat, G as Group, V as Vec3, M as Mesh, B as BoxGeo, b as PlaneGeo, g as BasicMat, k as CanvasTex, h as SphereGeo, u as InstMesh, v as Obj3D } from './three.module.BIpL_u75.js';
+  d as StdMat, G as Group, V as Vec3, M as Mesh, B as BoxGeo, b as PlaneGeo, g as BasicMat, k as CanvasTex, h as SphereGeo, C as CylGeo,
+  u as InstMesh, v as Obj3D, a as PMREM } from './three.module.BIpL_u75.js';
+import { R as RoomEnv } from './RoomEnvironment.DTAE0OLq.js';
 
 const cl = t => Math.min(Math.max(t, 0), 1);
 const rng = (t, a, b) => cl((t - a) / (b - a));
@@ -16,153 +18,181 @@ const rnd = i => fr(Math.sin(i * 127.1 + 311.7) * 43758.5453);
 
 export const PH = { hero: [0, 0.04], ch: [[0.04, 0.16], [0.16, 0.28], [0.28, 0.4], [0.4, 0.52], [0.52, 0.64], [0.64, 0.76], [0.76, 0.88]], real: [0.9, 0.98] };
 const chp = (p, i) => rng(p, PH.ch[i][0], PH.ch[i][1]);
-const H = 2.7;
-// rooms: name, x0, z0, x1, z1, Pa, kind
+const H = 2.2; // cutaway wall height
+// rooms: name, x0, z0, x1, z1, Pa, kind, focus chapter
 const ROOMS = [
-  ['Gowning', -7, -4.5, -3.5, 4.5, 5, 'st'], ['Anteroom', -3.5, -4.5, 0, 0, 12.5, 'st'], ['Sterile clean room', 0, -4.5, 4, 0, 20, 'st'],
-  ['Hazardous anteroom', -3.5, 0, 0, 4.5, -7.5, 'hz'], ['Hazardous clean room', 0, 0, 4, 4.5, -15, 'hz'], ['Non-sterile', 4, -4.5, 7.5, 4.5, -2.5, 'ns'],
+  ['Gowning', -7, -4.5, -3.5, 4.5, 5, 'st', 2], ['Anteroom', -3.5, -4.5, 0, 0, 12.5, 'st', 2], ['Sterile clean room', 0, -4.5, 4, 0, 20, 'st', 3],
+  ['Hazardous anteroom', -3.5, 0, 0, 4.5, -7.5, 'hz', 4], ['Hazardous clean room', 0, 0, 4, 4.5, -15, 'hz', 4], ['Non-sterile room', 4, -4.5, 7.5, 4.5, -2.5, 'ns', 1],
 ];
 const KIND = { st: 0x5aa7ef, hz: 0xf0a34a, ns: 0x9b83d6 };
-// walls [x1, z1, x2, z2] with door gaps left open
 const WALLS = [
-  [-7, -4.5, 7.5, -4.5], [-7, 4.5, 7.5, 4.5], [-7, -4.5, -7, 3.2], [7.5, -4.5, 7.5, 4.5],
+  [-7, -4.5, 0.6, -4.5], [3.2, -4.5, 7.5, -4.5], [-7, 4.5, 0.6, 4.5], [3.2, 4.5, 7.5, 4.5], [-7, -4.5, -7, 3.2], [7.5, -4.5, 7.5, 4.5],
   [-3.5, -4.5, -3.5, -2.8], [-3.5, -1.9, -3.5, 1.9], [-3.5, 2.8, -3.5, 4.5],
-  [-3.5, 0, 0, 0], [0, 0, 4, 0], [0, -4.5, 0, -2.6], [0, -1.7, 0, 0], [0, 0, 0, 1.7], [0, 2.6, 0, 4.5],
+  [-3.5, 0, 0, 0], [0, 0, 4, 0], [0, -4.5, 0, -2.6], [0, -1.7, 0, -1.2], [0, -0.6, 0, 0], [0, 0, 0, 1.7], [0, 2.6, 0, 4.5],
   [4, -4.5, 4, -0.6], [4, 0.6, 4, 4.5],
 ];
-const GLASS = [[0.6, -4.5, 3.2, -4.5], [0.6, 4.5, 3.2, 4.5]]; // view panels in the clean rooms' outer walls
-// camera per chapter: [target x, target z, azimuth, polar, distance]
-const CAMS = [[0, 0, 28, 34, 40], [4.5, -0.5, 40, 38, 34], [-2.5, -1, 8, 42, 31], [1.5, -1.5, 18, 44, 31], [2, 1.5, 150, 44, 31], [0, 0, 30, 34, 36], [0, 0, 22, 30, 38]];
+const GLASS = [[0.6, -4.5, 3.2, -4.5], [0.6, 4.5, 3.2, 4.5]]; // view windows into the clean rooms
+// air moves from higher to lower pressure through each door: [x, z, direction x]
+const FLOWS = [[-3.5, -2.35, -1], [0, -2.15, -1], [-3.5, 2.35, 1], [0, 2.15, 1]];
+// camera: hero, then per chapter: [target x, target z, azimuth, polar, distance]
+const CAMS = [[0.25, 0, 30, 42, 36], [0.25, 0, 18, 22, 36], [5.2, 0, 55, 46, 26], [-3, -1, 20, 46, 27], [0.6, -1.6, 22, 46, 29], [1.6, 2.2, 160, 46, 27], [0.25, 0, 24, 36, 34], [0.25, 0, 30, 40, 34]];
 
-const signTex = (txt, col) => {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d');
-  x.fillStyle = col; x.beginPath(); x.roundRect(4, 4, 248, 88, 44); x.fill();
-  x.fillStyle = '#fff'; x.font = '800 46px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 50);
-  const t = new CanvasTex(c); t.colorSpace = SRGB; return t;
-};
+const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new CanvasTex(c); t.colorSpace = SRGB; t.anisotropy = 8; return t; };
+const pillTex = (txt, dot = '#1a73bb', bg = '#ffffff', fg = '#0b1a33') => { const m = document.createElement('canvas').getContext('2d'); m.font = '700 58px Inter, Arial, sans-serif'; const cw = Math.ceil(m.measureText(txt).width) + 140;
+  return canvasTex(cw, 128, x => { x.fillStyle = bg; x.beginPath(); x.roundRect(4, 10, cw - 8, 108, 54); x.fill(); x.fillStyle = dot; x.beginPath(); x.arc(60, 64, 15, 0, 7); x.fill();
+    x.fillStyle = fg; x.font = '700 58px Inter, Arial, sans-serif'; x.textBaseline = 'middle'; x.fillText(txt, 96, 68); }); };
+const arrowTex = col => canvasTex(256, 128, x => { x.fillStyle = col; for (let i = 0; i < 3; i++) { const o = 20 + i * 72; x.beginPath(); x.moveTo(o, 18); x.lineTo(o + 46, 64); x.lineTo(o, 110); x.lineTo(o + 22, 110); x.lineTo(o + 68, 64); x.lineTo(o + 22, 18); x.closePath(); x.fill(); } });
 
 export function createBuild(canvas, opts = {}) {
   const r = new Renderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-  r.outputColorSpace = SRGB; r.toneMapping = ACES; r.toneMappingExposure = 1.08;
+  r.outputColorSpace = SRGB; r.toneMapping = ACES; r.toneMappingExposure = 1.0;
   r.shadowMap.enabled = true; r.shadowMap.type = PCFSoft;
   const scene = new Scene();
+  const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.6; pm.dispose();
   const cam = new PerspCam(30, 1, 0.1, 200);
-  scene.add(new HemiLight(0xeef4fb, 0x1b2733, 1.6));
-  const sun = new DirLight(0xffffff, 2.3); sun.position.set(-8, 16, 10); sun.castShadow = true;
+  scene.add(new HemiLight(0xeef4fb, 0x1b2733, 0.9));
+  const sun = new DirLight(0xffffff, 2.2); sun.position.set(-8, 16, 10); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 });
-  sun.shadow.bias = -5e-4; sun.shadow.normalBias = 0.03; scene.add(sun);
-  const fill = new DirLight(0x9cc8ea, 0.7); fill.position.set(10, 6, -8); scene.add(fill);
+  sun.shadow.bias = -4e-4; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; scene.add(sun);
 
   const mat = (c, o = {}) => new StdMat({ color: c, roughness: 0.7, metalness: 0, ...o });
   const M = {
-    slab: mat(0x2a3a50), floor: mat(0xe9eef3, { roughness: 0.4 }), panel: mat(0xf8fafc, { roughness: 0.45, transparent: true }),
-    edge: mat(0x9fb3c8), steel: mat(0xd5dce3, { metalness: 0.6, roughness: 0.3 }), top: mat(0xf3f5f7, { metalness: 0.4, roughness: 0.25 }),
-    glass: new StdMat({ color: 0xa9d3ef, roughness: 0.05, transparent: true, opacity: 0.28, depthWrite: false }),
-    hood: new StdMat({ color: 0xcfe6fb, roughness: 0.1, transparent: true, opacity: 0.45, depthWrite: false }),
+    slab: mat(0x1c2a3c), floor: mat(0xeef2f5, { roughness: 0.35 }), panel: mat(0xf8fafc, { roughness: 0.5 }), cap: mat(0x1d3048, { roughness: 0.6 }),
+    steel: mat(0xd5dce3, { metalness: 0.75, roughness: 0.28 }), top: mat(0xf3f5f7, { metalness: 0.5, roughness: 0.2 }), white: mat(0xffffff, { roughness: 0.45 }),
+    glass: new StdMat({ color: 0xa9d3ef, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3, depthWrite: false }),
+    sash: new StdMat({ color: 0xbfe2fb, roughness: 0.05, transparent: true, opacity: 0.4, depthWrite: false }),
+    lit: new StdMat({ color: 0xffffff, emissive: 0xdff1ff, emissiveIntensity: 1.2 }),
+    ceil: new StdMat({ color: 0xcfe7fb, roughness: 0.3, transparent: true, opacity: 0, depthWrite: false }),
     hepa: new StdMat({ color: 0xffffff, emissive: 0x7cc0f0, emissiveIntensity: 0, roughness: 0.5 }),
-    duct: mat(0xc6ced6, { metalness: 0.5, roughness: 0.35 }), hzduct: mat(0xe3c9a6, { metalness: 0.3, roughness: 0.4 }),
-    red: mat(0xd6453b), bench: mat(0x8fa3b8), green: mat(0x17936a), white: mat(0xffffff),
+    duct: mat(0xc6ced6, { metalness: 0.6, roughness: 0.3 }), hzduct: mat(0xf0a34a, { metalness: 0.2, roughness: 0.45 }),
+    red: mat(0xd6453b), mat: mat(0x2f6fb0, { roughness: 0.9 }), green: mat(0x17936a), blue: mat(0x1a73bb), amber: mat(0xf0a34a), dark: mat(0x27303a, { roughness: 0.4 }),
+    shelf: mat(0xe9edf1, { roughness: 0.5 }), garb: mat(0x8fc3ea, { roughness: 0.9 }), bin: mat(0xe8eef3, { roughness: 0.6 }),
   };
   const box = (w, h, d, m, x = 0, y = 0, z = 0, shadow = true) => { const g = new BoxGeo(w, h, d); g.translate(0, h / 2, 0); const o = new Mesh(g, m); o.position.set(x, y, z); o.castShadow = shadow; o.receiveShadow = true; return o; };
   const run = (x1, z1, x2, z2, y, t, h, m) => { const len = Math.hypot(x2 - x1, z2 - z1) + t, g = new BoxGeo(len, h, t); g.translate(len / 2 - t / 2, h / 2, 0); const o = new Mesh(g, m); o.position.set(x1, y, z1); o.rotation.y = -Math.atan2(z2 - z1, x2 - x1); o.castShadow = true; o.receiveShadow = true; return o; };
   const add = o => { scene.add(o); return o; };
+  const label = (tex, h, x, y, z) => { const o = add(new Mesh(new PlaneGeo(h * tex.image.width / tex.image.height, h), new BasicMat({ map: tex, transparent: true, opacity: 0, depthWrite: false, depthTest: false }))); o.renderOrder = 9; o.position.set(x, y, z); return o; };
+  // a laminar-airflow hood: steel base, work tray, glass sash, blower box, lit work zone
+  const hood = (w, d, x, z, ry, hzd) => { const g = new Group(); g.position.set(x, 0, z); g.rotation.y = ry;
+    g.add(box(w, 0.86, d, M.steel), box(w, 0.04, d, M.top, 0, 0.86, 0), box(0.06, 0.9, d, M.white, -w / 2 + 0.03, 0.9, 0), box(0.06, 0.9, d, M.white, w / 2 - 0.03, 0.9, 0),
+      box(w, 0.06, d, M.lit, 0, 1.74, 0), box(w, 0.42, d, hzd ? M.amber : M.white, 0, 1.8, 0), box(w * 0.9, 0.04, 0.02, M.dark, 0, 1.05, d / 2 - 0.02));
+    const sh = box(w - 0.1, 0.68, 0.02, M.sash, 0, 1.06, d / 2 - 0.05, false); sh.rotation.x = -0.12; g.add(sh); return g; };
+  const cart = (x, z) => { const g = new Group(); g.position.set(x, 0, z); for (const y of [0.15, 0.5, 0.85]) g.add(box(0.7, 0.03, 0.45, M.steel, 0, y, 0)); for (const [a, b] of [[-0.33, -0.2], [0.33, -0.2], [-0.33, 0.2], [0.33, 0.2]]) g.add(box(0.03, 0.88, 0.03, M.steel, a, 0, b)); return g; };
 
   add(box(16.4, 0.3, 10.8, M.slab, 0.25, -0.3, 0, false));
-  const floor = add(box(14.5, 0.02, 9, M.floor, 0.25, 0, 0, false));
-  // zones on the floor, by kind (planning) then by pressure
-  const zones = ROOMS.map(([n, x0, z0, x1, z1, pa, k], i) => { const o = add(box(x1 - x0 - 0.1, 0.02, z1 - z0 - 0.1, new StdMat({ color: KIND[k], transparent: true, opacity: 0, depthWrite: false }), (x0 + x1) / 2, 0.02, (z0 + z1) / 2, false)); o.userData = { i, pa, k }; return o; });
-  // walls and view panels
+  add(box(14.5, 0.02, 9, M.floor, 0.25, 0, 0, false));
+  // room floors tinted by kind (planning), brighter when the room is in focus
+  const zones = ROOMS.map(([n, x0, z0, x1, z1, pa, k], i) => { const o = add(box(x1 - x0 - 0.1, 0.02, z1 - z0 - 0.1, new StdMat({ color: KIND[k], transparent: true, opacity: 0, depthWrite: false, roughness: 0.6 }), (x0 + x1) / 2, 0.02, (z0 + z1) / 2, false)); o.userData = { i }; return o; });
+  // walls, caps, view windows
   const walls = WALLS.map(([a, b, c, d], i) => { const o = add(run(a, b, c, d, 0, 0.12, H, M.panel)); o.userData.t = i / WALLS.length; return o; });
-  const caps = WALLS.map(([a, b, c, d]) => add(run(a, b, c, d, H, 0.16, 0.05, M.edge)));
-  const glass = GLASS.map(([a, b, c, d]) => add(run(a, b, c, d, 0.9, 0.04, 1.2, M.glass)));
-  // 1 non-sterile room: bench, containment hood, duct through the roof
-  const ns = new Group(); add(ns);
-  ns.add(box(3, 0.9, 0.7, M.bench, 5.75, 0, -3.9), box(3.05, 0.04, 0.75, M.top, 5.75, 0.9, -3.9), box(1.4, 0.8, 0.7, M.hood, 6.6, 0.94, -3.9), box(0.3, H + 1.4 - 1.74, 0.3, M.duct, 6.6, 1.74, -3.9), box(2.6, 0.9, 0.7, M.bench, 5.75, 0, 3.9), box(2.65, 0.04, 0.75, M.top, 5.75, 0.9, 3.9));
-  // 2 gowning + anteroom: hand-wash sink, gowning bench, clean line on the floor, doors
-  const an = new Group(); add(an);
-  an.add(box(1.2, 0.9, 0.6, M.steel, -6.2, 0, -3.9), box(1.25, 0.05, 0.65, M.top, -6.2, 0.9, -3.9), box(0.45, 0.45, 2.2, M.bench, -5.25, 0, -1.2), box(1.6, 0.9, 0.6, M.steel, -1.75, 0, -3.9), box(1.65, 0.05, 0.65, M.top, -1.75, 0.9, -3.9), box(0.08, 0.005, 8.8, M.red, -5.0, 0.03, 0, false));
-  const doors = [[-3.5, -2.35, 'z'], [0, -2.15, 'z'], [-3.5, 2.35, 'z'], [0, 2.15, 'z'], [4, 0, 'z']].map(([x, z]) => { const o = box(0.06, 2.1, 0.86, M.glass, x, 0, z, false); an.add(o); return o; });
-  // 3 sterile clean room: ISO 5 hood (laminar airflow workbench), HEPA ceiling, pass-through
-  const cr = new Group(); add(cr);
-  cr.add(box(1.9, 0.95, 0.8, M.steel, 1.6, 0, -4.0), box(1.9, 0.9, 0.8, M.hood, 1.6, 0.95, -4.0), box(1.9, 0.35, 0.8, M.white, 1.6, 1.85, -4.0), box(0.7, 0.9, 0.6, M.steel, 3.4, 0, -1.5));
-  const pass = box(0.6, 0.6, 0.3, M.steel, 0, 1.1, -0.9); pass.rotation.y = Math.PI / 2; cr.add(pass);
-  const HEPA = [[-5.25, -2], [-1.75, -2.25], [1, -1.5], [2.6, -3], [3.1, -1], [-1.75, 2.25], [1, 1.5], [2.8, 3.2]];
-  const hepas = HEPA.map(([x, z]) => add(box(0.9, 0.12, 0.9, M.hepa, x, H - 0.06, z, false)));
+  const caps = WALLS.map(([a, b, c, d]) => add(run(a, b, c, d, H, 0.15, 0.05, M.cap)));
+  const glass = GLASS.map(([a, b, c, d]) => [add(run(a, b, c, d, 0, 0.12, 0.85, M.panel)), add(run(a, b, c, d, 0.85, 0.04, H - 0.85, M.glass)), add(run(a, b, c, d, H, 0.15, 0.05, M.cap))]).flat();
+  // 1 non-sterile room: two benches, a powder containment hood with its duct, a balance, a fridge, a cart
+  const ns = add(new Group());
+  ns.add(box(3, 0.9, 0.7, M.white, 5.75, 0, -4.05), box(3.05, 0.04, 0.75, M.top, 5.75, 0.9, -4.05), hood(1.3, 0.7, 6.55, -4.05, 0, false), box(0.3, 1.2, 0.3, M.duct, 6.55, 2.22, -4.05),
+    box(2.6, 0.9, 0.7, M.white, 5.75, 0, 4.05), box(2.65, 0.04, 0.75, M.top, 5.75, 0.9, 4.05), box(0.3, 0.1, 0.3, M.dark, 5.1, 0.94, 4.05), box(0.4, 0.2, 0.3, M.blue, 6.1, 0.94, 4.05), box(0.7, 1.8, 0.65, M.white, 7.05, 0, 1.4), cart(5.75, 0.2));
+  // 2 gowning hub + anteroom: hand-wash sink, garb shelves, bench, clean line, sticky mats, pass-through
+  const an = add(new Group());
+  an.add(box(1.2, 0.9, 0.6, M.steel, -6.2, 0, -4.05), box(1.25, 0.05, 0.65, M.top, -6.2, 0.9, -4.05), box(0.5, 0.06, 0.35, M.dark, -6.2, 0.93, -4.05),
+    box(0.45, 1.9, 1.6, M.shelf, -6.72, 0, -1.3), box(0.36, 0.25, 1.4, M.garb, -6.7, 0.5, -1.3), box(0.36, 0.25, 1.4, M.garb, -6.7, 1.0, -1.3), box(0.36, 0.2, 1.4, M.white, -6.7, 1.45, -1.3),
+    box(0.45, 0.45, 2.2, M.dark, -5.0, 0, 1.2), box(0.08, 0.006, 8.8, M.red, -4.4, 0.03, 0, false), box(0.7, 0.006, 0.9, M.mat, -3.9, 0.03, -2.35, false), box(0.7, 0.006, 0.9, M.mat, -3.9, 0.03, 2.35, false),
+    box(1.6, 0.9, 0.6, M.steel, -1.75, 0, -4.05), box(1.65, 0.05, 0.65, M.top, -1.75, 0.9, -4.05), box(0.6, 0.06, 0.4, M.dark, -1.75, 0.93, -4.05), cart(-2.4, -0.7));
+  an.add(box(0.5, 0.55, 0.6, M.steel, 0, 0.95, -0.9));
+  // 3 sterile clean room: ISO 5 hood, carts
+  const cr = add(new Group());
+  cr.add(hood(1.9, 0.8, 1.6, -4.0, 0, false), cart(3.3, -1.1), cart(0.8, -0.8), box(0.5, 0.5, 0.5, M.bin, 3.6, 0, -3.9));
   // 4 hazardous clean room: containment cabinet, exhaust to the roof, low return grilles
-  const hz = new Group(); add(hz);
-  hz.add(box(1.8, 0.95, 0.8, M.steel, 1.8, 0, 4.0), box(1.8, 1.0, 0.8, M.hood, 1.8, 0.95, 4.0), box(1.8, 0.3, 0.8, M.white, 1.8, 1.95, 4.0), box(0.35, 2.2, 0.35, M.hzduct, 2.4, 2.25, 4.0), box(0.5, 0.6, 0.5, M.hzduct, 2.4, 4.45, 4.0));
-  for (const [x, z] of [[0.15, 3.8], [3.85, 3.8], [-3.35, 3.8], [-0.15, 3.8]]) hz.add(box(0.06, 0.35, 0.6, M.duct, x, 0.15, z, false));
-  // air: instanced particles (blue supply falling, amber exhaust rising)
-  const dummy = new Obj3D(), N = 260, NE = 70;
-  const air = add(new InstMesh(new SphereGeo(0.045, 6, 4), new BasicMat({ color: 0x5ab4f5, transparent: true, opacity: 0.9 }), N));
+  const hz = add(new Group());
+  hz.add(hood(1.8, 0.8, 1.8, 4.0, Math.PI, true), box(0.36, 2.4, 0.36, M.hzduct, 2.35, 2.2, 4.0), box(0.6, 0.2, 0.6, M.hzduct, 2.35, 4.6, 4.0), cart(3.3, 1.2), box(0.5, 0.5, 0.5, M.amber, 0.5, 0, 0.5));
+  for (const [x, z] of [[0.15, 3.6], [3.85, 3.6], [-3.35, 3.6], [-0.15, 3.6]]) hz.add(box(0.06, 0.35, 0.6, M.duct, x, 0.15, z, false));
+  // glass ceilings with HEPA filters over the clean rooms, so the rooms stay readable
+  const CEIL = [[-3.5, -4.5, 4, 0], [-3.5, 0, 4, 4.5]];
+  const ceils = CEIL.map(([x0, z0, x1, z1]) => add(box(x1 - x0 - 0.15, 0.03, z1 - z0 - 0.15, M.ceil, (x0 + x1) / 2, H, (z0 + z1) / 2, false)));
+  const HEPA = [[-1.75, -2.25], [1, -1.6], [2.6, -3], [3.1, -1], [-1.75, 2.25], [1, 1.6], [2.8, 3]];
+  const hepas = HEPA.map(([x, z]) => add(box(0.9, 0.06, 0.9, M.hepa, x, H - 0.02, z, false)));
+  // moving air: blue supply falling from the HEPA filters, amber exhaust rising from the hoods
+  const dummy = new Obj3D(), N = 300, NE = 80;
+  const air = add(new InstMesh(new SphereGeo(0.04, 6, 4), new BasicMat({ color: 0x3f9ee8, transparent: true, opacity: 0.9 }), N));
   const exh = add(new InstMesh(new SphereGeo(0.05, 6, 4), new BasicMat({ color: 0xf0a34a, transparent: true, opacity: 0.95 }), NE));
   air.frustumCulled = exh.frustumCulled = false;
-  // pressure signs, one per room, always facing the camera
-  const signs = ROOMS.map(([n, x0, z0, x1, z1, pa]) => { const o = add(new Mesh(new PlaneGeo(1.5, 0.56), new BasicMat({ map: signTex(`${pa > 0 ? '+' : '−'}${Math.abs(pa)} Pa`, pa > 0 ? '#1f6fd1' : '#c9771a'), transparent: true, opacity: 0, depthWrite: false }))); o.position.set((x0 + x1) / 2, H + 0.75, (z0 + z1) / 2); return o; });
-  // certification ticks
-  const ticks = [...ROOMS.map(([n, x0, z0, x1, z1]) => [(x0 + x1) / 2, (z0 + z1) / 2 + 1.1]), [1.6, -4.0], [1.8, 4.0]].map(([x, z], i) => {
+  // pressure: arrows through each door (high to low), a pressure tag over every room
+  const arrows = FLOWS.map(([x, z, dx]) => { const o = add(new Mesh(new PlaneGeo(0.9, 0.45), new BasicMat({ map: arrowTex(dx > 0 ? '#f0a34a' : '#1f6fd1'), transparent: true, opacity: 0, depthWrite: false }))); o.rotation.set(-Math.PI / 2, 0, dx > 0 ? 0 : Math.PI); o.position.set(x, 0.06, z); o.userData = { x, dx }; return o; });
+  const signs = ROOMS.map(([n, x0, z0, x1, z1, pa]) => label(pillTex(`${pa > 0 ? '+' : '−'}${Math.abs(pa)} Pa`, '#ffffff', pa > 0 ? '#1f6fd1' : '#d9822b', '#ffffff'), 0.5, (x0 + x1) / 2, H + 0.45, (z0 + z1) / 2 + 0.9));
+  const names = ROOMS.map(([n, x0, z0, x1, z1, pa, k]) => label(pillTex(n, '#' + KIND[k].toString(16).padStart(6, '0')), 0.5, (x0 + x1) / 2, H + 1.05, (z0 + z1) / 2 - 0.4));
+  // certification ticks over every room and both hoods
+  const ticks = [...ROOMS.map(([n, x0, z0, x1, z1]) => [(x0 + x1) / 2, (z0 + z1) / 2 + 0.6]), [1.6, -3.6], [1.8, 3.6]].map(([x, z], i) => {
     const g = new Group(); g.position.set(x, H + 0.3, z); g.add(box(0.7, 0.08, 0.7, M.green, 0, 0, 0, false));
     const a = box(0.1, 0.04, 0.26, M.white, -0.1, 0.08, 0.05, false); a.rotation.y = Math.PI / 4; const b = box(0.1, 0.04, 0.48, M.white, 0.1, 0.08, -0.03, false); b.rotation.y = -Math.PI / 4;
     g.add(a, b); add(g); return { o: g, t: 0.1 + i * 0.08 };
   });
 
-  let VW = 1, VH = 1, zoom = 1, P = 0, T = 0, T0 = performance.now(), raf = 0, vis = true;
+  let VW = 1, VH = 1, zoom = 1, P = 0, T = 0, T0 = performance.now(), raf = 0, vis = true, C = [0, 0, 0, 0, 0, 0, 0], FIN = 1, D = 30;
   const tmp = new Vec3(), look = new Vec3();
   const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; loop(); }); io.observe(canvas);
-  let C = [];
 
   function airFrame() {
-    const c = C, sup = Math.max(rng(c[2], 0.3, 0.6) * 0.6, rng(c[3], 0.25, 0.55), rng(c[4], 0.3, 0.6) * 0.8, rng(c[5], 0, 0.2)) * (1 - rng(P, 0.86, 0.9));
-    let k = 0;
+    const c = C, end = 1 - rng(P, 0.86, 0.9);
+    const sup = Math.max(FIN, rng(c[2], 0.3, 0.6) * 0.6, rng(c[3], 0.25, 0.55), rng(c[4], 0.3, 0.6) * 0.8, rng(c[5], 0, 0.2), rng(c[6], 0, 0.2)) * end;
     for (let i = 0; i < N; i++) {
       const [hx, hz2] = HEPA[i % HEPA.length], f = fr(T * 0.32 + rnd(i)), room = ROOMS.find(([n, x0, z0, x1, z1]) => hx > x0 && hx < x1 && hz2 > z0 && hz2 < z1);
-      let x = hx + (rnd(i * 3) - 0.5) * 0.8, z = hz2 + (rnd(i * 7) - 0.5) * 0.8, y = H - 0.15 - f * (H - 0.3);
+      let x = hx + (rnd(i * 3) - 0.5) * 0.8, z = hz2 + (rnd(i * 7) - 0.5) * 0.8; const y = H - 0.1 - f * (H - 0.2);
       if (room && f > 0.65) { const g = (f - 0.65) / 0.35, wx = x - room[1] < room[3] - x ? room[1] + 0.15 : room[3] - 0.15; x = lerp(x, wx, g * g); }
-      dummy.position.set(x, y, z); dummy.scale.setScalar(sup > 0.01 ? Math.sin(Math.PI * f) * sup + 1e-4 : 1e-4); dummy.updateMatrix(); air.setMatrixAt(k++, dummy.matrix);
+      dummy.position.set(x, y, z); dummy.scale.setScalar(sup > 0.01 ? Math.sin(Math.PI * f) * sup + 1e-4 : 1e-4); dummy.updateMatrix(); air.setMatrixAt(i, dummy.matrix);
     }
     air.instanceMatrix.needsUpdate = true;
-    const e1 = rng(c[1], 0.35, 0.6), e2 = rng(c[4], 0.35, 0.6), ev = Math.max(e1, e2, rng(c[5], 0, 0.2)) * (1 - rng(P, 0.86, 0.9));
+    const e1 = Math.max(FIN, rng(c[1], 0.35, 0.6), rng(c[5], 0, 0.2)), e2 = Math.max(FIN, rng(c[4], 0.35, 0.6), rng(c[5], 0, 0.2));
     for (let i = 0; i < NE; i++) {
-      const f = fr(T * 0.45 + rnd(i + 99)), hz3 = i % 2 === 0, [sx, sz, y0] = hz3 ? [2.4, 4.0, 1.95] : [6.6, -3.9, 1.74], on = hz3 ? Math.max(e2, rng(c[5], 0, 0.2)) : Math.max(e1, rng(c[5], 0, 0.2));
-      dummy.position.set(sx + (rnd(i) - 0.5) * 0.18, y0 + f * 3.0, sz + (rnd(i + 5) - 0.5) * 0.18); dummy.scale.setScalar(on * ev > 0.01 ? (1 - f * 0.5) * on + 1e-4 : 1e-4); dummy.updateMatrix(); exh.setMatrixAt(i, dummy.matrix);
+      const f = fr(T * 0.45 + rnd(i + 99)), h2 = i % 2 === 0, [sx, sz, y0] = h2 ? [2.35, 4.0, 2.2] : [6.55, -4.05, 2.1], on = (h2 ? e2 : e1) * end;
+      dummy.position.set(sx + (rnd(i) - 0.5) * 0.18, y0 + f * 2.6, sz + (rnd(i + 5) - 0.5) * 0.18); dummy.scale.setScalar(on > 0.01 ? (1 - f * 0.5) * on + 1e-4 : 1e-4); dummy.updateMatrix(); exh.setMatrixAt(i, dummy.matrix);
     }
     exh.instanceMatrix.needsUpdate = true;
+    const pr = Math.max(FIN * 0.9, rng(c[5], 0.05, 0.3) * (1 - rng(c[6], 0.8, 1)));
+    arrows.forEach(o => { o.material.opacity = pr * (0.6 + 0.4 * Math.sin(T * 4)); o.visible = pr > 0.01; o.position.x = o.userData.x + o.userData.dx * 0.18 * fr(T * 0.8); });
   }
 
   function set(p) {
-    P = p; C = [0, 1, 2, 3, 4, 5, 6].map(i => chp(p, i));
+    P = p; FIN = 1 - ss(rng(p, 0.02, 0.07)); C = [0, 1, 2, 3, 4, 5, 6].map(i => chp(p, i));
     const c = C, asp = Math.max(1, 1.35 / (VW / VH));
-    // camera: blend from chapter to chapter
     let tx = CAMS[0][0], tz = CAMS[0][1], az = CAMS[0][2], po = CAMS[0][3], di = CAMS[0][4];
-    for (let i = 1; i < 7; i++) { const k = ss(rng(p, PH.ch[i][0] - 0.035, PH.ch[i][0] + 0.03)); tx = lerp(tx, CAMS[i][0], k); tz = lerp(tz, CAMS[i][1], k); az = lerp(az, CAMS[i][2], k); po = lerp(po, CAMS[i][3], k); di = lerp(di, CAMS[i][4], k); }
-    az += 6 * Math.sin(p * Math.PI * 2);
-    look.set(tx, 0.8, tz);
-    const A = az * Math.PI / 180, PO = po * Math.PI / 180, D = di * asp * zoom * (VW < 768 ? 1.3 : 1);
-    cam.position.set(look.x + Math.sin(PO) * Math.sin(A) * D, look.y + Math.cos(PO) * D, look.z + Math.sin(PO) * Math.cos(A) * D); cam.lookAt(look);
-    // planning: zones by kind
-    zones.forEach(o => { const { i, pa } = o.userData; const kind = eo(rng(c[0], 0.05 + i * 0.07, 0.3 + i * 0.07)) * (1 - 0.6 * rng(c[1], 0.3, 0.8)); const pr = rng(c[5], 0.1 + i * 0.05, 0.4 + i * 0.05) * (1 - rng(c[5], 0.95, 1) * 0) * Math.min(1, Math.abs(pa) / 20); o.material.opacity = Math.max(0.4 * kind, 0.75 * pr) * (1 - rng(c[6], 0.8, 1) * 0.5); o.visible = o.material.opacity > 0.01; });
-    // walls rise across the first chapters, room by room
-    walls.forEach((o, i) => { const v = eo(rng(p, -0.03 + o.userData.t * 0.16, 0.03 + o.userData.t * 0.16)); o.scale.y = Math.max(v, 1e-4); o.visible = v > 0; caps[i].visible = v > 0.98; });
-    M.panel.opacity = 1 - 0.55 * Math.max(rng(c[3], 0.05, 0.25) * (1 - rng(c[4], 0.85, 1)), rng(c[4], 0, 0.2) * (1 - rng(c[5], 0.85, 1)));
-    glass.forEach(o => { o.visible = p > 0.2; });
-    const show = (g, v) => { g.visible = v > 0; g.position.y = (1 - v) * 1.5; };
-    show(ns, eo(rng(c[1], 0.1, 0.45))); show(an, eo(rng(c[2], 0.05, 0.4))); show(cr, eo(rng(c[3], 0.05, 0.4))); show(hz, eo(rng(c[4], 0.05, 0.4)));
-    M.hepa.emissiveIntensity = 0.9 * Math.max(rng(c[3], 0.2, 0.5), rng(c[2], 0.3, 0.6) * 0.6);
-    hepas.forEach((o, i) => { o.visible = i < 2 ? c[2] > 0.25 : i >= 5 ? c[4] > 0.25 : c[3] > 0.15; });
-    signs.forEach((o, i) => { const v = eo(rng(c[5], 0.08 + i * 0.07, 0.25 + i * 0.07)) * (1 - rng(c[6], 0.85, 1)); o.material.opacity = v; o.visible = v > 0; o.quaternion.copy(cam.quaternion); });
-    ticks.forEach(t => { const v = eo(rng(c[6], t.t, t.t + 0.15)); t.o.visible = v > 0; t.o.scale.setScalar(Math.max(v, 1e-4)); });
+    for (let i = 0; i < 7; i++) { const k = ss(rng(p, PH.ch[i][0] - 0.035, PH.ch[i][0] + 0.03)); tx = lerp(tx, CAMS[i + 1][0], k); tz = lerp(tz, CAMS[i + 1][1], k); az = lerp(az, CAMS[i + 1][2], k); po = lerp(po, CAMS[i + 1][3], k); di = lerp(di, CAMS[i + 1][4], k); }
+    az += 5 * Math.sin(p * Math.PI * 2);
+    look.set(tx, 0.7, tz);
+    const A = az * Math.PI / 180, PO = po * Math.PI / 180; D = di * asp * zoom * (VW < 768 ? 1.25 : 1);
+    cam.position.set(look.x + Math.sin(PO) * Math.sin(A) * D, look.y + Math.cos(PO) * D, look.z + Math.sin(PO) * Math.cos(A) * D); cam.lookAt(look); if (OV) { const [ox, oy, oz, oa, op, od] = OV, a2 = oa * Math.PI / 180, p2 = op * Math.PI / 180; D = od * 1.15; look.set(ox, oy, oz); cam.position.set(ox + Math.sin(p2) * Math.sin(a2) * od, oy + Math.cos(p2) * od, oz + Math.sin(p2) * Math.cos(a2) * od); cam.lookAt(look); }
+    // which room is in focus: chapter 1 non-sterile, 2 gowning + anteroom, 3 sterile, 4 hazardous
+    const foc = [1, 2, 3, 4].map(i => rng(c[i], 0, 0.15) * (1 - rng(c[i], 0.92, 1)));
+    const anyF = Math.max(...foc);
+    zones.forEach(o => { const ch = ROOMS[o.userData.i][7], kind = rng(c[0], 0.1, 0.4) * (1 - rng(c[1], 0, 0.2)), f = foc[ch - 1] || 0, pr = rng(c[5], 0.05, 0.3) * (1 - rng(c[6], 0.8, 1));
+      o.material.opacity = Math.max(0.5 * kind, 0.45 * f, 0.2 * FIN, 0.35 * pr); o.visible = o.material.opacity > 0.01; });
+    // walls rise in chapter 0 (and stand finished in the hero)
+    walls.forEach((o, i) => { const v = Math.max(FIN, eo(rng(c[0], 0.35 + o.userData.t * 0.4, 0.55 + o.userData.t * 0.4))); o.scale.y = Math.max(v, 1e-4); o.visible = v > 0; caps[i].visible = v > 0.98; });
+    const gl = Math.max(FIN, rng(c[0], 0.85, 1)); glass.forEach(o => { o.visible = gl > 0.5; });
+    const show = (g, v) => { g.visible = v > 0; g.position.y = (1 - v) * 1.2; };
+    show(ns, Math.max(FIN, eo(rng(c[1], 0.1, 0.45)))); show(an, Math.max(FIN, eo(rng(c[2], 0.05, 0.4)))); show(cr, Math.max(FIN, eo(rng(c[3], 0.05, 0.4)))); show(hz, Math.max(FIN, eo(rng(c[4], 0.05, 0.4))));
+    M.hepa.emissiveIntensity = 0.9 * Math.max(FIN, rng(c[3], 0.2, 0.5), rng(c[2], 0.3, 0.6) * 0.6, c[4] > 0.25 ? 1 : 0);
+    hepas.forEach((o, i) => { o.visible = FIN > 0.5 || (i === 0 ? c[2] > 0.25 : i >= 4 ? c[4] > 0.25 : c[3] > 0.15); });
+    M.ceil.opacity = 0.16 * Math.max(FIN, rng(c[2], 0.3, 0.6)); ceils.forEach(o => { o.visible = M.ceil.opacity > 0.01; });
+    // room names: always readable, the focused room's name brightest; sized to stay legible at every distance
+    const ls = D / zoom / asp / 23;
+    names.forEach((o, i) => { const f = foc[ROOMS[i][7] - 1] || 0, base = Math.max(FIN, rng(c[0], 0.2, 0.5) * (1 - rng(c[5], 0, 0.15)));
+      o.material.opacity = Math.max(anyF > 0.3 ? 0.3 * base : base, f); o.visible = o.material.opacity > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
+    signs.forEach((o, i) => { const v = eo(rng(c[5], 0.08 + i * 0.07, 0.25 + i * 0.07)) * (1 - rng(c[6], 0.85, 1)); o.material.opacity = v; o.visible = v > 0; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
+    ticks.forEach(t => { const v = eo(rng(c[6], t.t, t.t + 0.15)); t.o.visible = v > 0; t.o.scale.setScalar(Math.max(v, 1e-4) * Math.max(1, ls)); });
     airFrame(); loop();
   }
   function loop() {
     cancelAnimationFrame(raf);
-    if (!(vis && P > 0.15 && P < 0.9)) return;
+    if (!(vis && P < 0.9)) return;
     raf = requestAnimationFrame(now => { T = (now - T0) / 1000; airFrame(); r.render(scene, cam); loop(); });
   }
   function render() { r.render(scene, cam); }
   function resize(w, h, off = 0, offY = 0) { VW = w; VH = h; r.setSize(w, h, false); cam.aspect = w / h; off || offY ? cam.setViewOffset(w, h, -off, offY, w, h) : cam.clearViewOffset(); cam.updateProjectionMatrix(); }
   function project(x, y, z) { tmp.set(x, y, z).project(cam); return { x: (tmp.x + 1) / 2 * VW, y: (1 - tmp.y) / 2 * VH, front: tmp.z < 1 }; }
-  function still(p, w, h, z = 0.85) { const keep = [VW, VH]; r.setPixelRatio(1); resize(w, h); zoom = z; T = 1.3; set(p); render(); zoom = 1; const u = canvas.toDataURL('image/png'); r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); resize(...keep); return u; }
-  function dispose() { cancelAnimationFrame(raf); io.disconnect(); scene.traverse(o => { o.geometry?.dispose(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => { x.map?.dispose(); x.dispose(); }); }); r.dispose(); }
-  return { set, render, resize, project, still, dispose, setZoom: z => { zoom = z; } };
+  function still(p, w, h, z = 0.85, t = 1.3) { const keep = [VW, VH], kt = T; r.setPixelRatio(1); resize(w, h); zoom = z; T = t; set(p); render(); zoom = 1; T = kt; const u = canvas.toDataURL('image/png'); r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); resize(...keep); return u; }
+  function dispose() { cancelAnimationFrame(raf); io.disconnect(); scene.traverse(o => { o.geometry?.dispose(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => { x.map?.dispose(); x.dispose(); }); }); scene.environment?.dispose(); r.dispose(); }
+  let OV = null;
+  // section clips: render one frame of state p from a given camera [x, y, z, azimuth, polar, distance] at time t
+  function frame(p, w, h, cv, t = 0) { const keep = [VW, VH], kt = typeof T === 'number' ? T : 0; r.setPixelRatio(1); r.setClearColor(0x040d1c, 1); resize(w, h); OV = cv; if (typeof T === 'number') T = t; set(p); render(); OV = null; if (typeof T === 'number') T = kt; const u = canvas.toDataURL('image/jpeg', 0.92); r.setClearColor(0x000000, 0); r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); resize(...keep); return u; }
+  return { frame, set, render, resize, project, still, dispose, setZoom: z => { zoom = z; } };
 }
