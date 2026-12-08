@@ -30,9 +30,49 @@ SPA_CAP = 'Pictured: Med Spa treatment room, West Vancouver, BC'
 count = {}
 
 
+# Sandy 8 Dec: Reception and Waiting Room both showed the Freya logo desk ("coming twice"), the portrait
+# exam and work-area photos cropped to something else. One clear photo per room; work area dropped
+# (its only photo is a tall autoclave close-up). (room, photo, alt, object-position)
+ROOMS = [
+    ('Reception', 'freya-medical-surrey-2', 'Reception at Freya Medical, Surrey', '50% 55%'),
+    ('Waiting Room', 'freya-medical-surrey-4-waiting', 'Waiting area sofa at Freya Medical, Surrey', '50% 60%'),
+    ('Exam Room', 'freya-medical-surrey-9', 'Exam room at Freya Medical, Surrey', '50% 65%'),
+    ('Staff Room', 'freya-medical-surrey-13', 'Staff room at Freya Medical, Surrey', '70% 60%'),
+    ('Hallway', 'freya-medical-surrey-7', 'Hallway at Freya Medical, Surrey', '50% 60%'),
+]
+FW = [480, 960, 1440, 2048, 2400]
+
+
+def rooms(sec):
+    lis = re.findall(r'<li class="wk-room".*?</li>', sec, re.S)
+    tpl = lis[0]
+    out = []
+    for i, (name, base, alt, pos) in enumerate(ROOMS):
+        li = re.sub(r'--i:\d+', f'--i:{i}', tpl, count=1)
+        li = re.sub(r'freya-medical-surrey-[\w-]+?-(\d+)\.(avif|jpg)', rf'{base}-\1.\2', li)
+        li = re.sub(r'alt="[^"]*"', f'alt="{alt}"', li, count=1)
+        li = li.replace('<img ', f'<img style="object-position:{pos}" ', 1)
+        li = re.sub(r'(<p class="wk-card"[^>]*>)[^<]*', rf'\g<1>{name}', li, count=1)
+        if base.endswith('-waiting'):  # crop of freya-4 (sofa side), only 480/960/1400 exist
+            d = f'{B}/img/2026/11/freya/{base}'
+            li = re.sub(r'srcset="[^"]*"', f'srcset="{d}-480.avif 480w, {d}-960.avif 960w, {d}-1400.avif 1400w"', li, count=1)
+            li = re.sub(r'(<img [^>]*?src=")[^"]*(")', rf'\g<1>{d}-1400.jpg\2', li, count=1)
+            li = re.sub(r'width="\d+" height="\d+"', 'width="1400" height="875"', li, count=1)
+        if i: li = li.replace('loading="eager"', 'loading="lazy"')
+        out.append(li)
+    a = sec.find(lis[0]); b = sec.find(lis[-1]) + len(lis[-1])
+    sec = sec[:a] + ''.join(out) + sec[b:]
+    return re.sub(r'style="--n:\d+"', f'style="--n:{len(ROOMS)}"', sec, count=1)
+
+
 def walk(s):
-    if 'data-walk' not in s:
-        sec = (HERE / 'walk-section.html').read_text()
+    sec = rooms((HERE / 'walk-section.html').read_text())
+    m = re.search(r'<section class="walk" data-dark data-walk.*?</section>', s, re.S)
+    if m:
+        if m.group(0) != sec.replace(H2_OLD, H2_NEW).replace(P_OLD, P_NEW):
+            s = s[:m.start()] + sec + s[m.end():]
+            count['walk-through rooms'] = 1
+    else:
         a = s.find('<section class="wall')
         if a < 0:
             sys.exit('home: "wall" section not found, walk-through not restored')
@@ -49,26 +89,74 @@ def walk(s):
     return s
 
 
-def medspa(s):
-    m = re.search(r'<li class="ti-row" data-cap="([^"]*)"[^>]*> <a href="' + B + r'/portfolio-category/med-spa/".*?</li>', s, re.S)
+def row_photo(s, href, base, ws, cap, label):
+    m = re.search(r'<li class="ti-row" data-cap="([^"]*)"[^>]*> <a href="' + B + href + r'".*?</li>', s, re.S)
     if not m:
-        sys.exit('home: Med Spa row not found')
+        sys.exit(f'home: {label} row not found')
     row = m.group(0)
-    if SPA_NEW in row:
+    if f'/img/{base}-' in row:
         return s
-    srcset = ', '.join(f'{B}/img/{SPA_NEW}-{w}.avif {w}w' for w in SPA_W)
+    srcset = ', '.join(f'{B}/img/{base}-{w}.avif {w}w' for w in ws)
     new = re.sub(r'srcset="[^"]*"', f'srcset="{srcset}"', row, count=1)
-    new = re.sub(r'(<img src=")[^"]*(")', rf'\g<1>{B}/img/{SPA_NEW}-1440.jpg\2', new, count=1)
-    new = new.replace(f'data-cap="{m.group(1)}"', f'data-cap="{SPA_CAP}"', 1)
-    new = re.sub(r'(<span class="ti-rcap"[^>]*>)[^<]*', rf'\g<1>{SPA_CAP}', new, count=1)
-    count['Med Spa photo'] = 1
+    new = re.sub(r'(<img src=")[^"]*(")', rf'\g<1>{B}/img/{base}-1440.jpg\2', new, count=1)
+    new = new.replace(f'data-cap="{m.group(1)}"', f'data-cap="{cap}"', 1)
+    new = re.sub(r'(<span class="ti-rcap"[^>]*>)[^<]*', rf'\g<1>{cap}', new, count=1)
+    count[f'{label} photo'] = 1
     return s[:m.start()] + new + s[m.end():]
+
+
+def medspa(s):
+    return row_photo(s, '/portfolio-category/med-spa/', SPA_NEW, SPA_W, SPA_CAP, 'Med Spa')
+
+
+# Sandy 8 Dec: Medical needs a better setup than the Axis corner; Optometry should show glasses.
+def medical_optometry(s):
+    s = row_photo(s, '/medical-clinic/', '2026/11/vida/vida-medical-clinic-vancouver-7', [480, 960, 1440, 2048, 2400],
+                  'Pictured: Vida Medical Clinic, Vancouver, BC', 'Medical')
+    s = re.sub(r'(<span data-ix-cap[^>]*>)Pictured: [^<]*', r'\g<1>Pictured: Vida Medical Clinic, Vancouver, BC', s, count=1)
+    return row_photo(s, '/optometry-clinic/', '2023/02/ClearLight-Eyecare-12', [480, 960, 1440, 2048, 2560],
+                     'Pictured: ClearLight Eyecare, North Vancouver, BC', 'Optometry')
+
+
+# Desktop "Find a clinic" shows a separate stack (div.ti-m, one per row, same order as the list).
+STACK = {0: ('2026/11/vida/vida-medical-clinic-vancouver-7', [480, 960, 1440, 2048, 2400]),
+         3: ('2023/02/ClearLight-Eyecare-12', [480, 960, 1440, 2048, 2560]),
+         8: (SPA_NEW, SPA_W)}
+
+
+def stack(s):
+    out, last, n = [], 0, 0
+    for i, m in enumerate(re.finditer(r'<div class="ti-m"[^>]*>\s*<picture.*?</picture>', s, re.S)):
+        out.append(s[last:m.start()]); blk = m.group(0); last = m.end()
+        if i in STACK and f'/img/{STACK[i][0]}-' not in blk:
+            base, ws = STACK[i]
+            blk = re.sub(r'srcset="[^"]*"', 'srcset="' + ', '.join(f'{B}/img/{base}-{w}.avif {w}w' for w in ws) + '"', blk, count=1)
+            blk = re.sub(r'(<img src=")[^"]*(")', rf'\g<1>{B}/img/{base}-1440.jpg\2', blk, count=1)
+            n += 1
+        out.append(blk)
+    if n: count['desktop find-a-clinic photos'] = n
+    return ''.join(out) + s[last:]
+
+
+# Sandy 8 Dec: the form photo goes back to the original (Harvard Place reception), changed on 5 Dec without his OK.
+def form_photo(s):
+    old, new = '2026/11/freya/freya-medical-surrey-6', '2024/08/Harvard-Place-Medical-Clinic-03'
+    ws = [480, 960, 1440, 2048, 2560]
+    def one(m):
+        f = m.group(0)
+        if f'/img/{old}-' not in f:
+            return f
+        f = re.sub(r'srcset="[^"]*"', 'srcset="' + ', '.join(f'{B}/img/{new}-{w}.avif {w}w' for w in ws) + '"', f, count=1)
+        f = re.sub(r'(<img src=")[^"]*(")', rf'\g<1>{B}/img/{new}-1440.jpg\2', f, count=1)
+        count['form photo back to Harvard Place'] = count.get('form photo back to Harvard Place', 0) + 1
+        return f
+    return re.sub(r'<figure class="cf-shot.*?</figure>', one, s, flags=re.S)
 
 
 def main():
     p = ROOT / 'index.html'
     s = p.read_text()
-    t = medspa(walk(s))
+    t = form_photo(stack(medical_optometry(medspa(walk(s)))))
     if t != s:
         p.write_text(t)
     for k, v in count.items():
