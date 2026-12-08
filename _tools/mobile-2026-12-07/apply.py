@@ -81,6 +81,7 @@ def rooms_light(s):
     return s.replace(old, '<section class="rooms tone-light" data-rooms', 1)
 
 # ---------------------------------------------------------------- 2. home walk section out
+# 8 Dec 2026: no longer called. Dal wanted a new tagline, not the section gone; see _tools/home-2026-12-08.
 def nowalk(s):
     m = re.search(r'<section class="walk" data-dark data-walk.*?</section>', s, re.S)
     if not m: return s
@@ -347,7 +348,7 @@ for path in sorted(glob.glob('**/*.html', recursive=True)):
     with open(path, encoding='utf-8') as f: s0 = f.read()
     s = s0
     s = css(s); s = menu(s); s = footer(s)
-    if path == 'index.html': s = nowalk(s); s = nogroup(s); s = rooms_light(s)
+    if path == 'index.html': s = nogroup(s); s = rooms_light(s)
     s = noequip(s); s = nofootz(s)
     name = path.split('/')[0]
     if path == name + '/index.html' and name in PAGES: s = service(s, name)
