@@ -3,7 +3,7 @@ const cl = t => Math.min(Math.max(t, 0), 1), rng = (t, a, b) => cl((t - a) / (b 
 
 async function start() {
   const sec = document.querySelector('[data-con]');
-  if (!sec || !matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) return () => {};
+  if (!sec || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return () => {};
   const [{ gsap }, { ScrollTrigger }, { createBuild, PH }] = await Promise.all([import('./index.Bvu9zNsI.js'), import('./ScrollTrigger.7Zy99s9Q.js'), import('./con-build.js')]);
   gsap.registerPlugin(ScrollTrigger);
   const stick = sec.querySelector('.sv-stick'), cv = sec.querySelector('.sv-cv');
@@ -14,8 +14,8 @@ async function start() {
     const g = document.createElementNS(NS, 'g'); g.innerHTML = '<line stroke="#7cc0f0" stroke-width="1"/><circle r="4" fill="#0b1218" stroke="#7cc0f0" stroke-width="1.5"/><circle r="9" fill="none" stroke="rgba(124,192,240,0.35)"/>'; lead.appendChild(g);
     return { el, g, ch: ci, a: el.dataset.a.split(',').map(Number), o: el.dataset.o.split(',').map(Number), t: Number(el.dataset.t) };
   }));
-  let W = 0, Hh = 0, cur = 0;
-  const size = () => { W = stick.clientWidth; Hh = stick.clientHeight; u.setZoom(W < 1280 ? 1.18 : 1); u.resize(W, Hh, W * (W >= 860 ? 0.22 : 0.14)); draw(cur); };
+  let W = 0, Hh = 0, cur = 0, PHONE = false;
+  const size = () => { W = stick.clientWidth; Hh = stick.clientHeight; PHONE = W < 768; u.setZoom(PHONE ? 0.8 : W < 1280 ? 1.18 : 1); PHONE ? u.resize(W, Hh, 0, Hh * 0.17) : u.resize(W, Hh, W * (W >= 860 ? 0.22 : 0.14)); draw(cur); };
   const draw = p => {
     cur = p; u.set(p); u.render();
     const hv = 1 - rng(p, 0.015, 0.05); hero.style.setProperty('--hero', hv.toFixed(3)); hero.style.setProperty('--hero-v', hv > 0 ? 'visible' : 'hidden');
@@ -31,7 +31,7 @@ async function start() {
     labs.forEach(e => {
       const [a, b] = PH.ch[e.ch], last = e.ch === PH.ch.length - 1, f = rng(p, a, b), o = eo(rng(f, e.t, e.t + 0.1)) * (last ? keep : 1 - rng(p, b - 0.02, b));
       e.el.style.setProperty('--o', o.toFixed(3)); e.el.style.setProperty('--v', o > 0 ? 'visible' : 'hidden'); e.g.style.opacity = o.toFixed(3);
-      if (o <= 0) return;
+      if (o <= 0 || PHONE) { if (PHONE) e.g.style.opacity = 0; return; }
       const pt = u.project(e.a[0], e.a[1], e.a[2]), w = e.el.offsetWidth, h = e.el.offsetHeight;
       let x = e.o[0] >= 0 ? pt.x + e.o[0] : pt.x + e.o[0] - w, y = e.o[1] >= 0 ? pt.y + e.o[1] : pt.y + e.o[1] - h;
       x = Math.max(left, Math.min(W - w - 24, x)); y = Math.max(172, Math.min(Hh - h - 24, y));

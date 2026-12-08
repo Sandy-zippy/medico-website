@@ -178,7 +178,7 @@ export function createBuild(canvas, opts = {}) {
     const open = eo(rng(c5, 0.72, 0.95)); doorL.position.x = -0.45 - open * 0.85; doorR.position.x = 0.45 + open * 0.85;
   }
   function render() { r.render(scene, cam); }
-  function resize(w, h, off = 0) { VW = w; VH = h; r.setSize(w, h, false); cam.aspect = w / h; off ? cam.setViewOffset(w, h, -off, 0, w, h) : cam.clearViewOffset(); cam.updateProjectionMatrix(); }
+  function resize(w, h, off = 0, offY = 0) { VW = w; VH = h; r.setSize(w, h, false); cam.aspect = w / h; off || offY ? cam.setViewOffset(w, h, -off, offY, w, h) : cam.clearViewOffset(); cam.updateProjectionMatrix(); }
   function project(x, y, z) { tmp.set(x, y, z).project(cam); return { x: (tmp.x + 1) / 2 * VW, y: (1 - tmp.y) / 2 * VH, front: tmp.z < 1 }; }
   function still(p, w, h, z = 0.85) { const keep = [VW, VH]; r.setPixelRatio(1); resize(w, h); zoom = z; set(p); render(); zoom = 1; const u = canvas.toDataURL('image/png'); r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); resize(...keep); return u; }
   function dispose() { scene.traverse(o => { o.geometry?.dispose(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => x.dispose()); }); r.dispose(); }
