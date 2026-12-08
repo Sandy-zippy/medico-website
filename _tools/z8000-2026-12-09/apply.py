@@ -161,7 +161,7 @@ ns['sv_section'], ns['scope_section'] = sv_section, scope_section
 ZJS = ('<script id="zs-z8k-js">(function(){'
        # phones in low-power mode, and browsers without the video type, never start the clip: swap in the animated WebP of the same clip
        'function fb(x){if(x.tagName!=="VIDEO"||x.dataset.fb)return;x.dataset.fb=1;var i=new Image();i.src=x.dataset.anim;i.alt=x.getAttribute("aria-label")||"";i.className=x.className;i.dataset.k=x.dataset.k;i.width=720;i.height=480;x.pause();x.replaceWith(i)}'
-       'function go(x){if(x.tagName!=="VIDEO")return;x.preload="auto";var p=x.play();p&&p.catch(function(){fb(x)});setTimeout(function(){if(x.isConnected&&(x.paused||x.readyState<2))fb(x)},1800)}'
+       'function go(x){if(x.tagName!=="VIDEO")return;x.preload="auto";var e=x.querySelectorAll("source");e.length&&e[e.length-1].addEventListener("error",function(){fb(x)});var p=x.play();p&&p.catch(function(){fb(x)});setTimeout(function(){if(x.isConnected&&(x.paused||x.networkState===3||(x.readyState<2&&x.networkState!==2)))fb(x)},3000)}'
        'document.querySelectorAll(".z8k-fig").forEach(function(f){var a=f.closest("article");'
        'function show(k){f.querySelectorAll(".z8k-v").forEach(function(x){var on=x.dataset.k===k;x.classList.toggle("on",on);if(on)go(x);else if(x.tagName==="VIDEO")x.pause()})}'
        'new IntersectionObserver(function(e,o){if(e[0].isIntersecting){var c=f.querySelector(".z8k-v.on");c&&go(c);o.disconnect()}}).observe(f);'
