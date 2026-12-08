@@ -49,7 +49,7 @@ function minis() {
   const cs = [...document.querySelectorAll('canvas[data-con-mini]:not([data-on])')]; if (!cs.length) return;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const c = e.target.querySelector('canvas[data-con-mini]'); io.unobserve(e.target);
-    import('./con-build.js').then(m => { c.parentElement.classList.add('live'); m.mountMini(c, c.dataset.conMini); }).catch(() => c.parentElement.classList.remove('live'));
+    import('./con-minis.js').then(m => { c.parentElement.classList.add('live'); (window.__conMini ||= {})[c.dataset.conMini] = m.mountConMini(c, c.dataset.conMini); }).catch(() => c.parentElement.classList.remove('live'));
   }), { rootMargin: '300px 0px' });
   cs.forEach(c => { c.dataset.on = '1'; io.observe(c.parentElement); });
 }

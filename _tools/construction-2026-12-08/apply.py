@@ -93,13 +93,13 @@ def mini(kind, still, alt):
 MAINT = f'<a class="link" href="{B}/maintenance/">maintenance</a>'
 def scope_section():
     arts = [
-        article(0, mini('build', 'acc-build.webp', '3D model of a clinic being built'), 'Construction', 'From an empty shell or an old fit-out to finished rooms.', [
+        article(0, mini('wall', 'acc-wall.webp', '3D model of a clinic wall built from steel studs, plumbing and wiring to paint'), 'Construction', 'From an empty shell or an old fit-out to finished rooms.', [
             ('Demolition and build-out', 'Framing, plumbing, electrical, mechanical, ceilings, flooring and finishes.', 'From an empty shell or an old fit-out to finished rooms: framing, plumbing, electrical, mechanical, ceilings, flooring and finishes.'),
             ('Construction management', 'Trades are coordinated early to avoid change orders and schedule delays.', 'You get one schedule and one budget to track.'),
             ('Sub-trade management', 'We hire and manage every trade on site.', 'Every trade we hire has years of healthcare experience and is accredited. We manage them all on site, so you never chase a plumber or an electrician yourself.'),
             ('City inspections', 'We book and attend the inspections through the build.', 'We book and attend the inspections through the build and through to final occupancy.'),
             ('Signage', 'Interior and exterior signage for your clinic’s brand.', 'Installed with the build.')]),
-        article(1, mini('mill', 'acc-mill.webp', '3D model of reception desk and exam room cabinets'), 'Millwork', 'Reception desks, exam room cabinets and storage, drawn with your clinic and installed with the build.', [
+        article(1, mini('desk', 'acc-desk.webp', '3D model of a reception desk and cabinets being assembled'), 'Millwork', 'Reception desks, exam room cabinets and storage, drawn with your clinic and installed with the build.', [
             ('Medical-grade laminates', 'Non-porous where hands and fluids are.', 'Porous surfaces hold moisture and are hard to disinfect, so clinical areas get non-porous, medical-grade laminates and sealed edges.'),
             ('Instrument cabinets', 'Sized for each room and each instrument.', 'Upper and lower cabinets, counters and sinks, laid out with the room.'),
             ('Pre-built displays', 'For Optometry and Dental clinics.', f'Frame walls and displays, built and fitted on site. More on our <a class="link" href="{B}/millwork/">millwork</a>.')]),
@@ -108,7 +108,7 @@ def scope_section():
             ('CCDC 2', 'The standard Canadian contract for a fixed-price build.', 'No surprise costs.'),
             ('One number', 'Scope changes are priced and approved by you first.', 'Every change is documented and signed off before the work is done.'),
             ('Every trade', 'Hired, scheduled and managed by us.', 'One team from the first wall to the keys.')]),
-        article(3, mini('keys', 'acc-keys.webp', '3D model of the finished clinic, inspected and handed over'), 'Handover', 'Six steps from the last trade to your first patient.', [
+        article(3, mini('door', 'acc-door.webp', '3D model of the clinic entrance at handover: checks, sign, keys, doors open'), 'Handover', 'Six steps from the last trade to your first patient.', [
             ('Client walk-throughs', ''), ('Deficiency checklist', ''), ('Final city inspections', ''), ('Final occupancy', ''), ('Final college approvals', ''), ('Handoff and move-in', '')],
             after=f'<p class="sc-after" {C}>After handover, the same team stays on for {MAINT}.</p>'),
     ]

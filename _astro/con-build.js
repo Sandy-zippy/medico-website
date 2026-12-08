@@ -180,14 +180,3 @@ export function createBuild(canvas, opts = {}) {
 }
 
 // small looping copies for the "What construction covers" figures
-const LOOPS = { build: [0.05, 1], mill: [0.68, 0.84], keys: [0.84, 1] };
-export function mountMini(canvas, kind) {
-  const u = createBuild(canvas, { mini: true }), [a, b] = LOOPS[kind] || LOOPS.build, dur = kind === 'build' ? 9000 : 4200;
-  let raf = 0, on = false, t0 = performance.now();
-  const size = () => { const w = canvas.clientWidth || 600, h = canvas.clientHeight || 400; u.resize(w, h); };
-  const tick = now => { const k = ((now - t0) % (dur + 1800)) / dur, p = lerp(a, b, ss(Math.min(k, 1))); u.setZoom(kind === 'build' ? 0.92 : 0.78); u.set(kind === 'build' ? p : Math.max(p, a + 0.001)); u.render(); if (on) raf = requestAnimationFrame(tick); };
-  size(); addEventListener('resize', size);
-  const io = new IntersectionObserver(e => { const vis = e[0].isIntersecting; if (vis && !on) { on = true; raf = requestAnimationFrame(tick); } else if (!vis) { on = false; cancelAnimationFrame(raf); } });
-  io.observe(canvas);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { io.disconnect(); u.set(b); u.render(); }
-}
