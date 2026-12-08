@@ -32,6 +32,8 @@ const NAMES = [['Waiting, 30 seats', 11.4, -1.7, 1, 1], ['MOA desks', 3.4, -0.4,
 // camera: hero, then per chapter [target x, target z, azimuth, polar, distance]
 const CAMS = [[-4.5, 0.4, 14, 42, 60], [-3.5, 0.2, 2, 12, 62], [5.0, -0.8, 22, 40, 48], [3.6, 3.0, 18, 38, 42], [-4.6, 5.0, 12, 38, 44], [-9.0, -2.6, 22, 40, 38], [-3.5, 0.4, 14, 44, 56], [-3.5, 0.4, 20, 40, 58]];
 
+// phones: wide shots show the whole clinic, close-ups move in on the point the chapter is about
+const PF = [1.25, 1.25, 0.62, 0.58, 0.62, 0.58, 1.15, 1.25], PX = [3, 3, 0.5, 3.4, 0.6, 0.4, 3, 3];
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new CanvasTex(c); t.colorSpace = SRGB; t.anisotropy = 8; return t; };
 const pillTex = (txt, dot = '#1a73bb', bg = '#ffffff', fg = '#0b1a33') => { const m = document.createElement('canvas').getContext('2d'); m.font = '700 58px Inter, Arial, sans-serif'; const cw = Math.ceil(m.measureText(txt).width) + 140;
   return canvasTex(cw, 128, x => { x.fillStyle = bg; x.beginPath(); x.roundRect(4, 10, cw - 8, 108, 54); x.fill(); x.fillStyle = dot; x.beginPath(); x.arc(60, 64, 15, 0, 7); x.fill();
@@ -47,7 +49,7 @@ export function createBuild(canvas, opts = {}) {
   const r = new Renderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.outputColorSpace = SRGB; r.toneMapping = ACES; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoft;
   const scene = new Scene(); const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.55; pm.dispose();
-  const cam = new PerspCam(30, 1, 0.1, 300);
+  const cam = new PerspCam(30, 1, 1, 400); // near plane at 1 m: keeps the depth buffer fine enough that floor layers never flicker on phones
   scene.add(new HemiLight(0xeef4fb, 0x1b2733, 0.9));
   const sun = new DirLight(0xffffff, 2.2); sun.position.set(-14, 30, 18); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 16, bottom: -16, near: 1, far: 90 }); sun.shadow.bias = -4e-4; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; scene.add(sun);
@@ -74,10 +76,10 @@ export function createBuild(canvas, opts = {}) {
   paintFloor(0);
   const slab = add(new Mesh(geo(DATA.slab.p, DATA.slab.i, -0.02), M.slab)); slab.receiveShadow = true;
   const fl = add(new Mesh(new PlaneGeo(X1 - X0, Z1 - Z0), new StdMat({ map: ftex, transparent: true, roughness: 0.6 }))); fl.rotation.x = -Math.PI / 2; fl.position.set((X0 + X1) / 2, 0.012, (Z0 + Z1) / 2); fl.receiveShadow = true;
-  const zones = DATA.rooms.map(rm => { const o = add(new Mesh(geo(rm.p, rm.i, 0.03), new StdMat({ color: COL[rm.k], transparent: true, opacity: 0, depthWrite: false }))); o.userData = rm; return o; });
+  const zones = DATA.rooms.map(rm => { const o = add(new Mesh(geo(rm.p, rm.i, 0.06), new StdMat({ color: COL[rm.k], transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))); o.userData = rm; return o; });
   const wallG = add(new Group()); wallG.scale.y = WS;
   const wm = new Mesh(geo(DATA.walls.p, DATA.walls.i), M.panel); wm.castShadow = wm.receiveShadow = true; wallG.add(wm);
-  const cm = new Mesh(geo(DATA.caps.p, DATA.caps.i), M.cap); cm.position.y = 0.004; wallG.add(cm);
+  M.cap.polygonOffset = true; M.cap.polygonOffsetFactor = -2; M.cap.polygonOffsetUnits = -2; const cm = new Mesh(geo(DATA.caps.p, DATA.caps.i), M.cap); cm.position.y = 0.004; wallG.add(cm);
   // furniture from the drawing: waiting seat rows and the MOA desks
   const furn = add(new Group());
   DATA.furn.forEach(([x, z, sx, sy, sz], i) => furn.add(box(sx, sy, sz, i < 5 ? M.seat : M.oak, x, 0, z)));
@@ -133,10 +135,10 @@ export function createBuild(canvas, opts = {}) {
   }
   function set(p) {
     P = p; FIN = 1 - ss(rng(p, 0.02, 0.07)); C = [0, 1, 2, 3, 4, 5, 6].map(i => chp(p, i)); const c = C, asp = Math.max(1, 1.35 / (VW / VH));
-    let [tx, tz, az, po, di] = CAMS[0];
-    for (let i = 0; i < 7; i++) { const k = ss(rng(p, PH.ch[i][0] - 0.035, PH.ch[i][0] + 0.03)), q = CAMS[i + 1]; tx = lerp(tx, q[0], k); tz = lerp(tz, q[1], k); az = lerp(az, q[2], k); po = lerp(po, q[3], k); di = lerp(di, q[4], k); }
-    az += 4 * Math.sin(p * Math.PI * 2); if (VW < 768) tx += 3; look.set(tx, 0.7, tz); // phones: text sits below the model, so no shift to the right
-    const A = az * Math.PI / 180, PO = po * Math.PI / 180; D = di * asp * zoom * (VW < 768 ? 1.3 : 1);
+    let [tx, tz, az, po, di] = CAMS[0], pf = PF[0], px = PX[0];
+    for (let i = 0; i < 7; i++) { const k = ss(rng(p, PH.ch[i][0] - 0.035, PH.ch[i][0] + 0.03)), q = CAMS[i + 1]; pf = lerp(pf, PF[i + 1], k); px = lerp(px, PX[i + 1], k); tx = lerp(tx, q[0], k); tz = lerp(tz, q[1], k); az = lerp(az, q[2], k); po = lerp(po, q[3], k); di = lerp(di, q[4], k); }
+    az += 4 * Math.sin(p * Math.PI * 2); if (VW < 768) tx += px; look.set(tx, 0.7, tz); // phones: wide shots re-centre the whole clinic; close-ups stay on their subject
+    const A = az * Math.PI / 180, PO = po * Math.PI / 180; D = di * asp * zoom * (VW < 768 ? pf : 1);
     cam.position.set(look.x + Math.sin(PO) * Math.sin(A) * D, look.y + Math.cos(PO) * D, look.z + Math.sin(PO) * Math.cos(A) * D); cam.lookAt(look);
     if (OV) { const [ox, oy, oz, oa, op, od] = OV, a2 = oa * Math.PI / 180, p2 = op * Math.PI / 180; D = od * 1.15; look.set(ox, oy, oz); cam.position.set(ox + Math.sin(p2) * Math.sin(a2) * od, oy + Math.cos(p2) * od, oz + Math.sin(p2) * Math.cos(a2) * od); cam.lookAt(look); }
     const foc = i => rng(c[i], 0, 0.15) * (1 - rng(c[i], 0.92, 1)), anyF = Math.max(...[1, 2, 3, 4, 5].map(foc));
@@ -152,7 +154,7 @@ export function createBuild(canvas, opts = {}) {
       o.material.opacity = op; o.visible = op > 0.01; });
     const ex = eo(rng(c[4], 0.05, 0.3)) * (1 - eo(rng(c[4], 0.85, 1)));
     lay.visible = ex >= 0.02; lay.position.y = ex * 0.6; LAY.forEach((o, i) => { o.position.z = (i - 2.5) * 0.45 * ex + o.userData.z * (1 - ex); });
-    const ls = D / zoom / asp / 30 * (OV ? 1.9 : 1);
+    const ls = D / zoom / asp / 30 * (OV ? 1.9 : VW < 768 ? 2.3 : 1); // phones: names large enough to read on a 390 px screen
     tags.forEach((o, i) => { const v = Math.max(eo(rng(c[3], 0.25 + i * 0.1, 0.4 + i * 0.1)) * (1 - rng(c[3], 0.92, 1)), MODE.sink || 0); o.material.opacity = v; o.visible = v > 0; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls * 0.9); });
     turn.material.opacity = Math.max(0.5 * FIN, 0.9 * rng(c[2], 0.2, 0.45) * (1 - rng(c[2], 0.92, 1))); turn.visible = turn.material.opacity > 0.01;
     const dv = Math.max(MODE.air || 0, rng(c[5], 0.05, 0.2) * (1 - rng(c[6], 0.3, 0.5))); diffG.visible = dv > 0.01; diffG.scale.set(1, 1, 1); M.diff.emissiveIntensity = 0.9 * dv;

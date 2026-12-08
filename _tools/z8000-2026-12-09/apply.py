@@ -101,7 +101,7 @@ def clipstack(rows):
     out = []
     for n, (k, alt, base) in enumerate(rows):
         src = base or Z
-        out.append(f'<video class="con-vid z8k-v{" on" if n == 0 else ""}" data-k="{k}" poster="{src}/{k}.webp" width="720" height="480" '
+        out.append(f'<video class="con-vid z8k-v{" on" if n == 0 else ""}" data-k="{k}" data-anim="{src}/{k}.anim.webp" poster="{src}/{k}.webp" width="720" height="480" '
                    + ('autoplay ' if n == 0 else '') + f'muted loop playsinline preload="{"auto" if n == 0 else "none"}" aria-label="{alt}" {C}>'
                    f'<source src="{src}/{k}.webm" type="video/webm"><source src="{src}/{k}.mp4" type="video/mp4"></video>')
     return f'<div class="z8k-clips" {C}>' + ''.join(out) + '</div>'
@@ -158,10 +158,15 @@ def scope_section():
             f'<div class="sc-cols" {C}> ' + ' '.join(arts) + ' </div> </div> </section>')
 
 ns['sv_section'], ns['scope_section'] = sv_section, scope_section
-ZJS = ('<script id="zs-z8k-js">document.querySelectorAll(".z8k-fig").forEach(function(f){var a=f.closest("article"),v=f.querySelectorAll("video");'
-       'function show(k){v.forEach(function(x){var on=x.dataset.k===k;x.classList.toggle("on",on);if(on){x.preload="auto";var p=x.play();p&&p.catch(function(){})}else x.pause()})}'
+ZJS = ('<script id="zs-z8k-js">(function(){'
+       # phones in low-power mode, and browsers without the video type, never start the clip: swap in the animated WebP of the same clip
+       'function fb(x){if(x.tagName!=="VIDEO"||x.dataset.fb)return;x.dataset.fb=1;var i=new Image();i.src=x.dataset.anim;i.alt=x.getAttribute("aria-label")||"";i.className=x.className;i.dataset.k=x.dataset.k;i.width=720;i.height=480;x.pause();x.replaceWith(i)}'
+       'function go(x){if(x.tagName!=="VIDEO")return;x.preload="auto";var p=x.play();p&&p.catch(function(){fb(x)});setTimeout(function(){if(x.isConnected&&(x.paused||x.readyState<2))fb(x)},1800)}'
+       'document.querySelectorAll(".z8k-fig").forEach(function(f){var a=f.closest("article");'
+       'function show(k){f.querySelectorAll(".z8k-v").forEach(function(x){var on=x.dataset.k===k;x.classList.toggle("on",on);if(on)go(x);else if(x.tagName==="VIDEO")x.pause()})}'
+       'new IntersectionObserver(function(e,o){if(e[0].isIntersecting){var c=f.querySelector(".z8k-v.on");c&&go(c);o.disconnect()}}).observe(f);'
        'a.querySelectorAll("details[data-clip]").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)show(d.dataset.clip)});'
-       'd.querySelector("summary").addEventListener("mouseenter",function(){show(d.dataset.clip)})})})</script>')
+       'd.querySelector("summary").addEventListener("mouseenter",function(){show(d.dataset.clip)})})})})()</script>')
 ZCSS = '<style id="zs-z8k-css">.z8k-clips{position:relative}.z8k-v{display:none}.z8k-v.on{display:block}.con-real img{object-fit:contain!important;background:#040d1c}</style>'
 p = 'csa-z8000-standard/index.html'
 s0 = open(p, encoding='utf-8').read()
