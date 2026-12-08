@@ -27,18 +27,18 @@ Z = f'{B}/csa-z8000-standard'
 PCR = f'{B}/pharmacy-clean-rooms'
 
 H1 = 'Clinics built to the Canadian healthcare standard.'
-LEDE = 'CSA Z8000 sets how healthcare spaces in Canada are planned, designed and built. Here it is in a Medico clinic and pharmacy in Vancouver, modelled from its construction drawings.'
-# The model is a Medico clinic and pharmacy in Vancouver, traced to scale from its construction drawings (z8k-plan.json, plan2json.py).
+LEDE = 'CSA Z8000 sets how healthcare spaces in Canada are planned, designed and built. Here it is in a Medico Medical clinic and Pharmacy in Vancouver, modelled from its construction drawings.'
+# The model is a Medico Medical clinic and Pharmacy in Vancouver, traced to scale from its construction drawings (z8k-plan.json, plan2json.py).
 # Not open yet, so the page does not name it (Sandy 9 Dec) and the banner ends on the finished model, not a photo.
 CH = [
-    ('The plan', 'Built on real drawings', 'A Medico clinic and pharmacy in Vancouver, modelled to scale from its construction drawings.',
-     [('Clinic and pharmacy', 'Vancouver. Designed and built by Medico.', '-9.6,0.3,-4.4', '-60,-120', .4),
-      ('10 exam rooms', 'Plus treatment rooms, a pharmacy and staff areas.', '1.0,0.3,8.1', '80,-110', .6)]),
+    ('The plan', 'Built on real drawings', 'A Medico Medical clinic and Pharmacy in Vancouver, modelled to scale from its construction drawings.',
+     [('Medical clinic and Pharmacy', 'Vancouver. Designed and built by Medico.', '-9.6,0.3,-4.4', '-60,-120', .4),
+      ('10 exam rooms', 'Plus treatment rooms, a Pharmacy and staff areas.', '1.0,0.3,8.1', '80,-110', .6)]),
     ('Front of house', 'Waiting in view of the front desk', 'The MOA desks look straight across all 30 seats.',
      [('MOA desks', 'Facing the waiting area.', '3.4,1,-0.4', '-60,-130', .3),
       ('Waiting area', '30 seats, every one in view.', '11.4,0.6,-1.7', '80,-110', .6)]),
     ('Washroom', 'An accessible washroom', 'Room to turn a wheelchair, at the front of the clinic.',
-     [('Accessible washroom', 'Beside intake and the pharmacy.', '8.86,1.2,3.25', '-60,-130', .3),
+     [('Accessible washroom', 'Beside intake and the Pharmacy.', '8.86,1.2,3.25', '-60,-130', .3),
       ('Turning circle', 'Clear floor to turn a wheelchair.', '8.86,0.1,3.25', '80,-110', .6)]),
     ('Hand hygiene', 'Sinks where hands meet patients', 'Hand-hygiene sinks in the treatment and cosmetic rooms.',
      [('Treatment 1', 'A hand-hygiene sink in the room.', '-3.17,1,4.36', '-60,-130', .3),
@@ -53,8 +53,8 @@ CH = [
      [('Air balancing', 'Every grille measured and reported.', '-6.53,2.6,-1.35', '-60,-130', .3),
       ('Handover', 'Records for upkeep, to CSA Z8002.', '11.4,2.6,-1.7', '80,-120', .6)]),
 ]
-REAL = ('z8k-end', '3D model of the finished clinic and pharmacy, modelled from its construction drawings',
-        'A Medico clinic and pharmacy, Vancouver. Modelled from its construction drawings.')
+REAL = ('z8k-end', '3D model of the finished Medical clinic and Pharmacy, modelled from its construction drawings',
+        'A Medico Medical clinic and Pharmacy, Vancouver. Modelled from its construction drawings.')
 
 def sv_section():
     a = SVC.find('<section class="sv"'); b = SVC.find('<section class="scope"')
@@ -70,7 +70,7 @@ def sv_section():
     arts = []
     for i, (_, title, line, labs) in enumerate(CH):
         li = ''.join(f'<li class="sv-lab" data-a="{a_}" data-o="{o_}" data-t="{t_}" {C}><b {C}>{l}</b><span {C}>{d}</span></li>' for l, d, a_, o_, t_ in labs)
-        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{Z}/z8k-{i + 1}.webp" alt="3D model of a Medico clinic and pharmacy in Vancouver, from its construction drawings: {title.lower()}" width="1200" height="800" loading="lazy" decoding="async" {C}> '
+        arts.append(f'<article class="sv-ch" data-ch="{i}" {C}> <img class="sv-still" src="{Z}/z8k-{i + 1}.webp" alt="3D model of a Medico Medical clinic and Pharmacy in Vancouver, from its construction drawings: {title.lower()}" width="1200" height="800" loading="lazy" decoding="async" {C}> '
                     f'<div class="sv-txt" {C}> <h2 {C}>{title}</h2> <p class="sv-line" {C}>{line}</p> </div> <ul class="sv-labs" role="list" {C}> {li} </ul> </article>')
     t = re.sub(r'<article class="sv-ch".*</article>', lambda m: ''.join(arts), t, count=1, flags=re.S)
     t = re.sub(r'\s*<figure class="sv-done".*?</figure>', '', t, flags=re.S)
@@ -115,7 +115,7 @@ def zart(i, h, lead, rows):
     return (f'<article class="sc-ch" aria-labelledby="sc-h-{i}" {C}> <figure class="sc-doc z8k-fig" {C}>{fig}</figure> '
             f'<div class="sc-col" {C}> <h3 id="sc-h-{i}" {C}>{h}</h3> <p class="sc-lead" {C}>{lead}</p> ' + ''.join(zitem(t, l, bd, k) for t, l, bd, k, _, _ in rows) + ' </div> </article>')
 
-M3 = '3D model of a Medico clinic and pharmacy in Vancouver, from its construction drawings: '
+M3 = '3D model of a Medico Medical clinic and Pharmacy in Vancouver, from its construction drawings: '
 ROWS = [
     ('Infection prevention', 'Infection control, drawn into the plan.', [
         ('Hand-hygiene sinks', 'Where hands meet patients.',
