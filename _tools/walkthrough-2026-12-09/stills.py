@@ -38,7 +38,31 @@ NEVER = {'site-05'}
 SPARE = ['site-07', 'site-01c', 'hood', 'sink', 'site-06', 'ccwin', 'site-02', 'site-01', 'h2878', 'h2879']
 
 # Reel clips -> (photo base, tag). Filled per page after a visual pick.
-REEL = {}
+REEL = {
+ 'med-recep': ('img/2023/05/pulse-medical-03', 'Reception: Pulse Medical Clinic'),
+ 'med-wait': ('img/2023/05/pulse-medical-05', 'Waiting room: Pulse Medical Clinic'),
+ 'med-exam': ('img/2023/05/pulse-medical-15', 'Exam room: Pulse Medical Clinic'),
+ 'med-priv': ('img/2025/06/iCollab-Healthcare-15', 'Frosted glass, doors that close: iCollab Healthcare'),
+ 'med-flow': ('img/2023/05/pulse-medical-09', 'Corridor to the exam rooms: Pulse Medical Clinic'),
+ 'med-staff': ('img/2025/06/iCollab-Healthcare-30', 'Staff kitchen: iCollab Healthcare'),
+ 'med-pharm': ('img/2023/05/pulse-medical-07', 'Pharmacy beside the clinic: Pulse Medical Clinic'),
+ 'opt-entry': ('img/2024/03/Mt-Pleasant-Optometry-01', 'Entrance: Mt. Pleasant Optometry'),
+ 'opt-recep': ('img/2024/03/Mt-Pleasant-Optometry-06', 'Front desk: Mt. Pleasant Optometry'),
+ 'opt-floor': ('img/2024/03/Mt-Pleasant-Optometry-07', 'Optical floor: Mt. Pleasant Optometry'),
+ 'opt-frames': ('img/2024/03/Mt-Pleasant-Optometry-08', 'Frame wall: Mt. Pleasant Optometry'),
+ 'opt-store': ('img/2024/03/Mt-Pleasant-Optometry-12', 'Display shelving: Mt. Pleasant Optometry'),
+ 'opt-cases': ('img/2022/11/Opto-mization-0026', 'Display cases: Opto-mization'),
+ 'opt-lane': ('img/2024/03/Mt-Pleasant-Optometry-22', 'Exam lane: Mt. Pleasant Optometry'),
+ 'opt-pretest': ('img/2024/03/Mt-Pleasant-Optometry-20', 'Pre-test room: Mt. Pleasant Optometry'),
+ 'phm-floor': ('img/2026/06/AME02808-HDR', 'Shop floor: Humble Compounding Pharmacy'),
+ 'phm-coffee': ('img/2026/02/Meadowcure-4', 'Coffee bar: Meadowcure Pharmacy + Coffee'),
+ 'phm-drop': ('img/2026/06/AME02836-HDR', 'Prescription counter: Humble Compounding Pharmacy'),
+ 'th-exam': ('img/2021/09/babylon_pure_04', 'Exam room: Babylon by TELUS Health'),
+ 'vet-recep': ('img/2023/08/paws-on-fraser-06', 'Reception: Paws on Fraser Veterinary Hospital'),
+ 'vet-front': ('img/2024/10/coquitlam-animal-hospital-03', 'Front desk: Coquitlam Animal Hospital'),
+ 'vet-exam': ('img/2023/08/paws-on-fraser-10', 'Exam room: Paws on Fraser Veterinary Hospital'),
+ 'vet-lab': ('img/2023/08/paws-on-fraser-24', 'Treatment and lab: Paws on Fraser Veterinary Hospital'),
+}
 
 
 def sizes(base):
