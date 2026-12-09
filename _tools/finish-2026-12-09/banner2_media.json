@@ -1,0 +1,391 @@
+{
+ "medical-clinic": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"med-hero\" data-anim=\"/medico-website/medical-clinic/med-hero.anim.webp\" poster=\"/medico-website/medical-clinic/med-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico footage: reception and the waiting area at iCollab Healthcare, an exam room and an office at Axis Primary Care\" data-astro-cid-mjittxup><source src=\"/medico-website/medical-clinic/med-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/medical-clinic/med-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2026/11/freya/freya-medical-surrey-2-1440.jpg",
+   "/medico-website/img/2026/11/vida/vida-medical-clinic-vancouver-corridor-1440.jpg",
+   "/medico-website/img/2022/11/CPRI-05-1440.jpg",
+   "/medico-website/img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-04-1440.jpg",
+   "/medico-website/img/2024/08/Harvard-Place-Medical-Clinic-04-1440.jpg",
+   "/medico-website/img/2024/08/Harvard-Place-Medical-Clinic-06-1440.jpg",
+   "/medico-website/img/2026/02/Dr-Tony-Lin-03-1440.jpg",
+   "/medico-website/img/2026/02/Cornerstone-Pediatric-03-1440.jpg",
+   "/medico-website/img/2025/06/iCollab-Healthcare-12-1440.jpg",
+   "/medico-website/img/2023/05/pulse-medical-08-1440.jpg",
+   "/medico-website/img/2023/05/pulse-medical-05-1440.jpg",
+   "/medico-website/img/2022/10/restore-sports-medicine-clinic_06-1440.jpg",
+   "/medico-website/img/2023/01/Divine-Pharmacy-Medical-Clinic-06-1440.jpg",
+   "/medico-website/img/2026/11/freya/freya-medical-surrey-9-1440.jpg",
+   "/medico-website/img/2026/11/vida/vida-medical-clinic-vancouver-2-1440.jpg"
+  ]
+ },
+ "dental-clinic": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"den-hero\" data-anim=\"/medico-website/dental-clinic/den-hero.anim.webp\" poster=\"/medico-website/dental-clinic/den-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos: reception and an operatory at Smile Plus Dentistry, an operatory at Chilliwack Dental\" data-astro-cid-mjittxup><source src=\"/medico-website/dental-clinic/den-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/dental-clinic/den-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/sd_4-960.jpg",
+   "/medico-website/img/2021/09/sd_10-960.jpg",
+   "/medico-website/img/2021/09/sd_3-960.jpg",
+   "/medico-website/img/2021/09/sd_7-960.jpg",
+   "/medico-website/img/2021/09/4-480.jpg",
+   "/medico-website/img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.20-683.jpg",
+   "/medico-website/img/2021/09/3-480.jpg",
+   "/medico-website/img/2021/09/sd_11-960.jpg",
+   "/medico-website/img/2021/09/sd_13-960.jpg"
+  ]
+ },
+ "optometry-clinic": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"opt-hero\" data-anim=\"/medico-website/optometry-clinic/opt-hero.anim.webp\" poster=\"/medico-website/optometry-clinic/opt-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico footage: the optical floor at Mt Pleasant Optometry, reception at Origin Optometry, an exam lane at Surrey Ophthalmic Surgeons\" data-astro-cid-mjittxup><source src=\"/medico-website/optometry-clinic/opt-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/optometry-clinic/opt-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2023/02/ClearLight-Eyecare-13-1440.jpg",
+   "/medico-website/img/2022/08/mishe-optometry-02-1440.jpg",
+   "/medico-website/img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-02-1440.jpg",
+   "/medico-website/img/2023/02/ClearLight-Eyecare-12-1440.jpg",
+   "/medico-website/img/2022/11/Opto-mization-0103-1440.jpg",
+   "/medico-website/img/2021/09/Delta-Eye-Clinic_03-1440.jpg",
+   "/medico-website/img/2024/03/Mt-Pleasant-Optometry-14-1-1440.jpg",
+   "/medico-website/img/2024/04/White-Rock-Optometry-13-1440.jpg",
+   "/medico-website/img/2023/11/Integra-Eyecare-Centre-10-1440.jpg",
+   "/medico-website/img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-06-1440.jpg",
+   "/medico-website/img/2023/11/Integra-Eyecare-Centre-02-1440.jpg",
+   "/medico-website/img/2022/11/Opto-mization-0008-1440.jpg",
+   "/medico-website/img/2021/09/Sigma-Eyecare_05-1-1440.jpg",
+   "/medico-website/img/2024/03/Mt-Pleasant-Optometry-01-1440.jpg",
+   "/medico-website/img/2024/04/White-Rock-Optometry-03-1440.jpg"
+  ]
+ },
+ "pharmacy-clinic": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"phm-hero\" data-anim=\"/medico-website/pharmacy-clinic/phm-hero.anim.webp\" poster=\"/medico-website/pharmacy-clinic/phm-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico footage and photo: the shop floor and dispensary counters at Humble Compounding Pharmacy, retail aisles at Meadowcure Pharmacy + Coffee\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clinic/phm-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clinic/phm-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2026/02/Meadowcure-3-1-1440.jpg",
+   "/medico-website/img/2023/05/pulse-medical-07-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2023/01/Divine-Pharmacy-Medical-Clinic-02-1440.jpg",
+   "/medico-website/img/2021/08/babylon_pure_22-1440.jpg",
+   "/medico-website/img/2026/11/goshen/goshen-port-moody-04083-1440.jpg",
+   "/medico-website/img/2026/02/Meadowcure-7-1-1440.jpg",
+   "/medico-website/img/2021/08/babylon_pure_30-1440.jpg",
+   "/medico-website/img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-06-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_01-1-1440.jpg",
+   "/medico-website/img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-03-1440.jpg",
+   "/medico-website/img/2021/08/babylon_pure_25-1440.jpg",
+   "/medico-website/img/2026/11/goshen/goshen-port-moody-04149-1440.jpg"
+  ]
+ },
+ "veterinary-clinic-construction": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"vet-hero\" data-anim=\"/medico-website/veterinary-clinic-construction/vet-hero.anim.webp\" poster=\"/medico-website/veterinary-clinic-construction/vet-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico footage and photo: reception at Coquitlam Animal Hospital and Woodland Veterinary Clinic, surgery at Paws on Fraser Veterinary Hospital\" data-astro-cid-mjittxup><source src=\"/medico-website/veterinary-clinic-construction/vet-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/veterinary-clinic-construction/vet-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2024/10/coquitlam-animal-hospital-23-1440.jpg",
+   "/medico-website/img/2023/02/Marine-and-Fraser-Veterinary-Clinic-14-1440.jpg",
+   "/medico-website/img/2023/08/paws-on-fraser-24-1440.jpg",
+   "/medico-website/img/2026/05/Woodland-veterinary-21-1440.jpg",
+   "/medico-website/img/2023/08/paws-on-fraser-21-1440.jpg",
+   "/medico-website/img/2023/02/Marine-and-Fraser-Veterinary-Clinic-20-1440.jpg"
+  ]
+ },
+ "maintenance": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"mnt-hero\" data-anim=\"/medico-website/maintenance/mnt-hero.anim.webp\" poster=\"/medico-website/maintenance/mnt-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico footage: phase two of Origin Optometry in Nanaimo, framing and rough-in next door to the reception that stays open\" data-astro-cid-mjittxup><source src=\"/medico-website/maintenance/mnt-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/maintenance/mnt-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2022/08/legend-physiotherapy-02-1440.jpg",
+   "/medico-website/img/2023/01/Divine-Pharmacy-Medical-Clinic-03-1440.jpg",
+   "/medico-website/img/2022/08/legend-physiotherapy-06-1440.jpg",
+   "/medico-website/img/2022/10/restore-sports-medicine-clinic_04-1440.jpg",
+   "/medico-website/img/2026/11/freya/freya-medical-surrey-2-1440.jpg",
+   "/medico-website/img/2024/10/coquitlam-animal-hospital-04-1440.jpg",
+   "/medico-website/img/2022/11/CPRI-02-1440.jpg",
+   "/medico-website/img/2024/08/Harvard-Place-Medical-Clinic-01-1440.jpg",
+   "/medico-website/img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-01-1440.jpg"
+  ]
+ },
+ "csa-z8000-standard": {
+  "video": "<video class=\"con-vid zh-v on\" data-anim=\"/medico-website/csa-z8000-standard/z8k-hero.anim.webp\" poster=\"/medico-website/csa-z8000-standard/z8k-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico footage: reception, waiting area, corridor and exam room at Babylon by TELUS Health\" data-astro-cid-mjittxup><source src=\"/medico-website/csa-z8000-standard/z8k-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/csa-z8000-standard/z8k-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2026/11/freya/freya-medical-surrey-1-1440.jpg",
+   "/medico-website/img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-04-1440.jpg",
+   "/medico-website/img/2024/04/White-Rock-Optometry-02-1440.jpg",
+   "/medico-website/img/2026/02/Meadowcure-8-1-1440.jpg",
+   "/medico-website/img/2023/11/Integra-Eyecare-Centre-03-1440.jpg",
+   "/medico-website/img/2026/02/Dr-Tony-Lin-02-1440.jpg",
+   "/medico-website/img/2026/11/vida/vida-medical-clinic-vancouver-5-1440.jpg",
+   "/medico-website/img/2023/02/ClearLight-Eyecare-03-1440.jpg",
+   "/medico-website/img/2024/03/Mt-Pleasant-Optometry-15-1440.jpg",
+   "/medico-website/img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-01-1440.jpg",
+   "/medico-website/img/2025/06/iCollab-Healthcare-09-1-1440.jpg",
+   "/medico-website/img/2026/02/Cornerstone-Pediatric-02-1440.jpg",
+   "/medico-website/img/2026/11/goshen/goshen-port-moody-04053-1440.jpg",
+   "/medico-website/img/2023/01/Divine-Pharmacy-Medical-Clinic-03-1440.jpg",
+   "/medico-website/img/2023/05/pulse-medical-02-1-1440.jpg"
+  ]
+ },
+ "telehealth-equipment-integration": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"th-hero\" data-anim=\"/medico-website/telehealth-equipment-integration/th-hero.anim.webp\" poster=\"/medico-website/telehealth-equipment-integration/th-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico footage: reception, hallway and exam room at Babylon by TELUS Health, Vancouver\" data-astro-cid-mjittxup><source src=\"/medico-website/telehealth-equipment-integration/th-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/telehealth-equipment-integration/th-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/babylon_pure_02-1-1440.jpg",
+   "/medico-website/img/2021/09/Telus-Victoria-17-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_12-1-1440.jpg",
+   "/medico-website/img/2021/10/Telus-Victoria-2-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_20-1-1-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_14-1-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_04-1-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_07-1-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_18-1-1-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_11-1-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Telus-Victoria-14-copy-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_15-1-1440.jpg",
+   "/medico-website/img/2021/09/babylon_pure_06-1-1440.jpg",
+   "/medico-website/img/2026/11/freya/freya-medical-surrey-2-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/projects/coastal-care-compounding-lab": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lab-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-compounding-lab/lab-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-compounding-lab/lab-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico site photos, slow camera moves: a clean room through the pod window, the pod and the mezzanine at the Coastal Care Compounding Lab, Surrey, December 2026\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-compounding-lab/lab-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-compounding-lab/lab-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2026/12/coastal-care-lab/site-02-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-07-1320.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-08-1200.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_01-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_02-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/guides": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"gd-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/guides/gd-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/guides/gd-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico site photos, slow camera moves: a clean room, the outside of the pod and the ductwork at the Coastal Care Compounding Lab, Surrey, December 2026\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/guides/gd-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/guides/gd-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_01-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_02-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01c-840.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-06-960.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-05-1320.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-09-1200.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_11-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/hazardous-compounding": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/hazardous-compounding/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/hazardous-compounding/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: compounding room at Humble Compounding Pharmacy, ductwork at Coastal Care Compounding Lab, modular pod at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/hazardous-compounding/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/hazardous-compounding/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/sterile-compounding": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/sterile-compounding/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/sterile-compounding/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: clean room at Coastal Care Compounding Lab, clean room at Coastal Care Compounding Lab, clean room at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/sterile-compounding/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/sterile-compounding/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-08-1200.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/non-sterile-compounding-lab": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/non-sterile-compounding-lab/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/non-sterile-compounding-lab/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: compounding room at Humble Compounding Pharmacy, compounding room sink at Humble Compounding Pharmacy, lab at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/non-sterile-compounding-lab/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/non-sterile-compounding-lab/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01c-840.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-02-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/certification-commissioning": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/certification-commissioning/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/certification-commissioning/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: ductwork at Coastal Care Compounding Lab, mezzanine at Coastal Care Compounding Lab, clean room at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/certification-commissioning/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/certification-commissioning/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01c-840.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-06-960.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-07-1320.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/compounding-pharmacy-design-build": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/compounding-pharmacy-design-build/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/compounding-pharmacy-design-build/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: compounding lab window at Coastal Care Pharmacy, compounding room at Humble Compounding Pharmacy, clean room at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/compounding-pharmacy-design-build/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/compounding-pharmacy-design-build/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-05-1320.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/hospital-pharmacy": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/hospital-pharmacy/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/hospital-pharmacy/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: mezzanine at Coastal Care Compounding Lab, outside the pod at Coastal Care Compounding Lab, clean room at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/hospital-pharmacy/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/hospital-pharmacy/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/modular-vs-built-in": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/modular-vs-built-in/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/modular-vs-built-in/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: modular pod at Coastal Care Compounding Lab, outside the pod at Coastal Care Compounding Lab, clean room at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/modular-vs-built-in/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/modular-vs-built-in/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-06-960.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-09-1200.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/guides/cleanroom-project-timeline": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/guides/cleanroom-project-timeline/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/guides/cleanroom-project-timeline/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: mezzanine at Coastal Care Compounding Lab, modular pod at Coastal Care Compounding Lab, clean room at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/guides/cleanroom-project-timeline/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/guides/cleanroom-project-timeline/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-07-1320.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/guides/hospital-pharmacy-phasing": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/guides/hospital-pharmacy-phasing/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/guides/hospital-pharmacy-phasing/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: outside the pod at Coastal Care Compounding Lab, ductwork at Coastal Care Compounding Lab, compounding lab window at Coastal Care Pharmacy\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/guides/hospital-pharmacy-phasing/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/guides/hospital-pharmacy-phasing/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-06-960.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/guides/napra-cleanroom-requirements": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/guides/napra-cleanroom-requirements/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/guides/napra-cleanroom-requirements/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: clean room at Coastal Care Compounding Lab, compounding room at Humble Compounding Pharmacy, lab at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/guides/napra-cleanroom-requirements/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/guides/napra-cleanroom-requirements/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/guides/pharmacy-renovation-approval": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/guides/pharmacy-renovation-approval/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/guides/pharmacy-renovation-approval/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: compounding lab window at Coastal Care Pharmacy, outside the pod at Coastal Care Compounding Lab, clean room at Coastal Care Compounding Lab\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/guides/pharmacy-renovation-approval/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/guides/pharmacy-renovation-approval/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-05-1320.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-08-1200.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/guides/usp-797-vs-napra": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/guides/usp-797-vs-napra/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/guides/usp-797-vs-napra/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: clean room at Coastal Care Compounding Lab, lab at Coastal Care Compounding Lab, compounding room at Humble Compounding Pharmacy\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/guides/usp-797-vs-napra/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/guides/usp-797-vs-napra/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-07-1320.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/projects/coastal-care-sterile-suite": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-sterile-suite/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-sterile-suite/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: compounding lab window at Coastal Care Pharmacy, front counter at Coastal Care Pharmacy, dispensary at Coastal Care Pharmacy\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-sterile-suite/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/projects/coastal-care-sterile-suite/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-01c-840.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-02-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-05-1320.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ },
+ "pharmacy-clean-rooms/projects/humble-compounding": {
+  "video": "<video class=\"con-vid zh-v on\" data-k=\"lx-hero\" data-anim=\"/medico-website/pharmacy-clean-rooms/projects/humble-compounding/lx-hero.anim.webp\" poster=\"/medico-website/pharmacy-clean-rooms/projects/humble-compounding/lx-hero.webp\" width=\"720\" height=\"900\" autoplay muted loop playsinline preload=\"auto\" aria-label=\"Real Medico photos, slow camera moves: compounding room at Humble Compounding Pharmacy, compounding room sink at Humble Compounding Pharmacy, dispensary at Humble Compounding Pharmacy\" data-astro-cid-mjittxup><source src=\"/medico-website/pharmacy-clean-rooms/projects/humble-compounding/lx-hero.webm\" type=\"video/webm\"><source src=\"/medico-website/pharmacy-clean-rooms/projects/humble-compounding/lx-hero.mp4\" type=\"video/mp4\"></video>",
+  "photos": [
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_05-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_10-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_03-2-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_08-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02934-HDR-1440.jpg",
+   "/medico-website/img/2026/12/coastal-care-lab/site-06-960.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_09-1-1440.jpg",
+   "/medico-website/img/2021/09/Coastal_care_pharmacy_07-1-1440.jpg",
+   "/medico-website/img/2026/06/AME02887-HDR-1440.jpg",
+   "/medico-website/img/2026/06/AME02855-HDR-1440.jpg"
+  ]
+ }
+}

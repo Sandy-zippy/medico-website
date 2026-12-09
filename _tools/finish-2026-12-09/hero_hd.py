@@ -30,6 +30,10 @@ OVR = {
  'pharmacy-clinic': ('phm-hero', [('img/2026/02/Meadowcure-3', M1, 'Dispensary counter: Meadowcure Pharmacy + Coffee'),
                                   ('img/2026/02/Meadowcure-7', M2, 'Pharmacy counter: Meadowcure Pharmacy + Coffee'),
                                   ('img/2021/09/Coastal_care_pharmacy_10', M3, 'Shelving: Coastal Care Pharmacy')]),
+ # hazardous: the site's bare-ductwork photo read as a mess in a banner; finished rooms instead
+ 'pharmacy-clean-rooms/hazardous-compounding': ('lx-hero', [('img/2026/06/AME02901-HDR', M1, 'Compounding room: Humble Compounding Pharmacy'),
+                                  ('img/2026/06/AME02823-HDR', M2, 'Pharmacy floor: Humble Compounding Pharmacy'),
+                                  ('img/2026/06/AME02828-HDR', M3, 'Dispensary: Humble Compounding Pharmacy')]),
  'veterinary-clinic-construction': ('vet-hero', [('img/2024/10/coquitlam-animal-hospital-03', M1, 'Reception: Coquitlam Animal Hospital'),
                                   ('img/2023/08/paws-on-fraser-10', M2, 'Exam room: Paws on Fraser Veterinary Hospital'),
                                   ('img/2024/10/coquitlam-animal-hospital-20', M3, 'Surgery: Coquitlam Animal Hospital')]),
@@ -38,6 +42,8 @@ OVR = {
 
 # Dental's largest photos are 683 px wide (all that exists): render at that width so the frame isn't 480 px
 FLOOR = {'dental-clinic': 680}
+# Frame-free banners (banner2.py) show the job tag in HTML, so these clips carry no burned-in tag
+NOTAG = os.environ.get('NOTAG') == '1'
 REEL_OK = {'maintenance'}  # Origin phase-two story exists only as reel footage; photos are 800 px
 
 
@@ -76,6 +82,7 @@ def render(page):
         cx, z0, z1, x0, x1, y0, y1 = mv; n = 90; t = f'on/{n - 1}'
         txt = (f"drawtext=fontfile={F}:text='{esc(tag)}':x={round(30 * s)}:y=h-th-{round(34 * s)}:fontsize={round(38 * s)}:"
                f"fontcolor=0x0b1a33:box=1:boxcolor=white@0.95:boxborderw={round(15 * s)}")
+        if NOTAG: txt = 'null'
         vf = (f"crop={cw}:{ch}:{round((w - cw) * cx)}:{round((h - ch) / 2)},scale={ow * 2}:{oh * 2}:flags=lanczos,"
               f"zoompan=z='{z0}+({z1 - z0})*{t}':x='(iw-iw/zoom)*({x0}+({x1 - x0})*{t})':y='(ih-ih/zoom)*({y0}+({y1 - y0})*{t})':d={n}:s={ow}x{oh}:fps=30,"
               f"setsar=1,{txt}")
