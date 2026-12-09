@@ -8,7 +8,7 @@ html body .ft-nav3 ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;ma
 html body .ft-nav3 a{display:inline-block;padding-block:6px;color:var(--fg-2);font:600 .9375rem/1.2 var(--display)}
 html body .ft-nav3 a:hover{color:var(--accent)}
 @media (min-width:900px){html body .ft-offices li:nth-child(n+2){padding-left:var(--s-5,24px)!important;border-left:1px solid rgb(var(--fg-rgb) / .16)!important}}
-@media (max-width:899px){html body .ft-nav.ft-nav3{grid-template-columns:1fr 1fr;row-gap:28px}.ft-nav3>div:first-child{grid-row:span 2}}
+@media (max-width:899px){html body .ft-nav.ft-nav3{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.ft-nav3>div{padding-right:12px}.ft-nav3>div+div{padding-left:12px}}@media (max-width:599px){html body footer .ft-nav.ft-nav3{grid-template-columns:1fr!important}.ft-nav3>div+div{padding-left:0}}
 /* Footer logo: never past the page edges */
 .ft-mark{padding-inline:var(--gutter)!important}
 .ft-mark .ft-logo{max-width:100%!important}
