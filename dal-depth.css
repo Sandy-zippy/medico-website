@@ -51,3 +51,22 @@
 .sb-grid li{position:relative}
 .sb-grid li .sb-ic{display:block;width:56px;height:56px;margin:0 0 16px}
 .sb-grid li .sb-ic+b{position:absolute;right:18px;top:18px;margin:0}
+/* Millwork materials: a swatch on every line */
+.sv-compare li{display:flex;align-items:center;gap:12px}
+.mw-sw{flex:none;order:9;margin-left:auto;width:44px;height:28px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.mw-w1{background:repeating-linear-gradient(90deg,#c99a62 0 5px,#b3824c 5px 7px)}
+.mw-w2{background:linear-gradient(#e9e2d6 0 28%,#8a6238 28% 72%,#e9e2d6 72%)}
+.mw-w3{background:linear-gradient(90deg,#dfe6ef 0 44%,#030d19 44% 56%,#dfe6ef 56%)}
+.mw-w4{background:repeating-linear-gradient(45deg,#7a8797 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,#7a8797 0 2px,#aab4c0 2px 6px)}
+.mw-n1{background:linear-gradient(135deg,#fff,#dfe6ef)}
+.mw-n2{background:radial-gradient(#9fb3c3 1px,transparent 1.5px) 0 0/7px 7px,#f3f1ec}
+.mw-n3{background:linear-gradient(#fff 0 28%,#bfe2fb 28% 72%,#fff 72%)}
+.mw-n4{background:linear-gradient(180deg,#eef2f5,#9fb3c3);height:12px;border-radius:99px}
+/* Compounding Lab: photo beside the questions, tiles on keep reading */
+.lx-faq-ph{margin:22px 0 0;max-width:380px;position:relative}
+.lx-faq-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.lx-faq-ph figcaption{position:absolute;left:12px;bottom:12px;background:rgba(11,31,58,.92);color:#fff;font:600 .8125rem/1 "Inter Tight",Inter,sans-serif;padding:8px 12px;border-radius:99px}
+.lx-more ul li{border:0!important;padding:0!important}
+.lx-more ul{display:grid;gap:10px}
+.lx-more ul a{display:flex;align-items:center;gap:14px;background:#f3f6fa;border-radius:14px;padding:10px 14px 10px 10px}
+.lx-more ul a .sb-ic{flex:none;width:44px;height:44px}
