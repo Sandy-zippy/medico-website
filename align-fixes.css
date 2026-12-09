@@ -33,6 +33,6 @@ html body .cf-form.js[data-st="0"] .cf-back{display:none}
 /* Project pages: room name + caption on each Walk through photo, rooms list under the heading */
 .room .room-cap{position:absolute;left:var(--gutter);bottom:var(--s-6);max-width:min(34rem,calc(100% - 2 * var(--gutter)));pointer-events:none;color:#fff;font:400 1rem/1.4 var(--body,inherit);text-shadow:0 1px 12px rgba(0,0,0,.55);z-index:2}
 .room .room-cap b{display:block;font:600 .75rem/1 var(--display,inherit);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;opacity:.9}
-.room .room-cap::before{content:"";position:absolute;inset:-6rem calc(-1 * var(--gutter)) calc(-1 * var(--s-6));background:linear-gradient(to top,rgba(0,0,0,.55),transparent);z-index:-1}
+.room:has(.room-cap)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);pointer-events:none;z-index:1}
 .rooms-head .rooms-list{margin:0;max-width:32rem;color:var(--fg-3);font-size:1rem;line-height:1.5}
 @media(max-width:767px){.rooms-head{flex-direction:column;align-items:start}.room .room-cap{font-size:.875rem}}
