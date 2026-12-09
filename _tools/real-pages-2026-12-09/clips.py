@@ -21,4 +21,20 @@ CLIPS = {
   'med-pharm': (ROW, [('DUQ0mv5E2JU', 10.9, 1.8, 660, 'Pharmacy beside the clinic: Pulse Medical Clinic'),
                       ('DZjLzMqDp4V', 35.0, 1.2, 250, 'Dispensary: Humble Pharmacy')]),
  },
+ 'dental-clinic': {
+  # No dental footage exists (Instagram, Drive, site checked 9 Dec); Sandy chose slow camera moves on the real photos.
+  # ('img:<file>', (crop x, zoom from, zoom to, pan x from, pan x to, pan y from, pan y to), seconds, None, tag)
+  'den-hero': (HERO, [('img:img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-1-900.jpg', (.62, 1.0, 1.1, .5, .5, .3, .6), 2.6, None, 'Reception: Smile Plus Dentistry'),
+                      ('img:img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-683.jpg', (.5, 1.12, 1.0, .5, .5, .7, .4), 2.6, None, 'Operatory: Smile Plus Dentistry'),
+                      ('img:img/2021/09/sd_6-960.jpg', (.35, 1.0, 1.12, .3, .6, .5, .5), 2.6, None, 'Operatory: Chilliwack Dental')]),
+  'den-recep': (ROW, [('img:img/2021/09/sd_10-960.jpg', (.5, 1.0, 1.12, .2, .6, .5, .5), 4.0, None, 'Reception: Chilliwack Dental')]),
+  'den-wait': (ROW, [('img:img/2021/09/Summit-Dental-800.jpg', (.5, 1.12, 1.0, .7, .3, .5, .5), 4.0, None, 'Waiting room: Chilliwack Dental')]),
+  'den-entry': (ROW, [('img:img/2021/09/West-Air-Dental-800.jpg', (.5, 1.0, 1.12, .4, .6, .4, .6), 4.0, None, 'Entrance: West Airdrie Dental')]),
+  'den-op': (ROW, [('img:img/2021/09/sd_3-960.jpg', (.5, 1.0, 1.12, .6, .3, .5, .5), 4.0, None, 'Operatory: Chilliwack Dental')]),
+  'den-chair': (ROW, [('img:img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.20-683.jpg', (.5, 1.0, 1.06, .5, .5, .92, 1.0), 4.0, None, 'Operatory: Smile Plus Dentistry')]),
+  'den-office': (ROW, [('img:img/2021/09/1-1200.jpg', (.5, 1.0, 1.1, .5, .5, .3, .7), 4.0, None, 'Office: West Airdrie Dental')]),
+  'den-steri': (ROW, [('img:img/2021/09/sd_11-960.jpg', (.5, 1.0, 1.12, .3, .7, .5, .5), 4.0, None, 'Sterilization: Chilliwack Dental')]),
+  'den-hall': (ROW, [('img:img/2021/09/sd_7-960.jpg', (.5, 1.12, 1.0, .3, .5, .5, .5), 4.0, None, 'Corridor to the operatories: Chilliwack Dental')]),
+  'den-staff': (ROW, [('img:img/2021/09/sd_13-960.jpg', (.5, 1.0, 1.12, .7, .4, .5, .5), 4.0, None, 'Staff room: Chilliwack Dental')]),
+ },
 }

@@ -54,6 +54,48 @@ PAGES = {
         'Goshen in Port Moody, iHealth in Chilliwack and Divine in Burnaby share a unit with their Pharmacy. We plan both together: the counter, the dispensary and the flow between them.',
         'med-pharm', RV + 'the Pharmacy at Pulse Medical Clinic and the dispensary at Humble Pharmacy')]),
     ]),
+
+ 'dental-clinic': dict(
+    crumb='Dental Clinics', kick='Dental clinics', h1='Dental clinic construction and design',
+    lede='Operatories, sterilization and the front desk, designed and built by one team. 3 Dental clinics in BC and Alberta.',
+    hero=('den-hero', 'Real Medico photos: reception and an operatory at Smile Plus Dentistry, an operatory at Chilliwack Dental'),
+    wall=['img/2021/09/sd_4', 'img/2021/09/4', 'img/2021/09/3', 'img/2021/09/sd_10', 'img/2021/09/Summit-Dental',
+          'img/2021/09/West-Air-Dental', 'img/2021/09/sd_3', 'img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.20', 'img/2021/09/sd_11',
+          'img/2021/09/sd_7', 'img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21', 'img/2021/09/sd_13', 'img/2021/09/1',
+          'img/2021/09/sd_6', 'img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-1'],
+    h2='What a Dental clinic needs', sub='Open any line for the detail.',
+    arts=[
+     ('Patients arrive', 'Calm from the front door.', [
+       ('Reception', 'Check-in and checkout at one desk.',
+        'A reception desk with room for your front-desk team, built in durable millwork, in view of the door and the waiting room.',
+        'den-recep', 'Real Medico photo: the reception desk at Chilliwack Dental'),
+       ('Waiting room', 'Seats your desk can see.',
+        'Seating laid out in view of the front desk, with room to pass for wheelchairs and strollers.',
+        'den-wait', 'Real Medico photo: the waiting room at Chilliwack Dental'),
+       ('Entrance', 'Your name on the glass.',
+        'Frosted glass with your logo, so the waiting room stays private from the corridor and the street.',
+        'den-entry', 'Real Medico photo: the frosted glass entrance at West Airdrie Dental')]),
+     ('Operatories', 'Built around the chair.', [
+       ('Operatory layout', 'Pick your chairs, then plan the rooms.',
+        'Each operatory is laid out around the chair and delivery unit you choose, with casework, a sink and a monitor where the dentist and assistant need them.',
+        'den-op', 'Real Medico photo: an operatory at Chilliwack Dental'),
+       ('Chair services', 'Water, air and vacuum to every chair.',
+        'We route water, air, vacuum and power to every operatory, planned before the walls go up.',
+        'den-chair', 'Real Medico photo: an operatory at Smile Plus Dentistry'),
+       ('Offices', 'Space for the work behind the chair.',
+        'Offices and desks for treatment planning and paperwork, away from the patient areas.',
+        'den-office', 'Real Medico photo: the office at West Airdrie Dental')]),
+     ('Behind the chairs', 'Sterilization, flow and your team.', [
+       ('Sterilization', 'One clear path for instruments.',
+        'A sterilization room with counters, sinks and storage laid out so instruments move one way, from dirty to clean.',
+        'den-steri', 'Real Medico photo: the sterilization room at Chilliwack Dental'),
+       ('Corridors', 'Short walks between rooms.',
+        'A corridor that links the operatories, sterilization and the front desk, so the team is never far from the next patient.',
+        'den-hall', 'Real Medico photo: the corridor to the operatories at Chilliwack Dental'),
+       ('Staff room', 'A place for your team.',
+        'A staff kitchen with storage, away from patients, so your team has somewhere to take a break.',
+        'den-staff', 'Real Medico photo: the staff room at Chilliwack Dental')]),
+    ]),
 }
 
 

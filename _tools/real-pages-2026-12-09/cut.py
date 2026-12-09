@@ -3,6 +3,7 @@
 # crops sit clear of reel captions and the MEDICO watermark. Every shot carries a white tag naming the job.
 # Usage: python3 cut.py <page> [clip ...]
 import subprocess, sys, os
+from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clips import CLIPS
 R = '/tmp/claude-0/ftg/_footage/raw/'
@@ -17,8 +18,20 @@ for name, (hgt, shots) in CLIPS[page].items():
     parts = []
     for i, (src, ss, du, y, tag) in enumerate(shots):
         out = f'{O}{name}-{i}.mp4'
-        vf = (f"scale=720:1280,crop=720:{hgt}:0:{y},setsar=1,fps=30,drawtext=fontfile={F}:text='{esc(tag)}':x=16:y=h-th-20:"
-              f"fontsize={22 if hgt > 600 else 21}:fontcolor=0x0b1a33:box=1:boxcolor=white@0.94:boxborderw=8")
+        txt = (f"drawtext=fontfile={F}:text='{esc(tag)}':x=16:y=h-th-20:"
+               f"fontsize={22 if hgt > 600 else 21}:fontcolor=0x0b1a33:box=1:boxcolor=white@0.94:boxborderw=8")
+        if src.startswith('img:'):
+            # A real photo with a slow camera move (Sandy 9 Dec: Dental has no footage, "slow camera moves on real photos").
+            # ss = (crop x 0-1, zoom from, zoom to, pan x from, pan x to, pan y from, pan y to); the photo itself is not altered.
+            p = os.path.join(ROOT, src[4:]); w, h = Image.open(p).size; a = 720 / hgt
+            cw, ch = (round(h * a), h) if w / h > a else (w, round(w / a))
+            cx, z0, z1, x0, x1, y0, y1 = ss; n = round(du * 30); t = f'on/{n - 1}'
+            vf = (f"crop={cw}:{ch}:{round((w - cw) * cx)}:{round((h - ch) / 2)},scale={cw * 4}:{ch * 4}:flags=lanczos,"
+                  f"zoompan=z='{z0}+({z1 - z0})*{t}':x='(iw-iw/zoom)*({x0}+({x1 - x0})*{t})':y='(ih-ih/zoom)*({y0}+({y1 - y0})*{t})':d={n}:s=720x{hgt}:fps=30,"
+                  f"setsar=1,{txt}")
+            run(['ffmpeg', '-loglevel', 'error', '-y', '-i', p, '-vf', vf, '-frames:v', str(n), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', out]); parts.append(out)
+            continue
+        vf = f"scale=720:1280,crop=720:{hgt}:0:{y},setsar=1,fps=30,{txt}"
         run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(ss), '-t', str(du), '-i', R + src + '.mp4', '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', out]); parts.append(out)
     open(f'{O}{name}.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
     n = f'{O}{name}'
