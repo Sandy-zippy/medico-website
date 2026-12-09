@@ -24,13 +24,13 @@ for f in ROOT.rglob('*.html'):
     s = re.sub(r'<a href="' + B + r'/pharmacy-clean-rooms/"[^>]*>Pharmacy Clean Rooms</a>(?=<a href="' + B + r'/pharmacy-clean-rooms/projects)', '', s)
     s = re.sub(r'<li[^>]*><a class="sh-top" href="' + B + r'/services/"[^>]*>More Services</a><span class="sh-sub"[^>]*>.*?</span></li>',
                f'<li><a class="sh-top" href="{B}/maintenance/">Maintenance</a></li><li><a class="sh-top" href="{B}/marketing/">Marketing</a></li>', s, flags=re.S)
-    s = re.sub(r'<div class="sh-cta"><a class="btn btn-primary" href="[^"]*">Check My Unit</a> <a class="sheet-phone" href="' + B + r'/contact-us/">Contact Us</a></div>',
-               f'<div class="sh-cta"><a class="btn btn-primary" href="{B}/contact-us/">Contact Us</a></div>', s)
+    s = re.sub(r'(<div class="sh-cta"[^>]*><a class="btn btn-primary" href=")[^"]*("[^>]*>)Check My Unit</a> <a class="sheet-phone"[^>]*>Contact Us</a>(</div>)',
+               lambda m: f'{m.group(1)}{B}/contact-us/{m.group(2)}Contact Us</a>{m.group(3)}', s)
     # breadcrumbs: one name for the hub
     s = re.sub(r'(<a href="' + B + r'/pharmacy-clean-rooms/"[^>]*>)Pharmacy Clean Rooms(</a>\s*<span aria-hidden)', r'\1Labs &amp; Clean Rooms\2', s)
     # Contact Us is a different action from the in-page Check My Unit: keep it visible always
-    if 'id="zs-nav-contact"' not in s:
-        s = s.replace('</head>', '<style id="zs-nav-contact">html.svh-cta-on .nav-btn,html.svh-foot-on .nav-btn{opacity:1!important;visibility:visible!important;pointer-events:auto!important}</style></head>', 1)
+    s = re.sub(r'<style id="zs-nav-contact">.*?</style>', '', s)
+    s = s.replace('</head>', '<style id="zs-nav-contact">html body .nav-cta a.nav-btn{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}</style></head>', 1)
     if s != o:
         f.write_text(s); n += 1
 print('nav updated on', n, 'pages')
