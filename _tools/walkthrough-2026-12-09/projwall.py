@@ -59,5 +59,33 @@ def run():
         print(slug, len(pick), 'projects', len(imgs), 'photos', [p[1] for p in pick][:8])
 
 
+SWAP_JS = """<script id="zs-wallswap">(()=>{const W=document.querySelector('.pfw-plane');if(!W)return;
+const runs=[...W.querySelectorAll('.pfw-run')],orig=runs.map(r=>r.innerHTML),cid=(runs[0].getAttributeNames().find(a=>a.startsWith('data-astro-cid'))||'');
+const its=[...document.querySelectorAll('.pg-it[data-types][data-pv]')].map(e=>({t:e.dataset.types.split(' '),pv:e.dataset.pv.split('|')}));
+const B='/medico-website',OK=__OK__;
+function pick(f){let a=its.filter(i=>i.t.length==1&&i.t[0]==f);if(!a.length)a=its.filter(i=>i.t[0]==f);if(!a.length)a=its.filter(i=>i.t.includes(f));
+const im=[];a.forEach(i=>i.pv.forEach(p=>{const b=p.replace(/-(480|960|1440)\\.avif$/,'');if(!im.includes(b)&&OK.includes(b))im.push(b)}));return im}
+function tile(b){return `<span class="pfw-ph" ${cid}><picture><source type="image/avif" srcset="${B}${b}-480.avif"><img src="${B}${b}-480.avif" alt="" width="480" height="360" loading="eager" decoding="async"></picture></span>`}
+function set(f){W.style.transition='opacity .35s';W.style.opacity='0';setTimeout(()=>{
+if(f=='all'){runs.forEach((r,i)=>r.innerHTML=orig[i])}else{const im=pick(f);if(!im.length){W.style.opacity='1';return}
+runs.forEach((r,c)=>{const seq=[];for(let k=0;k<5;k++)seq.push(im[(im.length>5?(c*3+k*7):(c*5+k))%im.length]);const h=seq.map(tile).join('');r.innerHTML=h+h})}
+W.style.opacity='1'},350)}
+document.addEventListener('click',e=>{const b=e.target.closest('button.chip[data-f]');if(b)set(b.dataset.f)});})();</script>"""
+
+
+def run_all():
+    f = 'portfolio/index.html'
+    s = open(f).read()
+    import re as _re
+    s = _re.sub(r'<script id="zs-wallswap">.*?</script>', '', s, flags=_re.S)
+    import json
+    ok = sorted({re.sub(r'-(480|960|1440)\.avif$', '', p) for pv in re.findall(r'data-pv="([^"]*)"', s) for p in pv.split('|')})
+    ok = [b for b in ok if os.path.exists(f'.{b}-480.avif')]
+    s = s.replace('</body>', SWAP_JS.replace('__OK__', json.dumps(ok)) + '</body>', 1)
+    open(f, 'w').write(s)
+    print('portfolio: wall follows the filter chips')
+
+
 if __name__ == '__main__':
     run()
+    run_all()
