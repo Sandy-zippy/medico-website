@@ -24,7 +24,7 @@ const ROOMS = [
   ['Gowning', -7, -4.5, -3.5, 4.5, 5, 'st', 2], ['Anteroom', -3.5, -4.5, 0, 0, 12.5, 'st', 2], ['Sterile clean room', 0, -4.5, 4, 0, 20, 'st', 3],
   ['Hazardous anteroom', -3.5, 0, 0, 4.5, -7.5, 'hz', 4], ['Hazardous clean room', 0, 0, 4, 4.5, -15, 'hz', 4], ['Non-sterile room', 4, -4.5, 7.5, 4.5, -2.5, 'ns', 1],
 ];
-const KIND = { st: 0x5aa7ef, hz: 0xf0a34a, ns: 0x9b83d6 };
+const KIND = { st: 0x5aa7ef, hz: 0xf0a34a, ns: 0x3f6f9c };
 const WALLS = [
   [-7, -4.5, 0.6, -4.5], [3.2, -4.5, 7.5, -4.5], [-7, 4.5, 0.6, 4.5], [3.2, 4.5, 7.5, 4.5], [-7, -4.5, -7, 3.2], [7.5, -4.5, 7.5, 4.5],
   [-3.5, -4.5, -3.5, -2.8], [-3.5, -1.9, -3.5, 1.9], [-3.5, 2.8, -3.5, 4.5],
@@ -35,13 +35,16 @@ const GLASS = [[0.6, -4.5, 3.2, -4.5], [0.6, 4.5, 3.2, 4.5]]; // view windows in
 // air moves from higher to lower pressure through each door: [x, z, direction x]
 const FLOWS = [[-3.5, -2.35, -1], [0, -2.15, -1], [-3.5, 2.35, 1], [0, 2.15, 1]];
 // camera: hero, then per chapter: [target x, target z, azimuth, polar, distance]
-const CAMS = [[0.25, 0, 30, 42, 36], [0.25, 0, 18, 22, 36], [5.2, 0, 55, 46, 26], [-3, -1, 20, 46, 27], [0.6, -1.6, 22, 46, 29], [1.6, 2.2, 160, 46, 27], [0.25, 0, 24, 36, 34], [0.25, 0, 30, 40, 34]];
+const CAMS = [[1.5, 0.3, 32, 44, 39.5], [0.25, 0, 18, 22, 36], [5.2, 0, 55, 46, 26], [-3, -1, 20, 46, 27], [-0.7, -1.6, 22, 46, 30], [1.6, 2.2, 160, 46, 27], [0.25, 0, 24, 36, 34], [0.25, 0, 30, 40, 34]];
 
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new CanvasTex(c); t.colorSpace = SRGB; t.anisotropy = 8; return t; };
-const pillTex = (txt, dot = '#1a73bb', bg = '#ffffff', fg = '#0b1a33') => { const m = document.createElement('canvas').getContext('2d'); m.font = '700 58px Inter, Arial, sans-serif'; const cw = Math.ceil(m.measureText(txt).width) + 140;
-  return canvasTex(cw, 128, x => { x.fillStyle = bg; x.beginPath(); x.roundRect(4, 10, cw - 8, 108, 54); x.fill(); x.fillStyle = dot; x.beginPath(); x.arc(60, 64, 15, 0, 7); x.fill();
+const pillTex = (txt, dot = '#1a73bb', bg = '#0b1f3a', fg = '#ffffff') => { const m = document.createElement('canvas').getContext('2d'); m.font = '700 58px Inter, Arial, sans-serif'; const cw = Math.ceil(m.measureText(txt).width) + 140;
+  return canvasTex(cw, 128, x => { x.fillStyle = bg; x.beginPath(); x.roundRect(4, 10, cw - 8, 108, 54); x.fill(); x.strokeStyle = 'rgba(124,192,240,0.55)'; x.lineWidth = 3; x.stroke(); x.fillStyle = dot; x.beginPath(); x.arc(60, 64, 15, 0, 7); x.fill();
     x.fillStyle = fg; x.font = '700 58px Inter, Arial, sans-serif'; x.textBaseline = 'middle'; x.fillText(txt, 96, 68); }); };
 const arrowTex = col => canvasTex(256, 128, x => { x.fillStyle = col; for (let i = 0; i < 3; i++) { const o = 20 + i * 72; x.beginPath(); x.moveTo(o, 18); x.lineTo(o + 46, 64); x.lineTo(o, 110); x.lineTo(o + 22, 110); x.lineTo(o + 68, 64); x.lineTo(o + 22, 18); x.closePath(); x.fill(); } });
+
+const glowTex = (c0, c1) => canvasTex(128, 128, x => { const g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
+const tileTex = () => { const t = canvasTex(256, 256, x => { x.fillStyle = '#d3dde6'; x.fillRect(0, 0, 256, 256); x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineWidth = 2; x.strokeRect(1, 1, 254, 254); x.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 60; i++) x.fillRect(rnd(i) * 256, rnd(i + 70) * 256, 3, 3); }); t.wrapS = t.wrapT = 1000; t.repeat.set(12, 7.5); return t; };
 
 export function createBuild(canvas, opts = {}) {
   const r = new Renderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -49,16 +52,16 @@ export function createBuild(canvas, opts = {}) {
   r.outputColorSpace = SRGB; r.toneMapping = ACES; r.toneMappingExposure = 1.0;
   r.shadowMap.enabled = true; r.shadowMap.type = PCFSoft;
   const scene = new Scene();
-  const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.6; pm.dispose();
+  const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.45; pm.dispose();
   const cam = new PerspCam(30, 1, 0.1, 200);
-  scene.add(new HemiLight(0xeef4fb, 0x1b2733, 0.9));
-  const sun = new DirLight(0xffffff, 2.2); sun.position.set(-8, 16, 10); sun.castShadow = true;
+  scene.add(new HemiLight(0xeaf2fb, 0x22364d, 0.55));
+  const sun = new DirLight(0xfff6e8, 3.0); sun.position.set(-9, 15, 11); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 });
-  sun.shadow.bias = -4e-4; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; scene.add(sun);
+  sun.shadow.bias = -4e-4; sun.shadow.normalBias = 0.03; sun.shadow.radius = 5; scene.add(sun);
 
   const mat = (c, o = {}) => new StdMat({ color: c, roughness: 0.7, metalness: 0, ...o });
   const M = {
-    slab: mat(0x1c2a3c), floor: mat(0xeef2f5, { roughness: 0.35 }), panel: mat(0xf8fafc, { roughness: 0.5 }), cap: mat(0x1d3048, { roughness: 0.6 }),
+    slab: mat(0x13233a, { roughness: 0.55 }), floor: new StdMat({ color: 0xffffff, map: tileTex(), roughness: 0.28, metalness: 0.05 }), cove: mat(0x9fb2c4, { roughness: 0.5 }), door: mat(0xe4ebf1, { roughness: 0.4 }), frame: mat(0x1d3048, { roughness: 0.5 }), rim: new StdMat({ color: 0x1a73bb, emissive: 0x1a73bb, emissiveIntensity: 1.6 }), okl: new StdMat({ color: 0x17936a, emissive: 0x17d38f, emissiveIntensity: 1.4 }), screen: new StdMat({ color: 0x0c4379, emissive: 0x3f9ee8, emissiveIntensity: 0.9 }), panel: mat(0xf8fafc, { roughness: 0.5 }), cap: mat(0x1d3048, { roughness: 0.6 }),
     steel: mat(0xd5dce3, { metalness: 0.75, roughness: 0.28 }), top: mat(0xf3f5f7, { metalness: 0.5, roughness: 0.2 }), white: mat(0xffffff, { roughness: 0.45 }),
     glass: new StdMat({ color: 0xa9d3ef, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3, depthWrite: false }),
     sash: new StdMat({ color: 0xbfe2fb, roughness: 0.05, transparent: true, opacity: 0.4, depthWrite: false }),
@@ -82,6 +85,18 @@ export function createBuild(canvas, opts = {}) {
 
   add(box(16.4, 0.3, 10.8, M.slab, 0.25, -0.3, 0, false));
   add(box(14.5, 0.02, 9, M.floor, 0.25, 0, 0, false));
+  // a lit brand-blue edge and a soft ground shadow, so the model sits on the page instead of floating
+  add(box(16.5, 0.035, 10.9, M.rim, 0.25, -0.31, 0, false));
+  { const sh = add(new Mesh(new PlaneGeo(30, 22), new BasicMat({ map: glowTex('rgba(0,0,0,0.6)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false }))); sh.rotation.x = -Math.PI / 2; sh.position.set(0.6, -0.33, 0.6); }
+  // coved wall base on every wall
+  WALLS.forEach(([a, b, c, d]) => add(run(a, b, c, d, 0, 0.17, 0.11, M.cove)));
+  // doors: frame posts, a leaf held open with a vision panel, an interlock light above. [hinge x, z, axis, width, swing]
+  const DOORS = [[-7, 3.2, 'z', 1.3, -1.1], [-3.5, -2.8, 'z', 0.9, 1.15], [-3.5, 1.9, 'z', 0.9, -1.15], [0, -2.6, 'z', 0.9, 1.15], [0, 1.7, 'z', 0.9, -1.15], [4, -0.6, 'z', 1.2, 1.2]];
+  const doors = DOORS.map(([x, z, ax, w, sw]) => { const g = new Group(); g.position.set(x, 0, z);
+    g.add(box(0.16, H, 0.06, M.frame, 0, 0, 0), box(0.16, H, 0.06, M.frame, 0, 0, w), box(0.1, 0.07, 0.1, M.okl, 0, H + 0.05, w / 2, false));
+    const lf = new Group(); lf.rotation.y = sw; lf.add(box(0.05, 2.0, w - 0.06, M.door, 0, 0, w / 2), box(0.06, 0.7, w * 0.42, M.glass, 0, 1.05, w / 2, false), box(0.09, 0.04, 0.16, M.steel, 0, 1.0, w - 0.18, false)); g.add(lf); add(g); return g; });
+  // pools of light on the floor under every HEPA filter and at each hood
+  const pools = [[-1.75, -2.25, 2.6], [1, -1.6, 2.4], [2.6, -3, 2.4], [3.1, -1, 2.2], [-1.75, 2.25, 2.6], [1, 1.6, 2.4], [2.8, 3, 2.4], [-5.25, 0, 4.2], [5.75, 0, 3.6]].map(([x, z, s]) => { const o = add(new Mesh(new PlaneGeo(s, s), new BasicMat({ map: glowTex('rgba(255,255,255,0.55)', 'rgba(255,255,255,0)'), transparent: true, depthWrite: false }))); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.045, z); o.renderOrder = 2; return o; });
   // room floors tinted by kind (planning), brighter when the room is in focus
   const zones = ROOMS.map(([n, x0, z0, x1, z1, pa, k], i) => { const o = add(box(x1 - x0 - 0.1, 0.02, z1 - z0 - 0.1, new StdMat({ color: KIND[k], transparent: true, opacity: 0, depthWrite: false, roughness: 0.6 }), (x0 + x1) / 2, 0.02, (z0 + z1) / 2, false)); o.userData = { i }; return o; });
   // walls, caps, view windows
@@ -106,6 +121,14 @@ export function createBuild(canvas, opts = {}) {
   const hz = add(new Group());
   hz.add(hood(1.8, 0.8, 1.8, 4.0, Math.PI, true), box(0.36, 2.4, 0.36, M.hzduct, 2.35, 2.2, 4.0), box(0.6, 0.2, 0.6, M.hzduct, 2.35, 4.6, 4.0), cart(3.3, 1.2), box(0.5, 0.5, 0.5, M.amber, 0.5, 0, 0.5));
   for (const [x, z] of [[0.15, 3.6], [3.85, 3.6], [-3.35, 3.6], [-0.15, 3.6]]) hz.add(box(0.06, 0.35, 0.6, M.duct, x, 0.15, z, false));
+  const stool = (x, z) => { const g = new Group(); g.position.set(x, 0, z); const s = new Mesh(new CylGeo(0.19, 0.19, 0.06, 20), M.dark); s.position.y = 0.6; s.castShadow = true; const l = new Mesh(new CylGeo(0.03, 0.03, 0.6, 8), M.steel); l.position.y = 0.3; const f = new Mesh(new CylGeo(0.22, 0.22, 0.03, 20), M.steel); f.position.y = 0.015; g.add(s, l, f); return g; };
+  const screen = (x, y, z, ry = 0) => { const g = new Group(); g.position.set(x, y, z); g.rotation.y = ry; g.add(box(0.5, 0.32, 0.03, M.dark, 0, 0.1, 0), box(0.46, 0.27, 0.01, M.screen, 0, 0.125, 0.02, false), box(0.06, 0.1, 0.06, M.dark, 0, 0, 0)); return g; };
+  const stock = (x, y, z, n, dz, m) => { const g = new Group(); for (let i = 0; i < n; i++) { const b = new Mesh(new CylGeo(0.05, 0.05, 0.16, 10), i % 3 === 0 ? M.amber : m); b.position.set(x, y + 0.08, z + i * dz); b.castShadow = true; g.add(b); } return g; };
+  ns.add(stool(6.55, -3.3), stool(5.3, 3.35), screen(4.9, 0.94, -4.15), stock(5.6, 0.94, -4.2, 1, 0, M.white), box(2.6, 0.04, 0.28, M.shelf, 5.75, 1.55, 4.3), stock(4.7, 1.59, 4.3, 1, 0, M.white));
+  for (let i = 0; i < 9; i++) { const b = new Mesh(new CylGeo(0.05, 0.05, 0.16, 10), i % 3 === 0 ? M.amber : i % 3 === 1 ? M.white : M.blue); b.position.set(4.75 + i * 0.25, 1.67, 4.3); b.castShadow = true; ns.add(b); }
+  an.add(box(0.03, 0.3, 0.03, M.steel, -6.2, 0.95, -4.25), box(0.03, 0.03, 0.2, M.steel, -6.2, 1.24, -4.16), box(0.5, 0.6, 0.06, M.white, -5.2, 1.2, -4.42), screen(-1.3, 0.95, -4.15), stool(-1.75, -3.3), box(0.4, 0.55, 0.4, M.bin, -6.6, 0, 3.9), box(0.4, 0.55, 0.4, M.blue, -6.1, 0, 3.9));
+  cr.add(stool(1.6, -3.2), box(0.9, 0.9, 0.55, M.steel, 3.45, 0, -2.6), box(0.95, 0.04, 0.6, M.top, 3.45, 0.9, -2.6), screen(3.45, 0.94, -2.6, -Math.PI / 2));
+  hz.add(stool(1.8, 3.2), box(0.9, 0.9, 0.55, M.steel, 3.45, 0, 2.3), box(0.95, 0.04, 0.6, M.top, 3.45, 0.9, 2.3), box(0.45, 0.6, 0.45, M.amber, -2.9, 0, 3.9), box(0.6, 1.7, 0.5, M.shelf, -0.5, 0, 0.45));
   // glass ceilings with HEPA filters over the clean rooms, so the rooms stay readable
   const CEIL = [[-3.5, -4.5, 4, 0], [-3.5, 0, 4, 4.5]];
   const ceils = CEIL.map(([x0, z0, x1, z1]) => add(box(x1 - x0 - 0.15, 0.03, z1 - z0 - 0.15, M.ceil, (x0 + x1) / 2, H, (z0 + z1) / 2, false)));
@@ -119,7 +142,7 @@ export function createBuild(canvas, opts = {}) {
   // pressure: arrows through each door (high to low), a pressure tag over every room
   const arrows = FLOWS.map(([x, z, dx]) => { const o = add(new Mesh(new PlaneGeo(0.9, 0.45), new BasicMat({ map: arrowTex(dx > 0 ? '#f0a34a' : '#1f6fd1'), transparent: true, opacity: 0, depthWrite: false }))); o.rotation.set(-Math.PI / 2, 0, dx > 0 ? 0 : Math.PI); o.position.set(x, 0.06, z); o.userData = { x, dx }; return o; });
   const signs = ROOMS.map(([n, x0, z0, x1, z1, pa]) => label(pillTex(`${pa > 0 ? '+' : '−'}${Math.abs(pa)} Pa`, '#ffffff', pa > 0 ? '#1f6fd1' : '#d9822b', '#ffffff'), 0.5, (x0 + x1) / 2, H + 0.45, (z0 + z1) / 2 + 0.9));
-  const names = ROOMS.map(([n, x0, z0, x1, z1, pa, k]) => label(pillTex(n, '#' + KIND[k].toString(16).padStart(6, '0')), 0.5, (x0 + x1) / 2, H + 1.05, (z0 + z1) / 2 - 0.4));
+  const names = ROOMS.map(([n, x0, z0, x1, z1, pa, k]) => label(pillTex(n, '#' + KIND[k].toString(16).padStart(6, '0')), 0.5, (x0 + x1) / 2, H + 1.05, (z0 + z1) / 2 - (k === 'ns' ? 2.6 : 0.4)));
   // certification ticks over every room and both hoods
   const ticks = [...ROOMS.map(([n, x0, z0, x1, z1]) => [(x0 + x1) / 2, (z0 + z1) / 2 + 0.6]), [1.6, -3.6], [1.8, 3.6]].map(([x, z], i) => {
     const g = new Group(); g.position.set(x, H + 0.3, z); g.add(box(0.7, 0.08, 0.7, M.green, 0, 0, 0, false));
@@ -157,6 +180,7 @@ export function createBuild(canvas, opts = {}) {
     let tx = CAMS[0][0], tz = CAMS[0][1], az = CAMS[0][2], po = CAMS[0][3], di = CAMS[0][4];
     for (let i = 0; i < 7; i++) { const k = ss(rng(p, PH.ch[i][0] - 0.035, PH.ch[i][0] + 0.03)); tx = lerp(tx, CAMS[i + 1][0], k); tz = lerp(tz, CAMS[i + 1][1], k); az = lerp(az, CAMS[i + 1][2], k); po = lerp(po, CAMS[i + 1][3], k); di = lerp(di, CAMS[i + 1][4], k); }
     az += 5 * Math.sin(p * Math.PI * 2);
+    if (VW >= 768 && VW < 1000) { tx -= 3.4 * FIN; tz -= 2.6 * FIN; }
     look.set(tx, 0.7, tz);
     const A = az * Math.PI / 180, PO = po * Math.PI / 180; D = di * asp * zoom * (VW < 768 ? 1.25 : 1);
     cam.position.set(look.x + Math.sin(PO) * Math.sin(A) * D, look.y + Math.cos(PO) * D, look.z + Math.sin(PO) * Math.cos(A) * D); cam.lookAt(look); if (OV) { const [ox, oy, oz, oa, op, od] = OV, a2 = oa * Math.PI / 180, p2 = op * Math.PI / 180; D = od * 1.15; look.set(ox, oy, oz); cam.position.set(ox + Math.sin(p2) * Math.sin(a2) * od, oy + Math.cos(p2) * od, oz + Math.sin(p2) * Math.cos(a2) * od); cam.lookAt(look); }
@@ -164,20 +188,20 @@ export function createBuild(canvas, opts = {}) {
     const foc = [1, 2, 3, 4].map(i => rng(c[i], 0, 0.15) * (1 - rng(c[i], 0.92, 1)));
     const anyF = Math.max(...foc);
     zones.forEach(o => { const ch = ROOMS[o.userData.i][7], kind = rng(c[0], 0.1, 0.4) * (1 - rng(c[1], 0, 0.2)), f = foc[ch - 1] || 0, pr = rng(c[5], 0.05, 0.3) * (1 - rng(c[6], 0.8, 1));
-      o.material.opacity = Math.max(0.5 * kind, 0.45 * f, 0.2 * FIN, 0.35 * pr); o.visible = o.material.opacity > 0.01; });
+      o.material.opacity = Math.max(0.5 * kind, 0.5 * f, 0.34 * FIN, 0.4 * pr); o.visible = o.material.opacity > 0.01; });
     // walls rise in chapter 0 (and stand finished in the hero)
     walls.forEach((o, i) => { const v = Math.max(FIN, eo(rng(c[0], 0.35 + o.userData.t * 0.4, 0.55 + o.userData.t * 0.4))); o.scale.y = Math.max(v, 1e-4); o.visible = v > 0; caps[i].visible = v > 0.98; });
-    const gl = Math.max(FIN, rng(c[0], 0.85, 1)); glass.forEach(o => { o.visible = gl > 0.5; });
+    const gl = Math.max(FIN, rng(c[0], 0.85, 1)); glass.forEach(o => { o.visible = gl > 0.5; }); doors.forEach(o => { o.visible = gl > 0.5; }); const pl = Math.max(FIN, rng(c[1], 0, 0.3)); pools.forEach(o => { o.material.opacity = pl; o.visible = pl > 0.01; });
     const show = (g, v) => { g.visible = v > 0; g.position.y = (1 - v) * 1.2; };
     show(ns, Math.max(FIN, eo(rng(c[1], 0.1, 0.45)))); show(an, Math.max(FIN, eo(rng(c[2], 0.05, 0.4)))); show(cr, Math.max(FIN, eo(rng(c[3], 0.05, 0.4)))); show(hz, Math.max(FIN, eo(rng(c[4], 0.05, 0.4))));
     M.hepa.emissiveIntensity = 0.9 * Math.max(FIN, rng(c[3], 0.2, 0.5), rng(c[2], 0.3, 0.6) * 0.6, c[4] > 0.25 ? 1 : 0);
     hepas.forEach((o, i) => { o.visible = FIN > 0.5 || (i === 0 ? c[2] > 0.25 : i >= 4 ? c[4] > 0.25 : c[3] > 0.15); });
     M.ceil.opacity = 0.16 * Math.max(FIN, rng(c[2], 0.3, 0.6)); ceils.forEach(o => { o.visible = M.ceil.opacity > 0.01; });
     // room names: always readable, the focused room's name brightest; sized to stay legible at every distance
-    const ls = D / zoom / asp / 23;
+    const ls = D / zoom / asp / 26 * (VW < 768 ? 1.5 : 1);
     names.forEach((o, i) => { const f = foc[ROOMS[i][7] - 1] || 0, base = Math.max(FIN, rng(c[0], 0.2, 0.5) * (1 - rng(c[5], 0, 0.15)));
-      o.material.opacity = Math.max(anyF > 0.3 ? 0.3 * base : base, f); o.visible = false; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
-    signs.forEach((o, i) => { const v = eo(rng(c[5], 0.08 + i * 0.07, 0.25 + i * 0.07)) * (1 - rng(c[6], 0.85, 1)); o.material.opacity = v; o.visible = false; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
+      o.material.opacity = Math.max(base * (1 - rng(anyF, 0.05, 0.3)), f); o.visible = o.material.opacity > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
+    signs.forEach((o, i) => { const v = eo(rng(c[5], 0.08 + i * 0.07, 0.25 + i * 0.07)) * (1 - rng(c[6], 0.85, 1)); o.material.opacity = v; o.visible = v > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
     ticks.forEach(t => { const v = eo(rng(c[6], t.t, t.t + 0.15)); t.o.visible = v > 0; t.o.scale.setScalar(Math.max(v, 1e-4) * Math.max(1, ls)); });
     airFrame(); loop();
   }
