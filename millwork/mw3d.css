@@ -1,0 +1,17 @@
+/* Millwork 3D reception desk (10 Dec): the three steps sit beside one desk that comes apart and goes back together */
+.mw3d-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.mw3d{position:sticky;top:84px;z-index:2;height:46vh;min-height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 100% at 70% 20%,#0c2f55 0%,#030D19 70%);box-shadow:0 24px 60px rgba(3,13,25,.28)}
+.mw3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mw3d-name,.mw3d-tag{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px/1 "Inter Tight",Inter,system-ui,sans-serif;padding:7px 12px;border-radius:99px;pointer-events:none;will-change:transform}
+.mw3d-name{color:#fff;background:rgba(11,31,58,.92);border:1px solid rgba(124,192,240,.5)}
+.mw3d-tag{color:#06223d;background:#7cc0f0;opacity:0;font-weight:700;box-shadow:0 6px 20px rgba(124,192,240,.45)}
+.mw3d-on .mw3d-wrap .sv-steps{grid-template-columns:minmax(0,1fr)}
+.mw3d-on .sv-steps>li{transition:opacity .3s,box-shadow .3s;opacity:.55}
+.mw3d-on .sv-steps>li.on{opacity:1;box-shadow:inset 3px 0 0 #1A73BB}
+@media (prefers-reduced-motion:reduce){.mw3d-on .sv-steps>li{opacity:1}}
+@media (max-width:520px){.mw3d-name,.mw3d-tag{font-size:11px;padding:6px 9px}}
+@media (min-width:900px){
+  .mw3d-wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+  .mw3d{order:2;top:110px;height:min(72vh,640px)}
+  .mw3d-on .sv-steps>li{min-height:44vh}
+}

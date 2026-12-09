@@ -73,7 +73,7 @@ function build(stage) {
     raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now; let moving = false;
     for (let i = 0; i < 7; i++) { const t = i === want ? 1 : 0, d = (t - f[i]) * Math.min(1, dt * 5); if (Math.abs(t - f[i]) > 0.002) { f[i] += d; moving = true; } else f[i] = t; }
     const narrow = W / Hh < 1; const C = CAMS[want]; for (let i = 0; i < 6; i++) { const d = (C[i] - camNow[i]) * Math.min(1, dt * 3.2); if (Math.abs(C[i] - camNow[i]) > 0.002) { camNow[i] += d; moving = true; } }
-    const [tx, ty, tz, az, po, di] = camNow, D = di * (narrow ? 1.25 : 1), sway = Math.sin(now / 2600) * 0.03;
+    const [tx, ty, tz, az, po, di] = camNow, D = di * (narrow ? 1.1 : 1), sway = Math.sin(now / 2600) * 0.03;
     camera.position.set(tx + D * Math.sin(po) * Math.sin(az + sway), ty + D * Math.cos(po), tz + D * Math.sin(po) * Math.cos(az + sway)); camera.lookAt(tx, ty, tz);
     // 1 wall to the structure: the acoustic wall rises past the ceiling line to the deck, its insulation glowing
     const a1 = f[1]; M.struct.opacity = 0.9 * a1; up[2].material.opacity = a1; up.forEach((o) => { o.scale.y = Math.max(a1, 1e-3); o.visible = a1 > 0.01; }); deck.visible = a1 > 0.01; M.batt.emissiveIntensity = 0.1 + 1.3 * a1; up[2].material.emissiveIntensity = 0.1 + 1.3 * a1;
