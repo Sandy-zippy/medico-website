@@ -135,6 +135,45 @@ PAGES = {
         'Rooms for testing equipment and for consults, with desks and monitors where the doctor needs them.',
         'opt-pretest', RV + 'an exam room at Mt Pleasant Optometry and a consult room at Surrey Ophthalmic Surgeons')]),
     ]),
+ 'pharmacy-clinic': dict(
+    crumb='Pharmacies', kick='Pharmacies', h1='Pharmacy construction and design',
+    lede='The dispensary, the retail floor and the counter between them, designed and built by one team. 9 Pharmacies across BC.',
+    hero=('phm-hero', 'Real Medico footage and photo: the shop floor and dispensary counters at Humble Compounding Pharmacy, retail aisles at Meadowcure Pharmacy + Coffee'),
+    wall=['img/2026/02/Meadowcure-3-1', 'img/2021/08/babylon_pure_22', 'img/2021/09/Coastal_care_pharmacy_01-1',
+          'img/2023/01/Divine-Pharmacy-Medical-Clinic-03', 'img/2026/11/goshen/goshen-port-moody-04083', 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-03',
+          'img/2023/05/pulse-medical-07', 'img/2026/02/Meadowcure-7-1', 'img/2021/08/babylon_pure_25',
+          'img/2021/09/Coastal_care_pharmacy_10-1', 'img/2021/08/babylon_pure_30', 'img/2026/02/Meadowcure-5-1',
+          'img/2023/01/Divine-Pharmacy-Medical-Clinic-02', 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-06', 'img/2026/11/goshen/goshen-port-moody-04149'],
+    h2='What a Pharmacy needs', sub='Open any line for the detail.',
+    arts=[
+     ('Patients arrive', 'Clear from the door.', [
+       ('Shop floor', 'The counter in view from the door.',
+        'An open floor with the Pharmacy counter in view from the entrance, so patients know where to go.',
+        'phm-floor', RV + 'the shop floor at Humble Compounding Pharmacy'),
+       ('Seating', 'Somewhere to sit while they wait.',
+        'Seats near the counter for patients waiting on a prescription.',
+        'phm-seat', 'Real Medico photo: seating at Meadowcure Pharmacy + Coffee'),
+       ('Coffee bar', 'A Pharmacy with a café inside.',
+        'At Meadowcure we built a coffee bar into the Pharmacy, with its own counter and display case.',
+        'phm-coffee', RV + 'the coffee bar at Meadowcure Pharmacy + Coffee')]),
+     ('The dispensary', 'Built around your workflow.', [
+       ('Prescription drop-off', 'One clear place to start.',
+        'A marked drop-off point, so patients hand over prescriptions in one place.',
+        'phm-drop', RV + 'the prescription drop-off at Humble Compounding Pharmacy'),
+       ('Dispensary', 'Room to fill and check.',
+        'Counters, shelving and workstations behind the counter, laid out for filling and checking prescriptions.',
+        'phm-disp', 'Real Medico photo: the dispensary at Goshen Pharmacy & Medical Clinic'),
+       ('Dispensary millwork', 'Shelving built to fit.',
+        'Built-in shelving, drawers and counters made for the dispensary.',
+        'phm-mill', 'Real Medico photo: dispensary millwork at iHealth Pharmacy & Clinic, Chilliwack')]),
+     ('Retail and the clinic', 'More than a counter.', [
+       ('Retail aisles', 'Shelving patients can shop.',
+        'Retail aisles set out in view of the counter.',
+        'phm-retail', 'Real Medico photo: retail aisles at Coastal Care Pharmacy'),
+       ('Pharmacy and clinic', 'Two businesses, one build.',
+        'A Pharmacy beside a Medical clinic, designed and built together.',
+        'phm-clinic', 'Real Medico photo: the Pharmacy counter at Divine Pharmacy and Medical Clinic, Burnaby')]),
+    ]),
 }
 
 
