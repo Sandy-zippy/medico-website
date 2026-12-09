@@ -80,8 +80,11 @@ export function createBuild(canvas, opts = {}) {
   const hood = (w, d, x, z, ry, hzd) => { const g = new Group(); g.position.set(x, 0, z); g.rotation.y = ry;
     g.add(box(w, 0.86, d, M.steel), box(w, 0.04, d, M.top, 0, 0.86, 0), box(0.06, 0.9, d, M.white, -w / 2 + 0.03, 0.9, 0), box(0.06, 0.9, d, M.white, w / 2 - 0.03, 0.9, 0),
       box(w, 0.06, d, M.lit, 0, 1.74, 0), box(w, 0.42, d, hzd ? M.amber : M.white, 0, 1.8, 0), box(w * 0.9, 0.04, 0.02, M.dark, 0, 1.05, d / 2 - 0.02));
-    const sh = box(w - 0.1, 0.68, 0.02, M.sash, 0, 1.06, d / 2 - 0.05, false); sh.rotation.x = -0.12; g.add(sh); return g; };
-  const cart = (x, z) => { const g = new Group(); g.position.set(x, 0, z); for (const y of [0.15, 0.5, 0.85]) g.add(box(0.7, 0.03, 0.45, M.steel, 0, y, 0)); for (const [a, b] of [[-0.33, -0.2], [0.33, -0.2], [-0.33, 0.2], [0.33, 0.2]]) g.add(box(0.03, 0.88, 0.03, M.steel, a, 0, b)); return g; };
+    const sh = box(w - 0.1, 0.68, 0.02, M.sash, 0, 1.06, d / 2 - 0.05, false); sh.rotation.x = -0.12; g.add(sh);
+    g.add(box(w, 0.1, 0.02, M.dark, 0, 1.86, d / 2 + 0.005, false), box(0.05, 0.05, 0.02, M.green, w / 2 - 0.15, 1.885, d / 2 + 0.012, false), box(0.18, 0.06, 0.02, M.lit, -w / 2 + 0.22, 1.88, d / 2 + 0.012, false), box(0.012, 0.8, 0.012, M.dark, 0, 0.04, d / 2 + 0.003, false), box(0.02, 0.2, 0.03, M.top, -0.07, 0.45, d / 2 + 0.01, false), box(0.02, 0.2, 0.03, M.top, 0.07, 0.45, d / 2 + 0.01, false), box(w, 0.08, 0.02, M.dark, 0, 0, d / 2 + 0.002, false),
+      box(w * 0.8, 0.02, 0.02, M.steel, 0, 1.62, -d / 4, false), box(0.14, 0.24, 0.03, M.sash, w * 0.22, 1.36, -d / 4, false), box(0.11, 0.2, 0.03, M.sash, -w * 0.2, 1.4, -d / 4, false), box(0.3, 0.015, 0.2, M.garb, 0, 0.9, 0.1, false));
+    [-0.3, -0.12, 0.1, 0.3].forEach((k, i) => g.add(box(0.06, 0.1 + (i % 2) * 0.05, 0.06, hzd ? M.amber : i % 2 ? M.blue : M.white, k * w, 0.9, -0.05, false))); return g; };
+  const cart = (x, z) => { const g = new Group(); g.position.set(x, 0, z); for (const y of [0.15, 0.5, 0.85]) g.add(box(0.7, 0.03, 0.45, M.steel, 0, y, 0)); for (const [a, b] of [[-0.33, -0.2], [0.33, -0.2], [-0.33, 0.2], [0.33, 0.2]]) g.add(box(0.03, 0.88, 0.03, M.steel, a, 0, b)); g.add(box(0.5, 0.14, 0.32, M.garb, 0, 0.18, 0, false), box(0.26, 0.12, 0.3, M.white, -0.17, 0.53, 0, false), box(0.22, 0.1, 0.24, M.blue, 0.18, 0.53, 0, false), box(0.66, 0.025, 0.025, M.steel, 0, 0.95, -0.22, false)); return g; };
 
   add(box(16.4, 0.3, 10.8, M.slab, 0.25, -0.3, 0, false));
   add(box(14.5, 0.02, 9, M.floor, 0.25, 0, 0, false));
@@ -94,7 +97,8 @@ export function createBuild(canvas, opts = {}) {
   const DOORS = [[-7, 3.2, 'z', 1.3, -1.1], [-3.5, -2.8, 'z', 0.9, 1.15], [-3.5, 1.9, 'z', 0.9, -1.15], [0, -2.6, 'z', 0.9, 1.15], [0, 1.7, 'z', 0.9, -1.15], [4, -0.6, 'z', 1.2, 1.2]];
   const doors = DOORS.map(([x, z, ax, w, sw]) => { const g = new Group(); g.position.set(x, 0, z);
     g.add(box(0.16, H, 0.06, M.frame, 0, 0, 0), box(0.16, H, 0.06, M.frame, 0, 0, w), box(0.1, 0.07, 0.1, M.okl, 0, H + 0.05, w / 2, false));
-    const lf = new Group(); lf.rotation.y = sw; lf.add(box(0.05, 2.0, w - 0.06, M.door, 0, 0, w / 2), box(0.06, 0.7, w * 0.42, M.glass, 0, 1.05, w / 2, false), box(0.09, 0.04, 0.16, M.steel, 0, 1.0, w - 0.18, false)); g.add(lf); add(g); return g; });
+    const lf = new Group(); lf.rotation.y = sw; lf.add(box(0.05, 2.0, w - 0.06, M.door, 0, 0, w / 2), box(0.06, 0.7, w * 0.42, M.glass, 0, 1.05, w / 2, false), box(0.09, 0.04, 0.16, M.steel, 0, 1.0, w - 0.18, false), box(0.06, 0.24, w - 0.12, M.steel, 0, 0.04, w / 2, false), box(0.06, 0.3, 0.12, M.steel, 0, 1.1, w - 0.2, false)); g.add(lf);
+    g.add(box(0.2, 0.16, 0.16, M.white, 0, 1.3, -0.28, false), box(0.22, 0.07, 0.1, M.blue, 0, 1.36, -0.28, false)); add(g); return g; });
   // pools of light on the floor under every HEPA filter and at each hood
   const pools = [[-1.75, -2.25, 2.6], [1, -1.6, 2.4], [2.6, -3, 2.4], [3.1, -1, 2.2], [-1.75, 2.25, 2.6], [1, 1.6, 2.4], [2.8, 3, 2.4], [-5.25, 0, 4.2], [5.75, 0, 3.6]].map(([x, z, s]) => { const o = add(new Mesh(new PlaneGeo(s, s), new BasicMat({ map: glowTex('rgba(255,222,160,0.85)', 'rgba(255,222,160,0)'), transparent: true, depthWrite: false }))); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.045, z); o.renderOrder = 2; return o; });
   // room floors tinted by kind (planning), brighter when the room is in focus
@@ -129,6 +133,16 @@ export function createBuild(canvas, opts = {}) {
   an.add(box(0.03, 0.3, 0.03, M.steel, -6.2, 0.95, -4.25), box(0.03, 0.03, 0.2, M.steel, -6.2, 1.24, -4.16), box(0.5, 0.6, 0.06, M.white, -5.2, 1.2, -4.42), screen(-1.3, 0.95, -4.15), stool(-1.75, -3.3), box(0.4, 0.55, 0.4, M.bin, -6.6, 0, 3.9), box(0.4, 0.55, 0.4, M.blue, -6.1, 0, 3.9));
   cr.add(stool(1.6, -3.2), box(0.9, 0.9, 0.55, M.steel, 3.45, 0, -2.6), box(0.95, 0.04, 0.6, M.top, 3.45, 0.9, -2.6), screen(3.45, 0.94, -2.6, -Math.PI / 2));
   hz.add(stool(1.8, 3.2), box(0.9, 0.9, 0.55, M.steel, 3.45, 0, 2.3), box(0.95, 0.04, 0.6, M.top, 3.45, 0.9, 2.3), box(0.45, 0.6, 0.45, M.amber, -2.9, 0, 3.9), box(0.6, 1.7, 0.5, M.shelf, -0.5, 0, 0.45));
+  // detail pass: cabinet fronts and pulls, scale shield, fridge, gown rail, dispensers, pass-through doors, eyewash, waste
+  for (const x of [4.6, 5.3]) ns.add(box(0.012, 0.8, 0.012, M.dark, x, 0.05, -3.695, false), box(0.02, 0.16, 0.025, M.steel, x + 0.1, 0.55, -3.69, false));
+  for (const x of [4.9, 5.75, 6.6]) ns.add(box(0.012, 0.8, 0.012, M.dark, x, 0.05, 3.695, false), box(0.02, 0.16, 0.025, M.steel, x - 0.1, 0.55, 3.69, false));
+  ns.add(box(0.26, 0.26, 0.26, M.sash, 5.1, 1.04, 4.05, false), box(0.012, 1.75, 0.012, M.dark, 6.695, 0.02, 1.4, false), box(0.025, 0.4, 0.03, M.steel, 6.685, 0.8, 1.34, false), box(0.025, 0.4, 0.03, M.steel, 6.685, 0.8, 1.46, false), box(0.012, 0.07, 0.2, M.lit, 6.695, 1.6, 1.2, false), box(0.34, 0.22, 0.3, M.bin, 4.55, 0.94, -4.05, false), box(0.4, 0.5, 0.4, M.bin, 4.4, 0, 3.0));
+  an.add(box(0.04, 0.04, 1.5, M.steel, -6.88, 1.72, 0.9, false)); for (const z of [0.35, 0.9, 1.45]) an.add(box(0.07, 0.75, 0.34, M.garb, -6.86, 0.95, z, false));
+  an.add(box(0.25, 0.12, 0.1, M.blue, -6.65, 1.3, -4.4, false), box(0.25, 0.12, 0.1, M.blue, -6.65, 1.5, -4.4, false), box(0.7, 0.6, 0.03, M.sash, -6.2, 1.25, -4.42, false), box(0.4, 0.2, 0.9, M.garb, -5.0, 0.05, 1.2, false),
+    box(0.02, 0.45, 0.5, M.sash, 0.26, 1.0, -0.9, false), box(0.02, 0.45, 0.5, M.sash, -0.26, 1.0, -0.9, false), box(0.05, 0.05, 0.05, M.green, 0.27, 1.52, -0.7, false), box(0.3, 0.16, 0.3, M.blue, -1.5, 0.95, -4.0, false), box(0.3, 0.16, 0.3, M.bin, -2.1, 0.95, -4.0, false));
+  cr.add(box(0.3, 0.14, 0.3, M.blue, 3.45, 0.94, -2.85, false), box(0.012, 0.8, 0.5, M.dark, 3.0, 0.05, -2.6, false), box(0.5, 0.04, 0.5, M.dark, 3.6, 0.5, -3.9, false));
+  hz.add(box(0.04, 0.95, 0.04, M.steel, 0.35, 0, 1.2), box(0.28, 0.05, 0.28, M.amber, 0.35, 0.95, 1.2, false), box(0.22, 0.34, 0.22, M.red, 3.75, 0, 3.2), box(0.3, 0.14, 0.3, M.amber, 3.45, 0.94, 2.1, false), box(0.012, 0.8, 0.5, M.dark, 3.0, 0.05, 2.3, false), box(0.5, 0.04, 0.5, M.dark, 0.5, 0.5, 0.5, false));
+  for (const y of [0.45, 0.9, 1.35]) hz.add(box(0.5, 0.2, 0.4, y === 0.9 ? M.bin : M.amber, -0.5, y, 0.45, false));
   // glass ceilings with HEPA filters over the clean rooms, so the rooms stay readable
   const CEIL = [[-3.5, -4.5, 4, 0], [-3.5, 0, 4, 4.5]];
   const ceils = CEIL.map(([x0, z0, x1, z1]) => add(box(x1 - x0 - 0.15, 0.03, z1 - z0 - 0.15, M.ceil, (x0 + x1) / 2, H, (z0 + z1) / 2, false)));
