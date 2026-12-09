@@ -87,4 +87,28 @@ CLIPS = {
   'vet-surg': (ROW, [('img:img/2024/10/coquitlam-animal-hospital-20-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Surgery: Coquitlam Animal Hospital')]),
   'vet-kennel': (ROW, [('img:img/2024/10/coquitlam-animal-hospital-26-1440.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Kennels: Coquitlam Animal Hospital')]),
  },
+ 'maintenance': {
+  # Origin Optometry phase two (DeSikLMvIzO: framing 19.8-22.4, rough-in 24.3-26.0, phase one reception 36.0-37.7;
+  # Dfsn81AycQV framing 30.75-33.0 with a card above y 330 and subtitles from y 890).
+  'mnt-hero': (HERO, [('DeSikLMvIzO', 19.9, 1.8, 200, 'Phase two framing: Origin Optometry'),
+                      ('DeSikLMvIzO', 24.4, 1.5, 200, 'Phase two rough-in: Origin Optometry'),
+                      ('DeSikLMvIzO', 36.05, 1.6, 200, 'Reception, open through phase two: Origin Optometry')]),
+  'mnt-phase': (ROW, [('Dfsn81AycQV', 30.8, 2.0, 370, 'Phase two: Origin Optometry')]),
+  'mnt-rooms': (ROW, [('img:img/2021/09/Axis_care_clinic_10-1440.jpg', (.5, 1.0, 1.1, .4, .6, .5, .5), 2.6, None, 'Exam room: Axis Primary Care')]),
+  'mnt-fix': (ROW, [('img:img/2022/08/legend-physiotherapy-04-1440.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Treatment room: Legend Physiotherapy and Wellness')]),
+  'mnt-reno': (ROW, [('img:img/2023/11/Integra-Eyecare-Centre-31-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Exam room millwork: Integra Eyecare Centre')]),
+  'mnt-trades': (ROW, [('img:img/2024/04/White-Rock-Optometry-02-1440.jpg', (.5, 1.0, 1.1, .3, .6, .5, .5), 2.6, None, 'Reception: White Rock Optometry')]),
+ },
+ 'pharmacy-clean-rooms/projects/coastal-care-compounding-lab': {
+  # No footage of the lab exists (Instagram checked 9 Dec): slow camera moves on the site photos, as on Dental.
+  'lab-hero': (HERO, [('img:img/2026/12/coastal-care-lab/site-01-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Clean room: Coastal Care Compounding Lab'),
+                      ('img:img/2026/12/coastal-care-lab/site-05-1320.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'The pod: Coastal Care Compounding Lab'),
+                      ('img:img/2026/12/coastal-care-lab/site-09-1200.jpg', (.5, 1.0, 1.1, .5, .5, .3, .5), 2.6, None, 'Mezzanine: Coastal Care Compounding Lab')]),
+ },
+ 'pharmacy-clean-rooms/guides': {
+  # Real site photos of the Coastal Care lab (no clean room footage exists), none of them used in the lab page's banner.
+  'gd-hero': (HERO, [('img:img/2026/12/coastal-care-lab/site-02-1440.jpg', (.5, 1.0, 1.1, .5, .5, .5, .4), 2.6, None, 'Clean room: Coastal Care Compounding Lab'),
+                     ('img:img/2026/12/coastal-care-lab/site-07-1320.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Outside the pod: Coastal Care Compounding Lab'),
+                     ('img:img/2026/12/coastal-care-lab/site-08-1200.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Ductwork: Coastal Care Compounding Lab')]),
+ },
 }

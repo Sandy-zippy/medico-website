@@ -235,8 +235,8 @@ html body .phead.svh .svh-facts{animation:svh-rise .9s .34s cubic-bezier(.2,.7,.
 @media (prefers-reduced-motion:reduce){.pc-wall{stroke-dashoffset:0;transition:none}.pc-door,.pc-duct,.pc-lbl,.pc-pin{opacity:1;transform:none;transition:none}}
 
 /* ---------- Fixed-price contract band */
-.ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
-.ct h2,.ct-band h2{font:650 clamp(2rem,3.6vw,3.2rem)/1.02 var(--display);letter-spacing:-.035em;color:#fff;margin:12px 0 0;max-width:16ch;text-wrap:balance}
+.ct:not([data-ct]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ct:not([data-ct]) h2,.ct-band h2{font:650 clamp(2rem,3.6vw,3.2rem)/1.02 var(--display);letter-spacing:-.035em;color:#fff;margin:12px 0 0;max-width:16ch;text-wrap:balance}
 .ct-facts{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;gap:0}
 .ct-facts li{display:grid;grid-template-columns:minmax(120px,.4fr) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14);align-items:baseline}
 .ct-facts b{color:#fff;font-size:1.15rem;font-weight:650}
@@ -254,7 +254,7 @@ html body .phead.svh .svh-facts{animation:svh-rise .9s .34s cubic-bezier(.2,.7,.
 .ct-sign span{border-top:1.5px solid #0b1626;padding-top:6px;font-size:.75rem;color:#5b6675}
 .ct-stamp{position:absolute;right:22px;top:46%;font:500 .95rem/1 Michroma,var(--display);letter-spacing:.06em;text-transform:uppercase;color:#1a73bb;border:3px solid #1a73bb;border-radius:10px;padding:12px 14px;transform:rotate(-14deg) scale(1.8);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1) .9s,opacity .2s .9s}
 .ct-doc.in .ct-stamp{transform:rotate(-14deg) scale(1);opacity:.92}
-@media (max-width:959px){.ct{grid-template-columns:minmax(0,1fr)}.ct-paper{width:min(78%,320px)}.ct-band .ct-facts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:959px){.ct:not([data-ct]){grid-template-columns:minmax(0,1fr)}.ct-paper{width:min(78%,320px)}.ct-band .ct-facts{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ct-paper,.ct-stamp{transition:none;opacity:1}}
 
 /* tiles: photo + title only */
