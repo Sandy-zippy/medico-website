@@ -62,6 +62,17 @@ REEL = {
  'vet-front': ('img/2024/10/coquitlam-animal-hospital-03', 'Front desk: Coquitlam Animal Hospital'),
  'vet-exam': ('img/2023/08/paws-on-fraser-10', 'Exam room: Paws on Fraser Veterinary Hospital'),
  'vet-lab': ('img/2023/08/paws-on-fraser-24', 'Treatment and lab: Paws on Fraser Veterinary Hospital'),
+ 'z8k-sinks': ('img/2023/05/pulse-medical-10', 'Clinical sink and counter: Pulse Medical Clinic'),
+ 'con-mill': ('img/2023/05/pulse-medical-11', 'Exam room cabinets: Pulse Medical Clinic'),
+ 'z8k-wait': ('img/2021/09/Axis_care_clinic_03-1', 'Waiting area in view of the desk: Axis Primary Care'),
+ 'z8k-priv': ('img/2025/06/iCollab-Healthcare-15', 'Frosted glass, doors that close: iCollab Healthcare'),
+ 'z8k-air': ('img/2026/12/coastal-care-lab/site-08', 'Ductwork going in: Coastal Care Compounding Lab'),
+ 'z8k-pipe': ('maintenance/mnt-phase-two', 'Electrical rough-in: Origin Optometry phase two'),
+ 'z8k-reno': ('maintenance/mnt-origin-reception', 'Reception, open through phase two: Origin Optometry'),
+ 'z8k-plan': ('img/2021/09/Downloads', 'Construction drawing: exam rooms and clearances'),
+ 'z8k-comm': ('img/2021/08/Axis_care_clinic_04-1', 'Reception at handover: Axis Primary Care'),
+ 'z8k-om': ('img/2025/06/iCollab-Healthcare-10', 'Reception at handover: iCollab Healthcare'),
+ 'z8k-final': ('img/2021/09/Axis_care_clinic_10', 'Finished exam room: Axis Primary Care'),
 }
 
 
@@ -136,18 +147,19 @@ def page(f):
         if base in used and not key.startswith('lx-r'):
             print('  repeat photo', f, key, base)
         used.add(base); n += 1
-        return still(key, on, base, alt, tag)
-    s2 = re.sub(r'<video class="con-vid (rc-v(?: on)?)" data-k="([^"]+)"[^>]*?aria-label="([^"]*)"[^>]*>.*?</video>', rep, s, flags=re.S)
+        out = still(key, on, base, alt, tag)
+        return out.replace('class="rc-v ', 'class="z8k-v ', 1) if cls.startswith('z8k') else out
+    s2 = re.sub(r'<video class="con-vid ((?:rc|z8k)-v(?: on)?)" data-k="([^"]+)"[^>]*?aria-label="([^"]*)"[^>]*>.*?</video>', rep, s, flags=re.S)
     if n:
         s2 = re.sub(r'<style id="zs-rowphoto">.*?</style>', '', s2)
         s2 = s2.replace('</head>', CSS + '</head>', 1)
         open(f, 'w').write(s2)
-    left = len(re.findall(r'<video class="con-vid rc-v', s2))
+    left = len(re.findall(r'<video class="con-vid (?:rc|z8k)-v', s2))
     print(f'{f}: {n} stills, {left} clips left')
 
 
 if __name__ == '__main__':
     pages = sys.argv[1:] or sorted(p for p in glob.glob('**/index.html', recursive=True) if '_tools' not in p and 'marketing' not in p and not p.startswith('construction/'))
     for p in pages:
-        if '<video class="con-vid rc-v' in open(p).read():
+        if re.search(r'<video class="con-vid (?:rc|z8k)-v', open(p).read()):
             page(p)
