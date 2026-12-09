@@ -21,7 +21,7 @@ PAGES = {
  'medical-clinic': dict(
     crumb='Medical Clinics', kick='Medical clinics', h1='Medical clinic construction and design',
     lede='Reception, exam rooms and the Pharmacy next door, designed and built by one team. 21 Medical clinics across BC.',
-    hero=('med-hero', RV + 'reception at Goshen Pharmacy & Medical Clinic, a consult room at iCollab Healthcare, an exam room at Axis Primary Care'),
+    hero=('med-hero', RV + 'reception and the waiting area at iCollab Healthcare, an exam room and an office at Axis Primary Care'),
     wall=['img/2026/11/freya/freya-medical-surrey-2', 'img/2024/08/Harvard-Place-Medical-Clinic-06', 'img/2023/05/pulse-medical-05',
           'img/2026/11/vida/vida-medical-clinic-vancouver-corridor', 'img/2026/02/Dr-Tony-Lin-03', 'img/2022/10/restore-sports-medicine-clinic_06',
           'img/2022/11/CPRI-05', 'img/2026/02/Cornerstone-Pediatric-03', 'img/2023/01/Divine-Pharmacy-Medical-Clinic-06',
@@ -174,7 +174,77 @@ PAGES = {
         'A Pharmacy beside a Medical clinic, designed and built together.',
         'phm-clinic', 'Real Medico photo: the Pharmacy counter at Divine Pharmacy and Medical Clinic, Burnaby')]),
     ]),
+ 'veterinary-clinic-construction': dict(
+    crumb='Veterinary Clinics', kick='Veterinary clinics', h1='Veterinary clinic construction and design',
+    lede='Exam rooms, treatment, surgery and kennels, designed and built by one team. 5 Veterinary clinics in BC.',
+    hero=('vet-hero', 'Real Medico footage and photo: reception at Coquitlam Animal Hospital and Woodland Veterinary Clinic, surgery at Paws on Fraser Veterinary Hospital'),
+    wall=['img/2026/05/Woodland-veterinary-03', 'img/2026/05/Woodland-veterinary-21', 'img/2023/08/paws-on-fraser-04',
+          'img/2024/10/coquitlam-animal-hospital-04', 'img/2023/02/Marine-and-Fraser-Veterinary-Clinic-02', 'img/2026/05/Woodland-veterinary-06',
+          'img/2024/10/coquitlam-animal-hospital-23', 'img/2023/08/paws-on-fraser-21', 'img/2024/10/coquitlam-animal-hospital-05',
+          'img/2023/02/Marine-and-Fraser-Veterinary-Clinic-14', 'img/2026/05/Woodland-veterinary-09', 'img/2023/02/Marine-and-Fraser-Veterinary-Clinic-01',
+          'img/2023/08/paws-on-fraser-24', 'img/2023/02/Marine-and-Fraser-Veterinary-Clinic-20', 'img/2026/05/Woodland-veterinary-19'],
+    h2='What a Veterinary clinic needs', sub='Open any line for the detail.',
+    arts=[
+     ('Pets and owners arrive', 'A calm first stop.', [
+       ('Reception', 'Your name behind the desk.',
+        'A reception desk in view of the door, with your logo on the wall behind it.',
+        'vet-recep', RV + 'reception at Paws on Fraser Veterinary Hospital'),
+       ('Front desk', 'Room for the team at the counter.',
+        'Workstations behind the counter for check-in, checkout and calls.',
+        'vet-front', RV + 'the front desk at Coquitlam Animal Hospital'),
+       ('Waiting area', 'Seats by the window.',
+        'Built-in bench seating for owners and their pets while they wait.',
+        'vet-wait', 'Real Medico photo: the waiting area at Woodland Veterinary Clinic')]),
+     ('Exams and treatment', 'Built for the work on the table.', [
+       ('Exam rooms', 'A table, a sink and storage.',
+        'Exam rooms with a wall-mounted exam table, cabinets and a sink.',
+        'vet-exam', RV + 'an exam room at Paws on Fraser Veterinary Hospital'),
+       ('Treatment area', 'Tables, sinks and supplies in reach.',
+        'A treatment area with tables, counters and cabinets along the wall.',
+        'vet-treat', 'Real Medico photo: the treatment area at Woodland Veterinary Clinic'),
+       ('Lab and treatment', 'Lab equipment beside the cages.',
+        'Counter space for lab equipment and computers, next to the recovery cages.',
+        'vet-lab', RV + 'the lab and treatment area at Paws on Fraser Veterinary Hospital')]),
+     ('Surgery and kennels', 'The rooms behind the scenes.', [
+       ('Surgery', 'A room for the operating table.',
+        'A surgery room with the operating table, surgical light and equipment where your team needs them.',
+        'vet-surg', 'Real Medico photo: the surgery room at Coquitlam Animal Hospital'),
+       ('Kennels', 'Built-in housing for animals.',
+        'Kennels for animals staying in, in their own room.',
+        'vet-kennel', 'Real Medico photo: kennels at Coquitlam Animal Hospital')]),
+    ]),
 }
+
+
+def no_epic(s):
+    """EPIC Veterinary Hospital is a never-show clinic (LP v24, 3 Dec; gate rules never-show-epic / never-show-media).
+    Drop its project sheet, list row and to-scale tile, then fix the counts and the scale that included it."""
+    import math
+    if 'EPIC Veterinary Hospital' not in s:
+        return s
+    i = s.find('<h3 data-astro-cid-f7rssh7a>EPIC Veterinary Hospital</h3>')
+    if i > 0:
+        a = s.rfind('<article class="sheet"', 0, i); e = s.find('</article>', i) + len('</article>')
+        s = s[:a].rstrip() + ' ' + s[e:].lstrip()
+    i = s.find('<li data-astro-cid-f7rssh7a><a href="/medico-website/portfolio-2/epic-veterinary')
+    if i > 0:
+        s = s[:i] + s[s.find('</li>', i) + 5:]
+    i = s.find('EPIC Veterinary Hospital, 3,300 sq ft')
+    if i > 0:
+        a = s.rfind('<div class="sq"', 0, i); e = s.find('</div>', i) + 6
+        s = s[:a].rstrip() + ' ' + s[e:].lstrip()
+    areas = [int(x.replace(',', '')) for x in re.findall(r'class="sq-n"[^>]*>([\d,]+)<', s)]
+    top = max(areas); rs = iter(math.sqrt(a / top) for a in areas)
+    s = re.sub(r'(class="sq" role="listitem" style="--r:)[\d.]+', lambda m: m.group(1) + f'{next(rs):.4f}', s)
+    s = re.sub(r'(class="sc-row" role="list" style="--k:)[\d.]+', lambda m: m.group(1) + f'{sum(math.sqrt(a / top) for a in areas):.3f}', s)
+    s = s.replace('<span data-astro-cid-f7rssh7a>3,300 sq ft</span></div>', f'<span data-astro-cid-f7rssh7a>{top:,} sq ft</span></div>')
+    s = s.replace('6 Veterinary clinics, drawn to scale.', '5 Veterinary clinics, drawn to scale.')
+    s = s.replace('Built in Vancouver, Coquitlam, Richmond.', 'Built in Vancouver and Coquitlam.')
+    s = s.replace('<p data-astro-cid-f7rssh7a>5 of 6, sheet by sheet.</p>', '<p data-astro-cid-f7rssh7a>4 of 5, sheet by sheet.</p>')
+    return s
+
+
+FIX = {'veterinary-clinic-construction': no_epic}
 
 
 def build(page, cfg):
@@ -185,6 +255,7 @@ def build(page, cfg):
                      hero(cfg['crumb'], cfg['kick'], cfg['h1'], cfg['lede'], src, cfg['hero'][0], cfg['hero'][1], cfg['wall']))
     s = section_swap(s, 'scope' if '<section class="scope' in s else 'sx-do', scope(cfg['h2'], cfg['sub'], src, cfg['arts']))
     s = install(s)
+    s = FIX.get(page, lambda x: x)(s)
     # gate fixes shared with Construction: one CTA on screen, logo not counted twice, sheet photos sharp at desktop size
     if SXJS not in s:
         s = s.replace('</body>', SXJS + '</body>', 1)

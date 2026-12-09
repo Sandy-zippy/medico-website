@@ -1,14 +1,14 @@
 # Shot lists: page -> clip -> (crop height, [(reel id, start s, length s, crop top y on the 720x1280 reel, tag)]).
 # Reels: Pulse Medical DUQ0mv5E2JU (caption band y 520-620 and logo top: crop below 640), Axis Primary Care Dc4IzeDpHoX
-# (watermark from y 1090), iCollab Healthcare DUeSskHk13a, Goshen DdcIyleh-OC (5-10 s and 26-30 s are empty rooms),
+# (watermark from y 1090), iCollab Healthcare DUeSskHk13a, (Goshen DdcIyleh-OC is never-show, 3 Dec),
 # Babylon by TELUS Health Ddr-ulTvXXP (watermark from y 1100), Humble Pharmacy DZjLzMqDp4V (subtitles from y 1080).
 HERO, ROW = 900, 480
 CLIPS = {
  'medical-clinic': {
-  'med-hero': (HERO, [('DdcIyleh-OC', 7.2, 1.8, 150, 'Reception and waiting: Goshen Pharmacy & Medical Clinic'),
-                      ('DUeSskHk13a', 9.2, 1.6, 150, 'Consult room: iCollab Healthcare'),
+  'med-hero': (HERO, [('DUeSskHk13a', 6.3, 1.0, 150, 'Reception: iCollab Healthcare'),
+                      ('DUeSskHk13a', 9.3, 0.9, 150, 'Waiting area: iCollab Healthcare'),
                       ('Dc4IzeDpHoX', 9.6, 1.6, 150, 'Exam room: Axis Primary Care'),
-                      ('DdcIyleh-OC', 28.0, 1.6, 150, 'Corridor to the rooms: Goshen Pharmacy & Medical Clinic')]),
+                      ('Dc4IzeDpHoX', 13.6, 1.4, 150, 'Office: Axis Primary Care')]),
   'med-recep': (ROW, [('DUQ0mv5E2JU', 5.3, 1.6, 700, 'Reception: Pulse Medical Clinic'),
                       ('Ddr-ulTvXXP', 5.0, 1.6, 330, 'Reception: Babylon by TELUS Health')]),
   'med-wait': (ROW, [('DUQ0mv5E2JU', 7.4, 1.6, 720, 'Waiting room: Pulse Medical Clinic'),
@@ -73,18 +73,18 @@ CLIPS = {
   'phm-clinic': (ROW, [('img:img/2023/01/Divine-Pharmacy-Medical-Clinic-02-1440.jpg', (.5, 1.0, 1.1, .4, .6, .5, .5), 2.6, None, 'Pharmacy and clinic: Divine Pharmacy and Medical Clinic')]),
  },
  'veterinary-clinic-construction': {
-  # EPIC Veterinary Hospital DfVjiq2P79A, Paws on Fraser DgVcjw1JS4n, Coquitlam Animal Hospital DfAiuVhPVjr: finished parts
-  # carry only the MEDICO watermark from y 1090 (crop above it); title text only in the first 3 s (construction, not used).
+  # Paws on Fraser DgVcjw1JS4n and Coquitlam Animal Hospital DfAiuVhPVjr: finished parts carry only the MEDICO watermark from
+  # y 1090 (crop above it). EPIC Veterinary Hospital is a never-show clinic (LP v24, 3 Dec): none of its footage or photos.
   'vet-hero': (HERO, [('DfAiuVhPVjr', 4.1, 1.8, 150, 'Reception: Coquitlam Animal Hospital'),
-                      ('DgVcjw1JS4n', 3.5, 1.8, 100, 'Reception: Paws on Fraser Veterinary Hospital'),
+                      ('img:img/2026/05/Woodland-veterinary-05-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.4, None, 'Reception: Woodland Veterinary Clinic'),
                       ('DgVcjw1JS4n', 12.0, 1.6, 150, 'Surgery: Paws on Fraser Veterinary Hospital')]),
-  'vet-recep': (ROW, [('DfVjiq2P79A', 4.2, 1.8, 340, 'Reception: EPIC Veterinary Hospital')]),
+  'vet-recep': (ROW, [('DgVcjw1JS4n', 3.6, 1.8, 300, 'Reception: Paws on Fraser Veterinary Hospital')]),
   'vet-front': (ROW, [('DfAiuVhPVjr', 9.8, 1.8, 420, 'Front desk: Coquitlam Animal Hospital')]),
-  'vet-hall': (ROW, [('DfVjiq2P79A', 11.4, 1.8, 400, 'Corridor: EPIC Veterinary Hospital')]),
+  'vet-wait': (ROW, [('img:img/2026/05/Woodland-veterinary-11-1440.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Waiting area: Woodland Veterinary Clinic')]),
   'vet-exam': (ROW, [('DgVcjw1JS4n', 6.0, 1.8, 450, 'Exam room: Paws on Fraser Veterinary Hospital')]),
-  'vet-treat': (ROW, [('DfVjiq2P79A', 9.0, 1.8, 450, 'Treatment area: EPIC Veterinary Hospital')]),
+  'vet-treat': (ROW, [('img:img/2026/05/Woodland-veterinary-26-1440.jpg', (.5, 1.0, 1.1, .4, .6, .5, .5), 2.6, None, 'Treatment area: Woodland Veterinary Clinic')]),
   'vet-lab': (ROW, [('DgVcjw1JS4n', 8.8, 1.6, 500, 'Treatment and lab: Paws on Fraser Veterinary Hospital')]),
-  'vet-surg': (ROW, [('img:img/2021/11/epic-veterinary_29-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Surgery: EPIC Veterinary Hospital')]),
-  'vet-kennel': (ROW, [('DfVjiq2P79A', 6.5, 2.0, 400, 'Kennels: EPIC Veterinary Hospital')]),
+  'vet-surg': (ROW, [('img:img/2024/10/coquitlam-animal-hospital-20-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Surgery: Coquitlam Animal Hospital')]),
+  'vet-kennel': (ROW, [('img:img/2024/10/coquitlam-animal-hospital-26-1440.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Kennels: Coquitlam Animal Hospital')]),
  },
 }
