@@ -96,6 +96,45 @@ PAGES = {
         'A staff kitchen with storage, away from patients, so your team has somewhere to take a break.',
         'den-staff', 'Real Medico photo: the staff room at Chilliwack Dental')]),
     ]),
+ 'optometry-clinic': dict(
+    crumb='Optometry Clinics', kick='Optometry clinics', h1='Optometry clinic construction and design',
+    lede='Exam lanes, the optical floor and frame walls, designed and built by one team. 16 Optometry clinics across BC.',
+    hero=('opt-hero', RV + 'the optical floor at Mt Pleasant Optometry, reception at Origin Optometry, an exam lane at Surrey Ophthalmic Surgeons'),
+    wall=['img/2023/02/ClearLight-Eyecare-13', 'img/2021/09/Delta-Eye-Clinic_03', 'img/2023/11/Integra-Eyecare-Centre-02',
+          'img/2022/08/mishe-optometry-02', 'img/2024/03/Mt-Pleasant-Optometry-14-1', 'img/2022/11/Opto-mization-0008',
+          'img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-02', 'img/2024/04/White-Rock-Optometry-13', 'img/2021/09/Sigma-Eyecare_05-1',
+          'img/2023/02/ClearLight-Eyecare-12', 'img/2023/11/Integra-Eyecare-Centre-10', 'img/2024/03/Mt-Pleasant-Optometry-01',
+          'img/2022/11/Opto-mization-0103', 'img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-06', 'img/2024/04/White-Rock-Optometry-03'],
+    h2='What an Optometry clinic needs', sub='Open any line for the detail.',
+    arts=[
+     ('Patients arrive', 'A shop front and a clinic in one.', [
+       ('Entrance', 'Seen from the street.',
+        'A storefront with your name on it and frames in view through the glass.',
+        'opt-entry', RV + 'the entrance at Origin Optometry'),
+       ('Reception', 'One desk for exams and eyewear.',
+        'A reception desk where patients check in for exams and pick up their glasses, in view of the door.',
+        'opt-recep', RV + 'reception at Mt Pleasant Optometry and the front desk at Surrey Ophthalmic Surgeons'),
+       ('Optical floor', 'Room to sit and try frames.',
+        'Fitting tables and seating on the optical floor, near the frames and the window light.',
+        'opt-floor', RV + 'fitting tables on the optical floor at Origin Optometry')]),
+     ('Frames on show', 'Millwork that sells eyewear.', [
+       ('Frame walls', 'Every frame lit and in reach.',
+        'Lit frame walls in built-in millwork, so patients can see and reach every frame.',
+        'opt-frames', RV + 'the frame wall at Origin Optometry'),
+       ('Display shelving', 'Open shelves for featured frames.',
+        'Open shelving for featured brands, set between the frame walls.',
+        'opt-store', RV + 'display shelving at Origin Optometry'),
+       ('Display cases', 'Glass cases with storage below.',
+        'Glass-topped display cases with drawers underneath for stock.',
+        'opt-cases', RV + 'glass display cases at Opto-mization')]),
+     ('Eye exams', 'Rooms built around the equipment.', [
+       ('Exam lanes', 'Laid out around your chair and stand.',
+        'Each exam lane is laid out around the chair, stand and instruments you choose, with power and data where they go.',
+        'opt-lane', RV + 'an exam lane at Origin Optometry'),
+       ('Exam and consult rooms', 'Space for testing and talking.',
+        'Rooms for testing equipment and for consults, with desks and monitors where the doctor needs them.',
+        'opt-pretest', RV + 'an exam room at Mt Pleasant Optometry and a consult room at Surrey Ophthalmic Surgeons')]),
+    ]),
 }
 
 
