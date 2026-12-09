@@ -30,25 +30,60 @@ LEDE = 'CSA Z8000 sets how healthcare spaces in Canada are planned, designed and
 # Sandy 9 Dec 5:20 AM IST: "kill the 3D motion graphic on the banner". The banner is a compact two-column hero with one
 # real Medico clip (finished rooms at Babylon by TELUS Health, cut by makehero.py beside this file). Nothing pins on scroll.
 HERO = ('z8k-hero', 'Real Medico footage: reception, waiting area, corridor and exam room at Babylon by TELUS Health')
-HCSS = ('<style id="zs-z8kh-css">.zh{background:#040d1c;color:#fff;padding:clamp(112px,14vh,148px) 0 clamp(48px,7vh,80px)}'
-        '.zh .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}'
+# Banner motion follows the About ring and the Projects wall (Sandy 9 Dec 5:49 AM IST: "animate the banner as we have
+# animated the banner in our projects and about"): a tilted wall of real Medico clinic photos drifts behind, and the real
+# clip sits in a white frame that swings in, floats, and settles flat as you scroll. Human-health clinics only (Z8000
+# does not apply to veterinary), none of them used elsewhere on this page.
+WALL = ['img/2026/11/freya/freya-medical-surrey-1', 'img/2026/02/Dr-Tony-Lin-02', 'img/2025/06/iCollab-Healthcare-09-1', 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-04',
+        'img/2026/11/vida/vida-medical-clinic-vancouver-5', 'img/2026/02/Cornerstone-Pediatric-02', 'img/2024/04/White-Rock-Optometry-02', 'img/2023/02/ClearLight-Eyecare-03',
+        'img/2026/11/goshen/goshen-port-moody-04053', 'img/2026/02/Meadowcure-8-1', 'img/2024/03/Mt-Pleasant-Optometry-15', 'img/2023/01/Divine-Pharmacy-Medical-Clinic-03',
+        'img/2023/11/Integra-Eyecare-Centre-03', 'img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-01', 'img/2023/05/pulse-medical-02-1']
+EZ = 'cubic-bezier(.2,.8,.2,1)'
+HCSS = ('<style id="zs-z8kh-css">.zh{position:relative;overflow:hidden;isolation:isolate;background:#040d1c;color:#fff;padding:clamp(112px,14vh,148px) 0 clamp(56px,8vh,96px)}'
+        '.zh .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}'
+        # the photo wall
+        '.zh-wall{position:absolute;inset:0 0 0 30%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}'
+        '.zh-plane{position:absolute;top:-38%;bottom:-38%;left:0;right:-12%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;opacity:.72;'
+        'transform:perspective(1600px) rotateX(20deg) rotateY(-10deg) rotateZ(-12deg) translate3d(0,calc(var(--k,0)*-140px),0);transform-origin:50% 50%}'
+        f'.zh-col{{display:flex;flex-direction:column;gap:18px;animation:zh-col var(--d,40s) ease-in-out infinite alternate}}.zh-col:nth-child(2){{margin-top:-160px;animation-direction:alternate-reverse}}'
+        '.zh-col picture{display:block;aspect-ratio:3/2;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgb(0 0 0/.35)}.zh-col img{display:block;width:100%;height:100%;object-fit:cover}'
+        '@keyframes zh-col{to{transform:translateY(-34%)}}'
+        '.zh:after{content:"";position:absolute;inset:auto 0 0;height:30%;z-index:1;pointer-events:none;background:linear-gradient(transparent,#040d1c)}'
+        # text
         '.zh-crumbs{display:flex;gap:8px;font:500 13px/1 var(--body,Inter,sans-serif);color:rgb(255 255 255/.6);margin:0 0 22px}.zh-crumbs a{color:inherit;text-decoration:none}.zh-crumbs a:hover{color:#fff}'
         '.zh-kick{font:400 12px/1 var(--brand,Michroma,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#7fb3e6;margin:0 0 18px}'
         '.zh h1{font:700 clamp(36px,4.6vw,64px)/1.02 var(--display,Inter Tight,sans-serif);letter-spacing:-.035em;margin:0 0 20px;color:#fff;max-width:13ch}'
         '.zh-lede{font:400 clamp(16px,1.3vw,19px)/1.55 var(--body,Inter,sans-serif);color:rgb(255 255 255/.78);max-width:46ch;margin:0 0 30px}'
-        '.zh-media{margin:0;justify-self:end;width:min(100%,calc(68vh*.8));aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#0b1a33;box-shadow:0 30px 80px rgb(0 0 0/.45)}'
-        '.zh-media video,.zh-media img{display:block;width:100%;height:100%;object-fit:cover}'
-        '@media(max-width:860px){.zh{padding-top:104px}.zh .wrap{grid-template-columns:1fr;gap:28px}.zh-media{justify-self:stretch;width:100%}}'
+        f'.zh-txt>*{{animation:zh-up .9s {EZ} both}}.zh-txt>:nth-child(2){{animation-delay:.08s}}.zh-txt>:nth-child(3){{animation-delay:.16s}}.zh-txt>:nth-child(4){{animation-delay:.26s}}.zh-txt>:nth-child(5){{animation-delay:.36s}}'
+        '@keyframes zh-up{from{opacity:0;transform:translateY(26px)}}'
+        # the framed clip
+        '.zh-tilt{justify-self:end;width:min(100%,calc(66vh*.8),480px);perspective:1400px}'
+        '.zh-media{margin:0;padding:10px;border-radius:24px;background:linear-gradient(150deg,#fff,#dfe7f1);box-shadow:0 40px 90px rgb(0 0 0/.55),0 0 0 1px rgb(255 255 255/.25);'
+        'transform:rotateY(calc(-12deg*(1 - var(--k,0)))) rotateX(calc(4deg*(1 - var(--k,0))));transform-style:preserve-3d;'
+        f'animation:zh-in 1.2s {EZ} .15s both,zh-float 7s ease-in-out 1.4s infinite alternate}}'
+        '.zh .zh-media>*{display:block;width:100%!important;aspect-ratio:4/5!important;height:auto!important;object-fit:cover;border-radius:16px;background:#0b1a33}'
+        '@keyframes zh-in{from{opacity:0;transform:rotateY(-34deg) rotateX(8deg) translate3d(60px,40px,-120px) scale(.9)}}'
+        '@keyframes zh-float{to{translate:0 -12px}}'
+        '@media(max-width:860px){.zh{padding-top:104px}.zh .wrap{grid-template-columns:1fr;gap:32px}.zh-tilt{justify-self:center;width:min(100%,420px)}'
+        '.zh-wall{inset:auto 0 0 0;top:42%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}.zh-plane{left:-30%;right:-30%;opacity:.6}'
+        '.zh-media{transform:rotateY(calc(-8deg*(1 - var(--k,0))))}}'
+        '@media(prefers-reduced-motion:reduce){.zh-col,.zh-txt>*,.zh-media{animation:none!important}.zh-plane,.zh-media{transform:none}}'
         '</style>')
+HJS = ('<script id="zs-z8kh-js">(function(){var h=document.querySelector(".zh");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var q=0;'
+       'function u(){q=0;var k=Math.min(1,Math.max(0,scrollY/(h.offsetHeight*.8)));h.style.setProperty("--k",k.toFixed(3))}'
+       'addEventListener("scroll",function(){q||(q=requestAnimationFrame(u))},{passive:true});u()})()</script>')
 
 def sv_section():
     v = (f'<video class="con-vid zh-v on" data-anim="{Z}/{HERO[0]}.anim.webp" poster="{Z}/{HERO[0]}.webp" width="720" height="900" autoplay muted loop playsinline preload="auto" aria-label="{HERO[1]}" {C}>'
          f'<source src="{Z}/{HERO[0]}.webm" type="video/webm"><source src="{Z}/{HERO[0]}.mp4" type="video/mp4"></video>')
-    return (f'<section class="zh" aria-labelledby="zh-h1" data-dark {C}> <div class="wrap" {C}> <header class="zh-txt" {C}> '
+    cols = ''.join(f'<div class="zh-col" style="--d:{d}s" {C}>' + ''.join(pic(b_, '', sizes='(max-width: 860px) 200px, 320px', eager=False) for b_ in WALL[c::3]) + '</div>'
+                   for c, d in enumerate((46, 38, 52)))
+    return (f'<section class="zh" aria-labelledby="zh-h1" data-dark {C}> <div class="zh-wall" aria-hidden="true" {C}><div class="zh-plane" {C}>{cols}</div></div> '
+            f'<div class="wrap" {C}> <header class="zh-txt" {C}> '
             f'<nav aria-label="Breadcrumb" class="zh-crumbs" {C}><a href="{B}/" {C}>Home</a><span aria-hidden="true" {C}>/</span><span aria-current="page" {C}>CSA Z8000</span></nav> '
             f'<p class="zh-kick" {C}>CSA Z8000</p> <h1 id="zh-h1" {C}>{H1}</h1> <p class="zh-lede" {C}>{LEDE}</p> '
             f'<div class="svh-ctas" {C}><a class="btn btn-primary" href="#consult" {C}>Check My Unit</a></div> </header> '
-            f'<figure class="zh-media" {C}>{v}</figure> </div> </section>')
+            f'<div class="zh-tilt" {C}><figure class="zh-media" {C}>{v}</figure></div> </div> </section>')
 
 def lk(href, text): return f'<a class="link" href="{href}">{text}</a>'
 
@@ -158,5 +193,6 @@ s = re.sub(r'<script type="application/ld\+json">\{"@context":"https://schema.or
 s = s.replace('</head>', faq + '</head>', 1)
 s = re.sub(r'<script id="zs-z8k-js">.*?</script>', '', s, flags=re.S); s = re.sub(r'<style id="zs-z8k-css">.*?</style>', '', s, flags=re.S)
 s = re.sub(r'<style id="zs-z8kh-css">.*?</style>', '', s, flags=re.S)
-s = s.replace('</head>', ZCSS + HCSS + '</head>', 1).replace('</body>', ZJS + '</body>', 1)
+s = re.sub(r'<script id="zs-z8kh-js">.*?</script>', '', s, flags=re.S)
+s = s.replace('</head>', ZCSS + HCSS + '</head>', 1).replace('</body>', ZJS + HJS + '</body>', 1)
 if s != s0: open(p, 'w', encoding='utf-8').write(s); print('z8000 rebuilt')

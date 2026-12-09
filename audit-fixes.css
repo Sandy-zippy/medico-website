@@ -8,6 +8,10 @@
 .mx-soon{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#1a73bb1a;color:#0c4379;font:600 .6875rem/1.4 var(--display);letter-spacing:.02em;font-style:normal;vertical-align:middle}
 .nav-links .sub{min-width:250px}
 @media(min-width:1024px) and (max-width:1279px){.nav-links a{padding:10px 9px!important;font-size:.875rem!important}.nav-phone{display:none!important}}
+/* 921-1099 px (Sandy's ~1000 px screen): menu items wrapped onto two lines and Contact Us dropped off. Keep one line, Contact Us in. */
+@media(min-width:1100px) and (max-width:1279px){.nav-phone{display:inline-block!important;font-size:.875rem!important}}
+.nav-links a{white-space:nowrap}
+@media(min-width:921px) and (max-width:1099px){.nav-bar{gap:10px!important;padding-left:14px!important}.nav-logo img{width:118px!important;height:auto!important}.nav-links>ul{gap:0!important}.nav-links a{padding:10px 6px!important;font-size:.8125rem!important}.nav-phone{display:inline-block!important;font-size:.8125rem!important}.nav-cta{gap:10px!important}.nav-btn,.nav-cta .btn{padding-inline:14px!important;font-size:.8125rem!important;white-space:nowrap}}
 .sheet ul a .mx-soon{font-size:.75rem}
 
 /* One-group strip on the home page */
