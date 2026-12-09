@@ -58,13 +58,14 @@ HCSS = ('<style id="zs-z8kh-css">.zh{position:relative;overflow:hidden;isolation
         '@keyframes zh-up{from{opacity:0;transform:translateY(26px)}}'
         # the framed clip
         '.zh-tilt{justify-self:end;width:min(100%,calc(66vh*.8),480px);perspective:1400px}'
+        '.zh+.scope,.zh+section{padding-top:clamp(56px,7vw,88px)}'  # 9 Dec phone test: 128 px of white under the banner
         '.zh-media{margin:0;padding:10px;border-radius:24px;background:linear-gradient(150deg,#fff,#dfe7f1);box-shadow:0 40px 90px rgb(0 0 0/.55),0 0 0 1px rgb(255 255 255/.25);'
         'transform:rotateY(calc(-12deg*(1 - var(--k,0)))) rotateX(calc(4deg*(1 - var(--k,0))));transform-style:preserve-3d;'
         f'animation:zh-in 1.2s {EZ} .15s both,zh-float 7s ease-in-out 1.4s infinite alternate}}'
         '.zh .zh-media>*{display:block;width:100%!important;aspect-ratio:4/5!important;height:auto!important;object-fit:cover;border-radius:16px;background:#0b1a33}'
         '@keyframes zh-in{from{opacity:0;transform:rotateY(-34deg) rotateX(8deg) translate3d(60px,40px,-120px) scale(.9)}}'
         '@keyframes zh-float{to{translate:0 -12px}}'
-        '@media(max-width:860px){.zh{padding-top:104px}.zh .wrap{grid-template-columns:1fr;gap:32px}.zh-tilt{justify-self:center;width:min(100%,420px)}'
+        '@media(max-width:860px){.zh{padding-top:104px}.zh .wrap{grid-template-columns:1fr;gap:32px}.zh-tilt{justify-self:center;width:min(100%,calc(44svh*.8),360px)}'
         '.zh-wall{inset:auto 0 0 0;top:42%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}.zh-plane{left:-30%;right:-30%;opacity:.6}'
         '.zh-media{transform:rotateY(calc(-8deg*(1 - var(--k,0))))}}'
         '@media(prefers-reduced-motion:reduce){.zh-col,.zh-txt>*,.zh-media{animation:none!important}.zh-plane,.zh-media{transform:none}}'
@@ -142,12 +143,12 @@ ROWS = [
          'Water and drains to every sink, with the special requirements of healthcare plumbing in CSA Z317.1.', 'z8k-pipe', RV + 'plumbing and electrical rough-in at the Apra clinic and Pharmacy', None)]),
     ('Building in a working clinic', 'Your patients keep coming while we build.', [
         ('CSA Z317.13', 'Infection control during construction.',
-         'Before work starts in an open clinic, the zone is assessed and sealed: hoarding to the ceiling, a sticky mat at the door and negative air filtered and sent outside. The job runs one zone at a time, so patients never walk through the work.', 'z8k-reno', RV + 'Coquitlam Animal Hospital as an empty space, then finished', None),
+         'Before work starts in an open clinic, the zone is assessed and sealed: hoarding to the ceiling, a sticky mat at the door and negative air filtered and sent outside. The job runs one zone at a time, so patients never walk through the work.', 'z8k-reno', RV + 'phase two framing at Origin Optometry while the clinic next door stays open', None),
         ('Health authority work', 'Built to their design requirements.',
          'Health authority projects name CSA Z8000 and CSA Z317.13 in their contracts. We plan the job around them from the first drawing.', 'z8k-plan', RV + 'changes marked on the construction drawing for Humble Pharmacy', None)]),
     ('Commissioning and handover', 'Tested before the first patient.', [
         ('Commissioning', 'Tested to CSA Z8001.',
-         'Air, water, power and room assemblies are tested against the design, acoustic barriers included, before your first patient.', 'z8k-comm', RV + 'the final walkthrough of a finished Medico clinic, room by room', None),
+         'Air, water, power and room assemblies are tested against the design, acoustic barriers included, before your first patient.', 'z8k-comm', RV + 'reception and an office at Axis Primary Care, ready for handover', None),
         ('Operation and maintenance', 'Records for upkeep, to CSA Z8002.',
          'Manuals, warranties and maintenance records are handed to your team, so the clinic keeps working the way it was built.', 'z8k-om', RV + 'iCollab Healthcare at handover, reception and storefront', None),
         ('Final approvals', 'Ready for your college’s sign-off.',

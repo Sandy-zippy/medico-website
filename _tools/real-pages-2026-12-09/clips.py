@@ -99,6 +99,21 @@ CLIPS = {
   'mnt-reno': (ROW, [('img:img/2023/11/Integra-Eyecare-Centre-31-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Exam room millwork: Integra Eyecare Centre')]),
   'mnt-trades': (ROW, [('img:img/2024/04/White-Rock-Optometry-02-1440.jpg', (.5, 1.0, 1.1, .3, .6, .5, .5), 2.6, None, 'Reception: White Rock Optometry')]),
  },
+ 'telehealth-equipment-integration': {
+  # Babylon by TELUS Health, Vancouver (Ddr-ulTvXXP: title card to 2.6 s, reception 3.0-6.6, waiting 7.0-11.8, hallway
+  # 12.0-15.6, exam room 16.0-20.0; MEDICO watermark below y ~1060, so crops stay above it).
+  'th-hero': (HERO, [('Ddr-ulTvXXP', 3.1, 1.8, 140, 'Reception: Babylon by TELUS Health'),
+                     ('Ddr-ulTvXXP', 12.2, 1.8, 140, 'Hallway: Babylon by TELUS Health'),
+                     ('Ddr-ulTvXXP', 8.0, 1.8, 140, 'Waiting area: Babylon by TELUS Health')]),
+  'th-consult': (ROW, [('img:img/2021/09/babylon_pure_03-1-1440.jpg', (.5, 1.0, 1.1, .4, .6, .5, .5), 2.6, None, 'Consult room: Babylon by TELUS Health')]),
+  'th-exam': (ROW, [('Ddr-ulTvXXP', 17.6, 2.2, 520, 'Exam room: Babylon by TELUS Health')]),
+  'th-quiet': (ROW, [('img:img/2021/09/babylon_pure_05-1-1440.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Consult desk: Babylon by TELUS Health')]),
+  'th-equip': (ROW, [('img:img/2021/09/Telus-Victoria-22-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Exam room: Babylon by TELUS Health, Victoria')]),
+  'th-front': (ROW, [('img:img/2021/09/Telus-Victoria-18-1-1440.jpg', (.5, 1.0, 1.1, .3, .6, .5, .5), 2.6, None, 'Reception: Babylon by TELUS Health, Victoria')]),
+  'th-mill': (ROW, [('img:img/2021/09/babylon_pure_01-1-1440.jpg', (.4, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Exam room millwork: Babylon by TELUS Health')]),
+  'th-wait': (ROW, [('img:img/2021/09/Telus-Victoria-15-1440.jpg', (.5, 1.0, 1.1, .4, .6, .5, .5), 2.6, None, 'Waiting room: Babylon by TELUS Health, Victoria')]),
+  'th-after': (ROW, [('img:img/2021/09/Telus-Victoria-13-1440.jpg', (.5, 1.1, 1.0, .5, .5, .5, .5), 2.6, None, 'Waiting area: Babylon by TELUS Health, Victoria')]),
+ },
  'pharmacy-clean-rooms/projects/coastal-care-compounding-lab': {
   # No footage of the lab exists (Instagram checked 9 Dec): slow camera moves on the site photos, as on Dental.
   'lab-hero': (HERO, [('img:img/2026/12/coastal-care-lab/site-01-1440.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Clean room: Coastal Care Compounding Lab'),
@@ -112,3 +127,8 @@ CLIPS = {
                      ('img:img/2026/12/coastal-care-lab/site-08-1200.jpg', (.5, 1.0, 1.1, .5, .5, .4, .6), 2.6, None, 'Ductwork: Coastal Care Compounding Lab')]),
  },
 }
+
+# Labs & Clean Rooms sub-pages (9 Dec 4:51 PM IST): photo moves set in labsub_cfg.py.
+from labsub_cfg import PAGES as _LX, SITE as _LS, TAG as _LT, MOVES as _LM
+for _p, (_g, _h, _l, _ph) in _LX.items():
+    CLIPS['pharmacy-clean-rooms/' + _p] = {'lx-hero': (HERO, [('img:' + _LS[k], _LM[i], 2.6, None, f'{_LT[k][0]}: {_LT[k][1]}') for i, k in enumerate(_ph)])}

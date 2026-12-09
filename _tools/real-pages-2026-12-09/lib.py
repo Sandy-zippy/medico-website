@@ -90,7 +90,11 @@ CSS = ('<style id="zs-real-css">'
        '@keyframes zh-float{to{translate:0 -12px}}'
        '@media(max-width:860px){.zh{padding-top:104px}.zh .wrap{grid-template-columns:1fr;gap:32px}.zh-tilt{justify-self:center;width:min(100%,420px)}'
        '.zh-wall{inset:auto 0 0 0;top:42%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}.zh-plane{left:-30%;right:-30%;opacity:.6}'
-       '.zh-media{transform:rotateY(calc(-8deg*(1 - var(--k,0))))}}'
+       '.zh-media{transform:rotateY(calc(-8deg*(1 - var(--k,0))))}'
+       # 9 Dec phone test: the framed clip made the banner 1.25 screens tall; cap it near 45% of the screen
+       '.zh-tilt{width:min(100%,calc(44svh*.8),360px)}}'
+       # and the first section under the banner starts closer (was 128 px of white)
+       '.zh+.scope,.zh+section{padding-top:clamp(56px,7vw,88px)}'
        '@media(prefers-reduced-motion:reduce){.zh-col,.zh-txt>*,.zh-media{animation:none!important}.zh-plane,.zh-media{transform:none}}'
        '</style>')
 

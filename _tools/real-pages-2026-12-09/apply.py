@@ -242,6 +242,45 @@ PAGES = {
         'We coordinate the trades and any city requirements the work needs.',
         'mnt-trades', 'Real Medico photo: reception at White Rock Optometry')]),
     ]),
+ 'telehealth-equipment-integration': dict(
+    crumb='Telehealth and equipment', kick='Telehealth and equipment',
+    h1='Rooms for video visits and in-person care',
+    lede='Consult rooms that work on camera and in person, with the equipment fitted before you open. We built both Babylon by TELUS Health clinics, in Vancouver and Victoria.',
+    hero=('th-hero', RV + 'reception, hallway and exam room at Babylon by TELUS Health, Vancouver'),
+    wall=['img/2021/09/babylon_pure_02-1', 'img/2021/09/babylon_pure_14-1', 'img/2021/09/babylon_pure_10-1', 'img/2021/09/Telus-Victoria-17',
+          'img/2021/09/babylon_pure_04-1', 'img/2021/09/Telus-Victoria-14-copy', 'img/2021/09/babylon_pure_12-1', 'img/2021/09/babylon_pure_07-1',
+          'img/2021/09/babylon_pure_15-1', 'img/2021/10/Telus-Victoria-2', 'img/2021/09/babylon_pure_18-1-1', 'img/2021/09/babylon_pure_06-1',
+          'img/2021/09/babylon_pure_20-1-1', 'img/2021/09/babylon_pure_11-1', 'img/2026/11/freya/freya-medical-surrey-2'],
+    h2='What a telehealth-ready clinic needs', sub='Rooms, equipment and the space around the visit. Open any line for the detail.',
+    arts=[
+     ('Rooms for both kinds of visit', 'One room, on camera or in person.', [
+       ('Consult rooms', 'A desk and screen beside the exam table.',
+        'A desk and screen for video visits and an exam table for in-person ones, in the same room.',
+        'th-consult', 'Real Medico photo: a consult room at Babylon by TELUS Health, Vancouver'),
+       ('Exam rooms', 'Everything within reach.',
+        'Exam table, wall-mounted diagnostic set, sink and storage, laid out so the doctor is not crossing the room.',
+        'th-exam', RV + 'an exam room at Babylon by TELUS Health, Vancouver'),
+       ('Private rooms', 'Video visits stay private.',
+        'Sound insulation in the walls and a door that closes, so a call is not heard in the hallway.',
+        'th-quiet', 'Real Medico photo: a consult desk at Babylon by TELUS Health, Vancouver')]),
+     ('Equipment in place on opening day', 'Fitted before handover.', [
+       ('Exam equipment', 'Tables, diagnostic sets, holders.',
+        'Exam tables, wall diagnostic sets, sharps and glove holders, fitted before handover.',
+        'th-equip', 'Real Medico photo: an exam room at Babylon by TELUS Health, Victoria'),
+       ('Screens and front desk', 'Coordinated with your IT provider.',
+        'Screens, network points and devices, coordinated with your IT provider and equipment vendors.',
+        'th-front', 'Real Medico photo: reception at Babylon by TELUS Health, Victoria'),
+       ('Storage and millwork', 'Room for supplies.',
+        'Cabinets and counters sized for the supplies and equipment each room uses.',
+        'th-mill', 'Real Medico photo: exam room millwork at Babylon by TELUS Health, Vancouver')]),
+     ('Around the visit', 'The rest of the clinic.', [
+       ('Waiting room', 'For the patients who come in.',
+        'Seating, a screen and a calm space for the patients who come in.',
+        'th-wait', 'Real Medico photo: the waiting room at Babylon by TELUS Health, Victoria'),
+       ('After opening', 'By the team that built it.',
+        'Repairs, changes and new rooms as the practice grows.',
+        'th-after', 'Real Medico photo: the waiting area at Babylon by TELUS Health, Victoria')]),
+    ]),
 }
 
 
@@ -273,7 +312,23 @@ def no_epic(s):
     return s
 
 
-FIX = {'veterinary-clinic-construction': no_epic}
+def th_seen(s):
+    """Telehealth: "See it built" shows the two Babylon by TELUS Health clinics, not an optometry and a vet project."""
+    from lib import pic
+    if 'portfolio-2/babylon-by-telus-health/' in s[s.find('<section class="seen'):]:
+        return s
+    i = s.find('<div class="grid3"', s.find('<section class="seen')); j = s.index('</div> </div>', i)
+    C = 'data-astro-cid-mspuyifq'
+    def card(slug, base, name, meta):
+        p = pic(base, f'{name}, finished clinic', '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw').replace('<picture ', '<picture class="pcard-img" ', 1).replace(' loading="lazy"', ' loading="lazy"')
+        return (f'<a class="pcard clip-in" href="{B}/portfolio-2/{slug}/" data-types="medical-clinic" {C}> {p} <span class="pcard-cap glass" {C}> '
+                f'<span class="pcard-name" {C}>{name}</span> <span class="pcard-meta" {C}>{meta}</span> </span> </a>')
+    g = ('<div class="grid3" data-astro-cid-fzx4jmue>' + card('babylon-by-telus-health', 'img/2021/09/babylon_pure_19-1', 'Babylon by TELUS Health', 'Vancouver, BC, 900 sq ft')
+         + ' ' + card('babylon-by-telus-health-victoria', 'img/2021/09/Telus-Victoria-25', 'Babylon by TELUS Health', 'Victoria, BC, 1,475 sq ft') + ' ')
+    return s[:i] + g + s[j:]
+
+
+FIX = {'veterinary-clinic-construction': no_epic, 'telehealth-equipment-integration': th_seen}
 
 
 def sv_page(s):
@@ -288,11 +343,22 @@ def sv_page(s):
     return s.replace('<section class="sv mist', '<section class="sx-do', 1)
 
 
+def wp_page(s):
+    """Old WordPress-template pages (Telehealth): the photo page-head becomes the banner slot and the long "page-body"
+    (core-values boilerplate, unverified promises) becomes the articles slot."""
+    if '<section class="zh' in s or '<header class="phead has-pic' not in s or '<section class="wrap page-body' not in s:
+        return s
+    i = s.find('<header class="phead has-pic'); j = s.index('</header>', i) + len('</header>')
+    s = s[:i] + '<section class="sx-hero"></section>' + s[j:]
+    i = s.find('<section class="wrap page-body'); j = s.index('</section>', i) + len('</section>')
+    return s[:i] + '<section class="sx-do"></section>' + s[j:]
+
+
 def build(page, cfg):
     p = f'{page}/index.html'
     s0 = open(p, encoding='utf-8').read()
     src = f'{B}/{page}'
-    s = section_swap(sv_page(s0), 'zh' if '<section class="zh' in s0 else 'sx-hero',
+    s = section_swap(sv_page(wp_page(s0)), 'zh' if '<section class="zh' in s0 else 'sx-hero',
                      hero(cfg['crumb'], cfg['kick'], cfg['h1'], cfg['lede'], src, cfg['hero'][0], cfg['hero'][1], cfg['wall']))
     s = section_swap(s, 'scope' if '<section class="scope' in s else 'sx-do', scope(cfg['h2'], cfg['sub'], src, cfg['arts']))
     s = install(s)

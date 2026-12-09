@@ -12,10 +12,13 @@ CLIPS={
  'z8k-air':[('DcwXSYuhK2O',22.6,1.4,0,'Ductwork in: Apra clinic and Pharmacy'),
             ('DcwXSYuhK2O',39.5,0.9,100,'Supply runs to every room: Apra')],
  'z8k-pipe':[('DcwXSYuhK2O',33.6,2.0,100,'Plumbing and electrical rough-in: Apra')],
- 'z8k-reno':[('DfAiuVhPVjr',0.0,1.3,430,'Before: Coquitlam Animal Hospital'),
-             ('DfAiuVhPVjr',4.2,2.2,480,'After: the same space, finished')],
+ # 9 Dec: building next to a clinic that stays open (Dal in the reel: "we're not affecting the business that's currently running")
+ 'z8k-reno':[('DeSikLMvIzO',20.0,1.6,400,'Phase two framing beside the open clinic: Origin Optometry'),
+             ('DeSikLMvIzO',38.2,1.5,420,'Open for patients through the work: Origin Optometry')],
  'z8k-plan':[('DZjLzMqDp4V',50.0,1.3,440,'Every change marked on the drawing: Humble Pharmacy')],
- 'z8k-comm':[('DdcIyleh-OC',27.8,1.8,400,'The final walkthrough, room by room')],
+ # 9 Dec: the Goshen reel (DdcIyleh-OC) is never-show; Axis rooms instead (MEDICO watermark sits below y 1080, cropped out)
+ 'z8k-comm':[('Dc4IzeDpHoX',4.1,0.8,560,'Reception, ready for handover: Axis Primary Care'),
+             ('Dc4IzeDpHoX',13.2,1.3,560,'Office, ready for handover: Axis Primary Care')],
  'z8k-om':[('DUeSskHk13a',6.0,0.95,480,'Handed over: iCollab Healthcare'),
            ('DUeSskHk13a',17.0,0.9,240,'Open for patients: iCollab Healthcare')],
  'z8k-final':[('Dc4IzeDpHoX',9.0,2.0,560,'Ready for patients: Axis Primary Care')],
