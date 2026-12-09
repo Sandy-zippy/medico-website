@@ -47,3 +47,7 @@
   .dd-steps{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media (min-width:1000px){.dd-how .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}.dd-howhead{position:sticky;top:120px}}
+/* pictograms on the "Built to the rules" cards */
+.sb-grid li{position:relative}
+.sb-grid li .sb-ic{display:block;width:56px;height:56px;margin:0 0 16px}
+.sb-grid li .sb-ic+b{position:absolute;right:18px;top:18px;margin:0}

@@ -5,7 +5,7 @@ take floor area, zoning usually means a development permit, existing plumbing/el
 and how Medico works (CCDC 2 fixed price, one team, drawings you already have, bank budget proposal, every trade and
 inspection, millwork in scope). Idempotent: re-run after any page rebuild. Run from the repo root."""
 import re, sys
-CSS = '<link rel="stylesheet" href="/medico-website/dal-depth.css?v=2">'
+CSS = '<link rel="stylesheet" href="/medico-website/dal-depth.css?v=3">'
 
 T = 'font-family="Inter,system-ui,sans-serif" font-weight="600"'
 G_FIT = (f'<svg viewBox="0 0 320 200" role="img" aria-label="A test fit: rooms drawn on the unit with the hallway, the way out and the accessible washroom taken off the floor area"><rect x="14" y="14" width="292" height="172" rx="8" fill="#0b2b4f"/>'
