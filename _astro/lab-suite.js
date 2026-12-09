@@ -176,8 +176,8 @@ export function createBuild(canvas, opts = {}) {
     // room names: always readable, the focused room's name brightest; sized to stay legible at every distance
     const ls = D / zoom / asp / 23;
     names.forEach((o, i) => { const f = foc[ROOMS[i][7] - 1] || 0, base = Math.max(FIN, rng(c[0], 0.2, 0.5) * (1 - rng(c[5], 0, 0.15)));
-      o.material.opacity = Math.max(anyF > 0.3 ? 0.3 * base : base, f); o.visible = o.material.opacity > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
-    signs.forEach((o, i) => { const v = eo(rng(c[5], 0.08 + i * 0.07, 0.25 + i * 0.07)) * (1 - rng(c[6], 0.85, 1)); o.material.opacity = v; o.visible = v > 0; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
+      o.material.opacity = Math.max(anyF > 0.3 ? 0.3 * base : base, f); o.visible = false; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
+    signs.forEach((o, i) => { const v = eo(rng(c[5], 0.08 + i * 0.07, 0.25 + i * 0.07)) * (1 - rng(c[6], 0.85, 1)); o.material.opacity = v; o.visible = false; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ls); });
     ticks.forEach(t => { const v = eo(rng(c[6], t.t, t.t + 0.15)); t.o.visible = v > 0; t.o.scale.setScalar(Math.max(v, 1e-4) * Math.max(1, ls)); });
     airFrame(); loop();
   }

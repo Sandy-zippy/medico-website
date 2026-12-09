@@ -200,7 +200,7 @@ export function createBuild(canvas, opts = {}) {
     dashes.forEach(d => { const v = rng(c1, 0.5 + d.userData.at * 0.4, 0.52 + d.userData.at * 0.4) * (1 - rng(c2, 0.5, 0.8)); d.visible = v > 0; d.scale.setScalar(Math.max(v, 1e-4)); });
     const nm = Math.max(rng(c1, 0.1, 0.4) * (1 - rng(c2, 0, 0.2)), rng(c5, 0.05, 0.3) * (1 - rng(c6, 0, 0.2)));
     const pl = Math.max(fin, rng(c3, 0.6, 0.9) * (1 - rng(c4, 0, 0.15)), rng(c4, 0.85, 1) * (1 - rng(c5, 0, 0.1)), rng(c6, 0.1, 0.4));
-    const ps = DI / zoom / asp / 26; pills.forEach(o => { o.material.opacity = pl; o.visible = pl > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ps); });
+    const ps = DI / zoom / asp / 26; pills.forEach(o => { o.material.opacity = pl; o.visible = false; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ps); });
     names.forEach(o => { o.material.opacity = nm * 0.92; o.visible = nm > 0.01; o.position.y = c3 > 0.5 ? 0.05 : 0.04; });
     // architectural: walls rise as a drawing, then turn solid
     wires.forEach((o, k) => grow(o, eo(rng(c2, 0.05 + (k / wires.length) * 0.45, 0.35 + (k / wires.length) * 0.45))));
