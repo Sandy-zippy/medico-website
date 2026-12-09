@@ -1,0 +1,654 @@
+{
+ "axis-primary-care": {
+  "photos": [
+   {
+    "src": "/medico-website/img/2021/09/IPqsXfEQ-1440.jpg",
+    "room": "Exterior",
+    "caption": "Corner brick building with tall glazed entry and lit clinic signage at dusk."
+   },
+   {
+    "src": "/medico-website/img/2021/09/0_VmmprA-1440.jpg",
+    "room": "Exterior",
+    "caption": "Street-level storefront with full-height windows and an illuminated fascia sign."
+   },
+   {
+    "src": "/medico-website/img/2021/09/SvRWFAAw-1440.jpg",
+    "room": "Reception",
+    "caption": "Waiting chairs facing a reception desk with under-counter lighting and upper cabinets."
+   },
+   {
+    "src": "/medico-website/img/2021/09/Axis_care_clinic_03-1-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk with LED base lighting beside a grey logo wall and TV."
+   },
+   {
+    "src": "/medico-website/img/2021/09/aP0lcIzQ-1440.jpg",
+    "room": "Exterior",
+    "caption": "Brick and metal panel frontage with backlit signage and a secured entry door."
+   },
+   {
+    "src": "/medico-website/img/2021/09/wDo8fLgw-1440.jpg",
+    "room": "Staff room",
+    "caption": "Galley kitchen with white cabinets, microwave, fridge, bar stools and water cooler."
+   },
+   {
+    "src": "/medico-website/img/2021/09/IQ5Xh9bA-1-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Grey feature wall with dimensional logo, TV and a window into the compounding lab."
+   },
+   {
+    "src": "/medico-website/img/2021/09/unnamed-file-480.jpg",
+    "room": "Waiting room",
+    "caption": "Rows of grey waiting chairs facing the reception desk and logo wall."
+   },
+   {
+    "src": "/medico-website/img/2021/09/2D8jxFFA-1440.jpg",
+    "room": "Entrance",
+    "caption": "Wood and acrylic land acknowledgement plaque mounted beside a storefront window."
+   },
+   {
+    "src": "/medico-website/img/2021/09/ZX908-Wg-1440.jpg",
+    "room": "Staff room",
+    "caption": "Kitchenette with white upper cabinets, quartz counter, sink, dishwasher and fridge."
+   },
+   {
+    "src": "/medico-website/img/2021/09/0XdXLe7w-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with sink cabinet, wall diagnostic set, exam table and computer desk."
+   },
+   {
+    "src": "/medico-website/img/2021/09/Axis_care_clinic_15-1440.jpg",
+    "room": "Office",
+    "caption": "Office with two desks, dual monitors, task chairs and roller blinds."
+   },
+   {
+    "src": "/medico-website/img/2021/09/VT5CacrQ-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Window-side waiting area with bench seating, chairs and reception desk beyond."
+   },
+   {
+    "src": "/medico-website/img/2021/09/AVkSdzLw-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room sink counter with open shelving, paper towel and sanitizer dispensers."
+   },
+   {
+    "src": "/medico-website/img/2021/09/nni6wQxQ-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Waiting room with bench under the windows, chair rows and grey feature wall."
+   },
+   {
+    "src": "/medico-website/img/2021/09/2feTniQA-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with computer workstation, sink cabinets, exam table and guest chairs."
+   },
+   {
+    "src": "/medico-website/img/2021/08/Axis_care_clinic_01sssss-480.jpg",
+    "room": "Waiting room",
+    "caption": "Waiting chairs in rows leading to a reception desk with backlit millwork."
+   },
+   {
+    "src": "/medico-website/img/2021/09/oJMfbLCg-1440.jpg",
+    "room": "Exam room",
+    "caption": "Compact exam room with exam table, wall diagnostic set and grey side chair."
+   },
+   {
+    "src": "/medico-website/img/2021/09/HBP0Cvng-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with timber column, sit-stand workstation, step stool and exam table."
+   },
+   {
+    "src": "/medico-website/img/2021/09/Axis_care_clinic_10-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with wall-mounted monitor arm, sink cabinets and exam table."
+   }
+  ],
+  "rooms_summary": [
+   "Exterior",
+   "Entrance",
+   "Reception",
+   "Waiting room",
+   "Exam room",
+   "Office",
+   "Staff room"
+  ],
+  "flags": [
+   "Near-duplicate: unnamed-file-480 and Axis_care_clinic_01sssss-480 are the same waiting-room view; both are 480 px files and look soft at large sizes.",
+   "Waiting room shown 5 times (IQ5Xh9bA-1, unnamed-file-480, VT5CacrQ, nni6wQxQ, Axis_care_clinic_01sssss-480).",
+   "2D8jxFFA (land acknowledgement plaque) text is partly lost in reflection; weak portfolio image."
+  ]
+ },
+ "smile-plus-dentistry-surrey-bc": {
+  "photos": [
+   {
+    "src": "/medico-website/img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-1-900.jpg",
+    "room": "Reception",
+    "caption": "Curved fluted reception desk with cove lighting and pendant bulbs."
+   },
+   {
+    "src": "/medico-website/img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.21-683.jpg",
+    "room": "Operatory",
+    "caption": "Operatory with tan dental chair, delivery unit, overhead light and glass door."
+   },
+   {
+    "src": "/medico-website/img/2026/02/WhatsApp-Image-2026-03-01-at-01.06.20-683.jpg",
+    "room": "Operatory",
+    "caption": "Operatory sink counter with monitor, upper cabinets and window blind."
+   }
+  ],
+  "rooms_summary": [
+   "Reception",
+   "Operatory"
+  ],
+  "flags": [
+   "Only 3 photos, from WhatsApp images (683-900 px); thin set with no exterior or waiting room."
+  ]
+ },
+ "woodland-veterinary-clinic-vancouver-bc": {
+  "photos": [
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-02-1440.jpg",
+    "room": "Exterior",
+    "caption": "Brick storefront with black-framed windows, steel canopy and lit Woodland signage."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-31-1440.jpg",
+    "room": "Sterilization",
+    "caption": "Prep room with oak lower cabinets, large sink, pull-down faucet and autoclave."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-12-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Window bench seating with leather cushions and display shelves along a hallway."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-01-1440.jpg",
+    "room": "Exterior",
+    "caption": "Clinic entry under a steel canopy with raised letter signage and glass door."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-21-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with green accent wall, fold-down exam table and globe sconces."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-26-1440.jpg",
+    "room": "Treatment room",
+    "caption": "Open treatment area with oak casework, sink counter, wet table and kennel bank."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-04-1440.jpg",
+    "room": "Reception",
+    "caption": "Tiled reception desk under hanging greenery with black dome pendants and windows."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-06-1440.jpg",
+    "room": "Reception",
+    "caption": "Rounded tiled reception desk with quartz top, oak credenza and hanging greenery."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-09-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk with quartz top beside a leather sofa and slatted wood wall."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-29-1440.jpg",
+    "room": "Surgery",
+    "caption": "Scrub sink with oak cabinet beside a viewing window into the surgery suite."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-08-1440.jpg",
+    "room": "Reception",
+    "caption": "Rounded reception desk with tiled base under hanging greenery and dome pendants."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-13-1440.jpg",
+    "room": "Hallway",
+    "caption": "Oak-clad arched opening with cushioned bench, reception visible beyond."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-32-1440.jpg",
+    "room": "Clinic interior",
+    "caption": "Fluted glass door with tall black pull handle."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-22-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with green walls, oak cabinets, fold-down table and slatted wood screen."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-14-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Arched oak nook with built-in cushioned bench outside exam room 2."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-25-1440.jpg",
+    "room": "Lab",
+    "caption": "Lab and dispensary shelving with microscope, counter and island with bar stools."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-07-1440.jpg",
+    "room": "Reception",
+    "caption": "Tiled reception desk and oak credenza set against floor-to-ceiling windows."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-03-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk with task chairs, leather sofa and oak cabinets under hanging greenery."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-10-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Leather sofa in front of a full-height window with slatted wood panel."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-27-1440.jpg",
+    "room": "Treatment room",
+    "caption": "Treatment counter with grated wet table, sink, kennels and supply shelving."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-05-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk with walk-on scale platform at exam room 1's glass door."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-15-1440.jpg",
+    "room": "Hallway",
+    "caption": "Hallway with oak arch, built-in window benches and floating shelves."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-18-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Coffee nook with oak cabinets, beverage fridge and floating shelves by exam room 3."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-16-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Window bench with oak cabinets and floating retail shelves."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-17-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Retail shelving and arched bench nook under hanging greenery."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-28-1440.jpg",
+    "room": "Treatment room",
+    "caption": "Treatment area with island sink, open shelving and stainless kennel bank."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-30-1440.jpg",
+    "room": "Surgery",
+    "caption": "Surgery suite with dual surgical lights, stainless table and oak storage cabinets."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-20-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with slatted wood wall, built-in bench and fold-down exam table."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-11-1440.jpg",
+    "room": "Waiting room",
+    "caption": "Built-in window bench flanked by coffee counter and retail shelving."
+   },
+   {
+    "src": "/medico-website/img/2026/05/Woodland-veterinary-19-1440.jpg",
+    "room": "Exam room",
+    "caption": "Green exam room with upholstered bench, fold-down table and slatted wall."
+   }
+  ],
+  "rooms_summary": [
+   "Exterior",
+   "Reception",
+   "Waiting room",
+   "Hallway",
+   "Exam room",
+   "Treatment room",
+   "Surgery",
+   "Sterilization",
+   "Lab"
+  ],
+  "flags": [
+   "Reception shown 7 times (Woodland-04, 06, 07, 08, 09, 03, 05); treatment area 3 times (26, 27, 28).",
+   "Woodland-veterinary-32 is a fluted-glass door detail with no room context."
+  ]
+ },
+ "mishe-optometry-surrey-bc": {
+  "photos": [
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-01-1440.jpg",
+    "room": "Optical display",
+    "caption": "Frame display walls with oak cabinets and two quartz dispensing desks."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-11-1440.jpg",
+    "room": "Optical display",
+    "caption": "Wood slat ceiling with linear pendants and globe lights."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-27-1440.jpg",
+    "room": "Washroom",
+    "caption": "Washroom with charcoal herringbone tile, wall-hung sink, mirror and grab bar."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-14-1440.jpg",
+    "room": "Optical display",
+    "caption": "Lit cube display and floating shelves holding eyeglass frames."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-05-1440.jpg",
+    "room": "Optical display",
+    "caption": "Lit frame cubbies and floating shelves above oak cabinets with glass case."
+   },
+   {
+    "src": "/medico-website/img/2023/05/mishe-optometry-34-1440.jpg",
+    "room": "Exterior",
+    "caption": "Brick storefront with glass canopy and glazed double entry doors."
+   },
+   {
+    "src": "/medico-website/img/2023/05/mishe-optometry-29-1440.jpg",
+    "room": "Reception",
+    "caption": "Entry with marble-pattern wall graphic, compact reception desk and framed certificates."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-09-1440.jpg",
+    "room": "Optical display",
+    "caption": "Lit floating shelves holding rows of eyeglass frames."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-02-1440.jpg",
+    "room": "Optical display",
+    "caption": "Dispensing desks with quartz waterfall tops in front of frame displays."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-28-1440.jpg",
+    "room": "Washroom",
+    "caption": "Wall-hung sink with black faucet against charcoal herringbone tile."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-12-1440.jpg",
+    "room": "Optical display",
+    "caption": "Stepped floating shelves with downlights displaying eyeglass frames."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-03-1440.jpg",
+    "room": "Optical display",
+    "caption": "Long oak cabinet run with frame shelving and two dispensing workstations."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-10-1440.jpg",
+    "room": "Optical display",
+    "caption": "Oak cabinets with black pulls and a glass sunglass display case."
+   },
+   {
+    "src": "/medico-website/img/2023/05/mishe-optometry-33-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk with oak side panel in front of a marble-pattern feature wall."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-16-1440.jpg",
+    "room": "Optical display",
+    "caption": "Quartz waterfall counter edge with oak trim and a pair of frames."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-08-1440.jpg",
+    "room": "Optical display",
+    "caption": "Pull-out sunglass drawer with glass sides and LED strip lighting."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-13-1440.jpg",
+    "room": "Optical display",
+    "caption": "White display cube with black interior and glass shelf holding frames."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-15-1440.jpg",
+    "room": "Optical display",
+    "caption": "Quartz counter corner with oak edge trim and two pairs of frames."
+   },
+   {
+    "src": "/medico-website/img/2023/05/mishe-optometry-32-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk with oak panel and laptop before a marble-pattern wall."
+   },
+   {
+    "src": "/medico-website/img/2023/05/mishe-optometry-31-1440.jpg",
+    "room": "Entrance",
+    "caption": "Entry with built-in window bench, moss mirror and reception beyond."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-04-1440.jpg",
+    "room": "Optical display",
+    "caption": "Symmetrical frame wall with lit cubbies, mirrors and oak cabinets below."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-22-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam chair with slit lamp and phoropter on a refraction stand."
+   },
+   {
+    "src": "/medico-website/img/2023/05/mishe-optometry-30-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk beside a marble-pattern wall with certificates and coat rack."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-06-1440.jpg",
+    "room": "Optical display",
+    "caption": "Corner frame display with lit cubbies, mirror and oak cabinets."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-23-1440.jpg",
+    "room": "Pretest room",
+    "caption": "Retinal imaging device on a mobile stand with a black task chair."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-24-1440.jpg",
+    "room": "Kitchenette",
+    "caption": "Oak base cabinets with quartz counter, undermount sink and white upper cabinets."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-25-1440.jpg",
+    "room": "Kitchenette",
+    "caption": "Close view of undermount sink, black faucet and coffee machine on quartz."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-20-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with oak cabinets, wall screen, slit lamp and exam chair."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-17-1440.jpg",
+    "room": "Pretest room",
+    "caption": "Pretest room with sink counter, oak cabinets and autorefractor table."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-19-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam room with sink, computer desk, upper cabinets and exam chair with phoropter."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-21-1440.jpg",
+    "room": "Exam room",
+    "caption": "Exam chair with slit lamp, phoropter stand and wall-mounted screen."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-26-1440.jpg",
+    "room": "Clinic interior",
+    "caption": "Oak cabinets with sink, phone and printer niche under white uppers."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-18-1440.jpg",
+    "room": "Pretest room",
+    "caption": "Pretest room with contact lens trays, sink cabinets and autorefractor table."
+   },
+   {
+    "src": "/medico-website/img/2022/08/mishe-optometry-07-1440.jpg",
+    "room": "Optical display",
+    "caption": "Long lit frame shelves above oak cabinets with a glass display case."
+   }
+  ],
+  "rooms_summary": [
+   "Exterior",
+   "Entrance",
+   "Reception",
+   "Optical display",
+   "Exam room",
+   "Pretest room",
+   "Kitchenette",
+   "Washroom"
+  ],
+  "flags": [
+   "Near-duplicate: mishe-optometry-17 and mishe-optometry-18 are the same pretest room.",
+   "Reception shown 4 times (29, 33, 32, 30); washroom twice (27, 28); kitchenette twice (24, 25).",
+   "Third-party brand names visible: Optos/Nikon retinal imager (mishe-23), contact lens trial trays (17, 18), branded frame box on shelf (mishe-12).",
+   "Several close-up detail shots (16, 08, 13, 15) carry little room context."
+  ]
+ },
+ "meadowcure-pharmacy-coffee-victoria-bc": {
+  "photos": [
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-3-1-1440.jpg",
+    "room": "Cafe",
+    "caption": "Coffee counter with slatted oak front, quartz top and retail shelving along it."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-4-1-1440.jpg",
+    "room": "Cafe",
+    "caption": "Quartz counter with slatted base leading to the coffee bar and retail aisles."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-13-1-1440.jpg",
+    "room": "Exterior",
+    "caption": "Corner storefront with green window graphics and a projecting pharmacy sign."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-14-1-1440.jpg",
+    "room": "Exterior",
+    "caption": "Street frontage with glazed storefront, entry steps and landscaped planters."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-1-1-1440.jpg",
+    "room": "Cafe",
+    "caption": "Cafe counter with pastry case, slatted oak millwork and wood seating area."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-2-1-1440.jpg",
+    "room": "Cafe",
+    "caption": "Window seating with wood chairs beside the cafe counter and glass entry."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-9-1-1440.jpg",
+    "room": "Dispensary",
+    "caption": "Dispensary with oak shelving, counter workstations and a stool."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-5-1-1440.jpg",
+    "room": "Retail aisles",
+    "caption": "Slatwall retail aisles with oak shelving and hanging category signs."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-11-1-1440.jpg",
+    "room": "Clinic interior",
+    "caption": "Room with two vessel sinks, arched mirrors and a long oak table."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-10-1-1440.jpg",
+    "room": "Office",
+    "caption": "Desk workstation with wood chairs beside frosted window graphics."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-8-1-1440.jpg",
+    "room": "Pharmacy counter",
+    "caption": "Drop-off counter with lit oak shelving and pharmacy wall sign."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-6-1-1440.jpg",
+    "room": "Pharmacy counter",
+    "caption": "Pick-up counter with oak millwork, fridge and shelving beyond."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-7-1-1440.jpg",
+    "room": "Pharmacy counter",
+    "caption": "Lit oak shelving run with drop-off counter and half doors."
+   },
+   {
+    "src": "/medico-website/img/2026/02/Meadowcure-12-1-1440.jpg",
+    "room": "Washroom",
+    "caption": "Accessible washroom with grab bars, wall-hung sink, desk ledge and chair."
+   }
+  ],
+  "rooms_summary": [
+   "Exterior",
+   "Cafe",
+   "Retail aisles",
+   "Pharmacy counter",
+   "Dispensary",
+   "Office",
+   "Washroom"
+  ],
+  "flags": [
+   "Mirrored window text seen from inside: Meadowcure-10 ('where wellness meets the perfect brew') and Meadowcure-12 ('Naloxone Training').",
+   "Retail shots show third-party product packaging brands (Meadowcure-3, 4, 5, 7, 8).",
+   "Meadowcure-11 (two vessel sinks, arched mirrors, long table) room purpose unclear; labelled Clinic interior."
+  ]
+ },
+ "legend-physiotherapy-and-wellness-surrey-bc": {
+  "photos": [
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-02-1440.jpg",
+    "room": "Reception",
+    "caption": "White reception desk with logo panel, file cabinet and waiting chairs."
+   },
+   {
+    "src": "/medico-website/img/2023/05/4NaUqUs4-1440.jpg",
+    "room": "Exterior",
+    "caption": "Brick storefront with steel canopy and window graphics listing services."
+   },
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-06-1440.jpg",
+    "room": "Hallway",
+    "caption": "Hallway with open doorways into treatment rooms and a washroom at the end."
+   },
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-01-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk with logo, black file cabinet and two waiting chairs."
+   },
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-03-1440.jpg",
+    "room": "Reception",
+    "caption": "Reception desk and three waiting chairs with wall logo behind."
+   },
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-08-1440.jpg",
+    "room": "Washroom",
+    "caption": "Washroom with wall-hung sink, mirror, grab bar and wall cabinet."
+   },
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-04-1440.jpg",
+    "room": "Treatment room",
+    "caption": "Treatment room with adjustable table, therapy units, cart and open shelving."
+   },
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-07-1440.jpg",
+    "room": "Treatment room",
+    "caption": "Treatment room with adjustable table, therapy unit and anatomy posters."
+   },
+   {
+    "src": "/medico-website/img/2022/08/legend-physiotherapy-05-1440.jpg",
+    "room": "Treatment room",
+    "caption": "Treatment room with towel shelving, therapy cart, unit and treatment table."
+   }
+  ],
+  "rooms_summary": [
+   "Exterior",
+   "Reception",
+   "Hallway",
+   "Treatment room",
+   "Washroom"
+  ],
+  "flags": [
+   "4NaUqUs4 (exterior) shows heavy window signage incl. a partial phone number and service list.",
+   "legend-physiotherapy-07 shows a reversed LEGEND window decal through the glass.",
+   "Reception shown 3 times (02, 01, 03)."
+  ]
+ }
+}
