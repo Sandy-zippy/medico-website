@@ -1,0 +1,30 @@
+/* Dal 5 Dec depth sections (10 Dec): three checks before the lease, and how Medico works */
+.dd{padding:clamp(64px,8vw,115px) 0;background:#fff;color:#0b1a33;font-family:Inter,system-ui,sans-serif}
+.dd .wrap{width:min(100% - 2*var(--gutter,24px),var(--container,1280px));margin-inline:auto}
+.dd-k{margin:0 0 10px;font:600 .8125rem/1.2 var(--display,"Inter Tight",Inter,sans-serif);color:#1A73BB}
+.dd h2{margin:0;font:700 clamp(2rem,4vw,3.25rem)/1.02 var(--display,"Inter Tight",Inter,sans-serif);letter-spacing:-.035em;color:#0b1a33;max-width:20ch;text-wrap:balance}
+.dd-lead{margin:14px 0 0;color:#4a5a70;font-size:1.05rem;line-height:1.55;max-width:58ch}
+.dd-rows{list-style:none;margin:44px 0 0;padding:0;counter-reset:dd;border-top:1px solid #dfe6ef}
+.dd-rows>li{counter-increment:dd;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0;border-bottom:1px solid #dfe6ef}
+.dd-rows>li:before{content:counter(dd);font:700 clamp(2.5rem,5vw,4rem)/.9 var(--display,"Inter Tight",Inter,sans-serif);letter-spacing:-.05em;color:#1A73BB}
+.dd-q h3{margin:0;font:700 clamp(1.25rem,2vw,1.6rem)/1.15 var(--display,"Inter Tight",Inter,sans-serif);letter-spacing:-.02em;color:#0b1a33;max-width:24ch}
+.dd-q p{margin:10px 0 0;color:#4a5a70;font-size:1rem;line-height:1.55;max-width:52ch}
+.dd-c{background:linear-gradient(135deg,#1A73B7,#0C4379);color:#fff;border-radius:18px;padding:20px 22px}
+.dd-c span{display:block;font:600 .8125rem/1.2 var(--display,"Inter Tight",Inter,sans-serif);color:#bfe2fb;margin-bottom:8px}
+.dd-c p{margin:0;font:600 1.05rem/1.4 var(--display,"Inter Tight",Inter,sans-serif);color:#fff}
+.dd-c p.dd-x{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font:400 .95rem/1.5 Inter,system-ui,sans-serif;color:#e3f0fb}
+.dd-how{background:#f3f6fa}
+.dd-how .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.dd-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 0;max-width:520px}
+.dd-two span{display:block;background:#fff;border:1px solid #e3e9f1;border-radius:14px;padding:14px 16px;font:600 1rem/1.35 var(--display,"Inter Tight",Inter,sans-serif);color:#0b1a33}
+.dd-two b{display:block;font:600 .8125rem/1.2 var(--display,"Inter Tight",Inter,sans-serif);color:#1A73BB;margin-bottom:6px}
+.dd-dl{margin:0;border-top:1px solid #d5deea}
+.dd-dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid #d5deea}
+.dd-dl dt{font:700 1rem/1.3 var(--display,"Inter Tight",Inter,sans-serif);color:#0b1a33}
+.dd-dl dd{margin:0;color:#4a5a70;font-size:1rem;line-height:1.55}
+.dd-dl a{color:#1A73BB;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:760px){
+  .dd-rows>li{grid-template-columns:84px minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start;padding:34px 0}
+  .dd-dl>div{grid-template-columns:190px minmax(0,1fr);gap:24px}
+}
+@media (min-width:1000px){.dd-how .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}.dd-howhead{position:sticky;top:120px}}
