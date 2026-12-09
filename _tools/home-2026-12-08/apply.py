@@ -34,11 +34,11 @@ count = {}
 # exam and work-area photos cropped to something else. One clear photo per room; work area dropped
 # (its only photo is a tall autoclave close-up). (room, photo, alt, object-position)
 ROOMS = [
-    ('Reception', 'freya-medical-surrey-2', 'Reception at Freya Medical, Surrey', '50% 55%'),
-    ('Waiting Room', 'freya-medical-surrey-4-waiting', 'Waiting area sofa at Freya Medical, Surrey', '50% 60%'),
-    ('Exam Room', 'freya-medical-surrey-9', 'Exam room at Freya Medical, Surrey', '50% 65%'),
-    ('Staff Room', 'freya-medical-surrey-13', 'Staff room at Freya Medical, Surrey', '70% 60%'),
-    ('Hallway', 'freya-medical-surrey-7', 'Hallway at Freya Medical, Surrey', '50% 60%'),
+    ('Reception', 'freya-medical-surrey-2', 'Reception at Freya Medical, Surrey', '50% 50%'),
+    ('Waiting Room', 'freya-medical-surrey-4', 'Waiting area and reception at Freya Medical, Surrey', '50% 50%'),
+    ('Exam Room', 'freya-medical-surrey-9', 'Exam room at Freya Medical, Surrey', '50% 50%'),
+    ('Staff Room', 'freya-medical-surrey-13', 'Staff room at Freya Medical, Surrey', '50% 50%'),
+    ('Hallway', 'freya-medical-surrey-7', 'Hallway at Freya Medical, Surrey', '50% 50%'),
 ]
 FW = [480, 960, 1440, 2048, 2400]
 
@@ -86,6 +86,12 @@ def walk(s):
                '.walk .wk-head p{color:#fff;opacity:.92}</style>')
         s = s.replace('</head>', css + '</head>', 1)
         count['walk-through headline legibility'] = 1
+    # Dal + Sandy 9 Dec: the rooms felt "zoomed in". No scale-up and whole-room framing on every screen.
+    if 'id="zs-walk-whole"' not in s:
+        css = ('<style id="zs-walk-whole">.walk .wk-img img{transform:none!important}'
+               '@media(max-width:767px){.walk .wk-img,.walk .wk-img picture,.walk .wk-img img{aspect-ratio:3/2!important;height:auto!important}}</style>')
+        s = s.replace('</head>', css + '</head>', 1)
+        count['walk-through whole rooms'] = 1
     return s
 
 
