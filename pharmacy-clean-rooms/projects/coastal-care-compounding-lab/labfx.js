@@ -105,7 +105,7 @@ const PATHS = [
   [[950, 905], [950, 760], [1058, 760], [1150, 760], [1160, 700], [1160, 616], [1160, 470]],
 ];
 // night plan: lit floors glow by pressure (blue rises, indigo sinks)
-const GLOW = { 1: '#7cc4ff', 2: '#3d9bf0', 3: '#1f7fe0', 4: '#7d86f2', 5: '#5560e6' };
+const GLOW = { 1: '#7cc4ff', 2: '#3d9bf0', 3: '#1f7fe0', 4: '#e39a3a', 5: '#c97a1e' };
 function roomColour(id) { return C(GLOW[id] || '#2a4d72'); }
 const DARK = C('#1b3b5e');
 
@@ -244,7 +244,6 @@ function box(group, x1, y1, x2, y2, z1, z2, mat, edge = true) {
   const m = new THREE.Mesh(g, mat);
   m.position.set((BX(x1) + BX(x2)) / 2, (BY(y1) + BY(y2)) / 2, (z1 + z2) / 2);
   m.castShadow = m.receiveShadow = true; group.add(m);
-  if (edge) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), group.userData.edge); e.position.copy(m.position); group.add(e); }
   return m;
 }
 function pipe(group, pts, r, mat, z = 0) {
@@ -258,24 +257,24 @@ export function building(stage, { reduced = false } = {}) {
   const s = makeStage(stage, {
     reduced, corners,
     view: (narrow) => ({ theta: narrow ? 0.5 : 0.42, phi: narrow ? 1.1 : 1.12, target: new THREE.Vector3(0, BY(280), 0) }),
-    hemi: [0xffffff, 0xc4d0dc, 1.6], sunI: 2.4,
+    hemi: [0x8fb2de, 0x0c1a2e, 0.55], sunI: 1.1,
   });
   if (!s) return null;
   const { scene } = s; stage._cam = s.camera;
 
   const greyE = new THREE.LineBasicMaterial({ color: '#9fb0c2' });
   const blueE = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.6 });
-  const shellMat = new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 0.95 });
+  const shellMat = new THREE.MeshStandardMaterial({ color: '#0c2b4f', roughness: 0.5 });
   const glass = new THREE.MeshStandardMaterial({ color: '#eef3f8', transparent: true, opacity: 0.1, depthWrite: false });
   glass.visible = false; // end walls and roof shown as outlines only
-  const conc = new THREE.MeshStandardMaterial({ color: '#eef2f6', roughness: 0.95 });
-  const cutF = new THREE.MeshStandardMaterial({ color: '#1a73bb', roughness: 1 });
-  const podMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 });
-  const greyMat = new THREE.MeshStandardMaterial({ color: '#e3e9ef', roughness: 0.8 });
+  const conc = new THREE.MeshStandardMaterial({ color: '#0c2b4f', roughness: 0.5 });
+  const cutF = new THREE.MeshStandardMaterial({ color: '#1a73bb', emissive: '#1a73bb', emissiveIntensity: 1.2, roughness: 1 });
+  const podMat = new THREE.MeshStandardMaterial({ color: '#f4efe4', emissive: '#ffdba6', emissiveIntensity: 0.42, roughness: 0.5 });
+  const greyMat = new THREE.MeshStandardMaterial({ color: '#33475e', roughness: 0.8 });
 
   // existing building (not ours): back wall, side walls cut low, roof as glass, mezzanine deck
   const bldg = new THREE.Group(); bldg.userData.edge = greyE; scene.add(bldg);
-  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, new THREE.MeshStandardMaterial({ color: '#f6f8fb', roughness: 1 }));
+  box(bldg, 40, 100, 1160, 470, -DEPTH / 2 - 0.6, -DEPTH / 2, new THREE.MeshStandardMaterial({ color: '#0f3156', roughness: 0.6 }));
   // end walls and roof are cut: solid concrete at the back, dark cut faces where the section slices them
   box(bldg, 22, 100, 40, 470, -DEPTH / 2, -DEPTH / 2 + 7, conc);
   box(bldg, 1160, 100, 1178, 470, -DEPTH / 2, -DEPTH / 2 + 7, conc);
@@ -285,8 +284,10 @@ export function building(stage, { reduced = false } = {}) {
   box(bldg, 1160, 100, 1178, 470, -DEPTH / 2 + 7.25, DEPTH / 2, glass);
   box(bldg, 22, 88, 1178, 100, -DEPTH / 2, DEPTH / 2, glass);
   box(bldg, 780, 290, 1160, 302, -DEPTH / 2, DEPTH / 2, greyMat);
-  const ground = new THREE.Mesh(new THREE.BoxGeometry(BX(1200) - BX(0), 0.4, DEPTH + 8), new THREE.MeshStandardMaterial({ color: '#e9eef3', roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(BX(1200) - BX(0), 0.4, DEPTH + 8), new THREE.MeshStandardMaterial({ color: '#060f1e', roughness: 1 }));
   ground.position.set(0, BY(512), 0); ground.receiveShadow = true; scene.add(ground);
+  { const rim = new THREE.Mesh(new THREE.BoxGeometry(BX(1200) - BX(0) + 0.3, 0.08, DEPTH + 8.3), new THREE.MeshStandardMaterial({ color: '#1a73bb', emissive: '#1a73bb', emissiveIntensity: 2 })); rim.position.set(0, BY(512) - 0.2, 0); scene.add(rim);
+    const warm = new THREE.PointLight(0xffd9a0, 260, 60, 1.6); warm.position.set(BX(400), BY(150), 10); scene.add(warm); }
 
   // the pod and its air handler (supplied with the pod)
   const pod = new THREE.Group(); pod.userData.edge = greyE; scene.add(pod);
@@ -301,7 +302,7 @@ export function building(stage, { reduced = false } = {}) {
   const parts = {};
   const mk = (k) => {
     const g = new THREE.Group(); g.userData.edge = blueE; g.userData.part = k; scene.add(g);
-    g.userData.mat = new THREE.MeshStandardMaterial({ color: '#2f86d6', roughness: 0.4, metalness: 0.1, emissive: '#1a73bb', emissiveIntensity: 0, transparent: true, opacity: 1 });
+    g.userData.mat = new THREE.MeshStandardMaterial({ color: '#1a73bb', roughness: 0.4, metalness: 0.1, emissive: '#1a73bb', emissiveIntensity: 0.3, transparent: true, opacity: 1 });
     parts[k] = g; return g;
   };
   let g = mk('slab'); const sm = g.userData.mat;
@@ -349,14 +350,14 @@ export function building(stage, { reduced = false } = {}) {
     if (ext !== null) intro = Math.min(1, ext * 1.25);
     else if (s.started && intro < 1) { if (i0 === null) i0 = now; intro = Math.min(1, (now - i0) / 2600); }
     order.forEach((k, i) => {
-      const local = ext !== null ? ease(Math.max(0, Math.min(1, ext * 6.4 - i))) : ease(Math.max(0, Math.min(1, intro * 1.6 - i * 0.12)));
+      const local = 1; // opens finished: every part is in place, scroll lifts each one out in turn
       const grp = parts[k];
       pull[k] += ((sel === k ? 1 : 0) - pull[k]) * Math.min(1, dt * 6);
       grp.position.set(0, (1 - local) * 14 + pull[k] * 0.8, pull[k] * 5);
       const m = grp.userData.mat;
       m.opacity = (0.15 + 0.85 * local) * (sel && sel !== k ? 0.4 : 1);
-      m.emissiveIntensity = sel === k ? 0.5 + Math.sin(now / 260) * 0.15 : 0.08;
-      m.color.lerp(C(sel === k ? '#1f8cf0' : sel ? '#9fb2c6' : '#2f86d6'), 0.12);
+      m.emissiveIntensity = sel === k ? 1.5 + Math.sin(now / 260) * 0.3 : 0.3;
+      m.color.lerp(C(sel === k ? '#7cc0f0' : sel ? '#1b4a78' : '#1a73bb'), 0.12);
     });
     // narrow screens: move in on the selected part
     const close = false;
