@@ -213,6 +213,35 @@ PAGES = {
         'Kennels for animals staying in, in their own room.',
         'vet-kennel', 'Real Medico photo: kennels at Coquitlam Animal Hospital')]),
     ]),
+ 'maintenance': dict(
+    crumb='Clinic Maintenance', kick='Clinic maintenance', h1='Clinic maintenance and expansions',
+    lede='Repairs, refreshes and the next phase, by the team that built your clinic. Origin Optometry called us back after ten years.',
+    hero=('mnt-hero', RV + 'phase two of Origin Optometry in Nanaimo, framing and rough-in next door to the reception that stays open'),
+    wall=['img/2022/08/legend-physiotherapy-02', 'img/2022/10/restore-sports-medicine-clinic_04', 'img/2022/11/CPRI-02',
+          'img/2023/02/Marine-and-Fraser-Veterinary-Clinic-01', 'img/2025/06/iCollab-Healthcare-19-1', 'img/2026/05/Woodland-veterinary-04',
+          'img/2024/03/Mt-Pleasant-Optometry-13-1', 'img/2021/09/Coastal_care_pharmacy_06-1', 'img/2026/02/Shangyee-Wellness-01-1',
+          'img/2023/01/Divine-Pharmacy-Medical-Clinic-03', 'img/2026/11/freya/freya-medical-surrey-2', 'img/2024/08/Harvard-Place-Medical-Clinic-01',
+          'img/2022/08/legend-physiotherapy-06', 'img/2024/10/coquitlam-animal-hospital-04', 'img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-01'],
+    h2='What we help with', sub='Small fixes to the next phase of your clinic. Open any line for the detail.',
+    arts=[
+     ('Changes as you grow', 'Origin Optometry, ten years on.', [
+       ('Phase two next door', 'Built beside a clinic that stays open.',
+        'We built Origin Optometry in Nanaimo ten years ago. Phase two is going up next door while the clinic keeps seeing patients. When it is done, one wall comes out and the two halves become one.',
+        'mnt-phase', RV + 'phase two framing at Origin Optometry'),
+       ('New rooms', 'Room for a growing practice.',
+        'New exam rooms, moved walls and extra storage.',
+        'mnt-rooms', 'Real Medico photo: an exam room at Axis Primary Care')]),
+     ('Repairs and refreshes', 'Small fixes, by the team that built it.', [
+       ('Repairs after opening', 'Wear and the things that break.',
+        'Deficiencies, wear and the things that break in a busy clinic.',
+        'mnt-fix', 'Real Medico photo: a treatment room at Legend Physiotherapy and Wellness'),
+       ('Small renovations', 'Finishes, millwork and lighting.',
+        'Refreshes to finishes, millwork and lighting.',
+        'mnt-reno', 'Real Medico photo: exam room millwork at Integra Eyecare Centre'),
+       ('Trades and permits', 'One team runs it.',
+        'We coordinate the trades and any city requirements the work needs.',
+        'mnt-trades', 'Real Medico photo: reception at White Rock Optometry')]),
+    ]),
 }
 
 
@@ -247,11 +276,23 @@ def no_epic(s):
 FIX = {'veterinary-clinic-construction': no_epic}
 
 
+def sv_page(s):
+    """Service pages built on the "sv" sections (Maintenance): the page-head banner becomes the real-footage banner, the
+    intro ("sv", one photo) goes, and "sv mist" (four cards) becomes the articles. "Why the same team", the questions, "See
+    it built" and the form stay as they are."""
+    if '<section class="zh' in s or '<header class="phead has-pic svh' not in s:
+        return s
+    i = s.find('<header class="phead has-pic svh'); j = s.index('</header>', i) + len('</header>')
+    s = s[:i] + '<section class="sx-hero"></section>' + s[j:]
+    s = section_swap(s, 'sv ', '')
+    return s.replace('<section class="sv mist', '<section class="sx-do', 1)
+
+
 def build(page, cfg):
     p = f'{page}/index.html'
     s0 = open(p, encoding='utf-8').read()
     src = f'{B}/{page}'
-    s = section_swap(s0, 'zh' if '<section class="zh' in s0 else 'sx-hero',
+    s = section_swap(sv_page(s0), 'zh' if '<section class="zh' in s0 else 'sx-hero',
                      hero(cfg['crumb'], cfg['kick'], cfg['h1'], cfg['lede'], src, cfg['hero'][0], cfg['hero'][1], cfg['wall']))
     s = section_swap(s, 'scope' if '<section class="scope' in s else 'sx-do', scope(cfg['h2'], cfg['sub'], src, cfg['arts']))
     s = install(s)
@@ -261,6 +302,7 @@ def build(page, cfg):
         s = s.replace('</body>', SXJS + '</body>', 1)
     s = re.sub(r'(<img class="ft-logo" src="/medico-website/brand/the-medico-group\.png" alt="")(?! aria-hidden)', r'\1 aria-hidden="true"', s)
     s = s.replace('sizes="(min-width: 768px) 64vw, 100vw"', 'sizes="(min-width: 768px) 80vw, 100vw"')
+    s = s.replace('<meta name="zs-gate" content="web">', '')  # Maintenance carried the plain web marker; it is a landing page now
     if 'name="zs-gate"' not in s:
         s = s.replace('</title>', '</title><meta name="zs-gate" content="landing-page-build">', 1)
     if s != s0:
