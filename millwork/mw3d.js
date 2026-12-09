@@ -9,6 +9,7 @@ const TAGS = [['Solid surface top', 1, [-0.5, 1.15, 0.85], 'ttop'], ['Laminate f
 const lerp = (a, b, t) => a + (b - a) * t;
 function radial(c0, c1) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, c0); r.addColorStop(1, c1); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
+function lineTex(base, line, n, mode) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256); if (mode === 'grain') { for (let i = 0; i < 90; i++) { const x = (i * 53) % 256; g.globalAlpha = 0.05 + ((i * 7) % 10) / 100; g.fillStyle = i % 3 ? '#5a3a1a' : '#fff'; g.fillRect(x, 0, 1 + (i % 3), 256); } g.globalAlpha = 1; } else { g.strokeStyle = line; g.lineWidth = 2; const st = 256 / n; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(0, i * st); g.lineTo(256, i * st); g.moveTo(i * st, 0); g.lineTo(i * st, 256); g.stroke(); } } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
 function build(stage) {
   const canvas = stage.querySelector('canvas'), names = [...stage.querySelectorAll('.mw3d-name')], tags = [...stage.querySelectorAll('.mw3d-tag')];
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -53,6 +54,35 @@ function build(stage) {
   chair(-0.5, -0.35, Math.PI, M.seat); chair(-2.9, 1.3, -Math.PI / 2, M.dark); chair(-2.9, 2.0, -Math.PI / 2, M.dark);
   box(0.36, 0.4, 0.36, M.pot, -2.9, 0, -1.9); { const l = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 10), M.leaf); l.position.set(-2.9, 0.78, -1.9); l.castShadow = true; scene.add(l); }
   for (const x of [-1.3, -0.5, 0.3]) { box(0.012, 0.75, 0.012, M.kick, x, 1.95, 0.82, scene, false); const g = new THREE.CylinderGeometry(0.1, 0.13, 0.16, 16); const o = new THREE.Mesh(g, M.pend); o.position.set(x, 1.9, 0.82); scene.add(o); }
+
+  // ---- detail pass: finishes, hardware, edges, what sits on the counters
+  { const gr = lineTex('#c99a62', '', 0, 'grain'); M.oak.map = gr; M.oak.color.set('#ffffff'); const tl = lineTex('#d9cfc0', 'rgba(70,60,45,0.3)', 2); tl.repeat.set(4, 3); M.floor.map = tl; M.floor.color.set('#ffffff'); }
+  M.chrome = mat('#eef2f5', { metalness: 0.9, roughness: 0.16 }); M.blk = mat('#0e1620', { roughness: 0.4 }); M.edge = mat('#8a6238'); M.base = mat('#0c4379'); M.blue = glow('#1a73bb', '#1a73bb', 0.5); M.paper = glow('#ffffff', '#ffffff', 0.2);
+  const cyl = (r, h, m, x, y, z, parent = scene) => { const g = new THREE.CylinderGeometry(r, r, h, 16); g.translate(0, h / 2, 0); const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; parent.add(o); return o; };
+  // room: wall base, a framed plan on the left wall, side table between the waiting chairs
+  box(6.8, 0.1, 0.02, M.base, 0.1, 0.02, -2.34, scene, false); box(0.02, 0.1, 5.0, M.base, -3.34, 0.02, 0.2, scene, false);
+  box(0.03, 0.7, 0.9, M.blk, -3.36, 1.3, 1.65, scene, false); box(0.035, 0.6, 0.8, M.paper, -3.355, 1.35, 1.65, scene, false);
+  cyl(0.2, 0.03, M.oak, -2.9, 0.4, 1.65); cyl(0.025, 0.4, M.chrome, -2.9, 0, 1.65); box(0.2, 0.015, 0.26, M.paper, -2.9, 0.43, 1.65, scene, false);
+  // desk front: horizontal reveal, steel corner guards, lit strip under the transaction top, edge banding
+  box(2.2, 0.012, 0.012, M.kick, -0.5, 0.52, 0.93, P.front, false); box(1.0, 0.012, 0.012, M.kick, 1.1, 0.4, 0.93, P.front, false); for (const x of [-1.6, 0.6]) box(0.03, 1.05, 0.06, M.chrome, x, 0, 0.9, P.front, false); box(0.03, 0.8, 0.06, M.chrome, 1.6, 0, 0.9, P.front, false);
+  box(2.2, 0.02, 0.012, M.led, -0.5, 1.02, 0.93, P.front, false); box(0.9, 0.16, 0.012, M.blue, -0.5, 0.72, 0.93, P.front, false);
+  // transaction top: sign-in tablet on a stand, pen cup, sanitiser, card reader. Lower counter: clipboard
+  { const t = box(0.26, 0.18, 0.012, M.blk, 0.1, 1.12, 0.84, P.ttop, false); t.rotation.x = 0.5; box(0.04, 0.08, 0.04, M.chrome, 0.1, 1.1, 0.8, P.ttop, false); }
+  cyl(0.04, 0.1, M.blk, -1.35, 1.1, 0.82, P.ttop); for (const dx of [-0.012, 0.012]) cyl(0.006, 0.17, M.blue, -1.35 + dx, 1.1, 0.82, P.ttop); cyl(0.035, 0.13, M.paper, -0.9, 1.1, 0.8, P.ttop); cyl(0.012, 0.04, M.blue, -0.9, 1.23, 0.8, P.ttop);
+  box(0.24, 0.012, 0.32, M.edge, 0.95, 0.85, 0.8, P.ltop, false); box(0.21, 0.014, 0.28, M.paper, 0.95, 0.852, 0.79, P.ltop, false); box(0.1, 0.05, 0.16, M.blk, 1.35, 0.85, 0.8, P.ltop, false);
+  // worktop: cable grommets, keyboard, mouse, phone, label printer
+  for (const x of [-0.9, 0.5]) cyl(0.035, 0.006, M.blk, x, 0.74, 0.66, P.work); box(0.42, 0.015, 0.14, M.blk, -0.5, 0.74, 0.3, P.work, false); box(0.06, 0.02, 0.1, M.blk, -0.15, 0.74, 0.3, P.work, false); box(0.16, 0.06, 0.2, M.blk, 0.6, 0.74, 0.4, P.work, false); box(0.2, 0.14, 0.2, M.paper, -1.25, 0.74, 0.42, P.work, false);
+  // drawer pulls on the staff side
+  for (const x of [-1.15, 1.15]) for (const y of [0.23, 0.43, 0.63]) box(0.2, 0.015, 0.02, M.chrome, x, y, 0.17, P.carc, false);
+  // back counter: bar pulls on every door, backsplash, gooseneck tap, soap, glove boxes, adjustable feet
+  for (const x of [-1.05, -0.35, 0.35, 1.05]) box(0.016, 0.22, 0.02, M.chrome, x + (x < 0 ? 0.24 : -0.24), 0.55, -1.735, P.base, false);
+  box(2.84, 0.3, 0.02, M.stone, 0, 0.92, -2.35, P.base, false); cyl(0.014, 0.26, M.chrome, 0.7, 0.92, -2.24, P.base); box(0.024, 0.02, 0.16, M.chrome, 0.7, 1.17, -2.17, P.base, false); cyl(0.03, 0.12, M.paper, 0.4, 0.92, -2.22, P.base);
+  for (const x of [-1.1, -0.85]) box(0.2, 0.1, 0.12, M.seat, x, 0.92, -2.2, P.base, false); box(0.3, 0.02, 0.22, M.steel, -0.3, 0.92, -2.05, P.base, false);
+  // uppers: door reveals, pulls, a lit strip underneath
+  for (const x of [-0.7, 0, 0.7]) box(0.012, 0.68, 0.012, M.kick, x, 1.51, -2.008, P.upper, false); for (const x of [-0.78, -0.62, -0.08, 0.08, 0.62, 0.78]) box(0.016, 0.16, 0.02, M.chrome, x, 1.56, -2.0, P.upper, false);
+  box(2.7, 0.015, 0.03, M.led, 0, 1.485, -2.06, P.upper, false); box(2.8, 0.02, 0.36, M.edge, 0, 2.2, -2.18, P.upper, false);
+  // chair legs
+  for (const [x, z] of [[-2.9, 1.3], [-2.9, 2.0]]) for (const [dx, dz] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) box(0.03, 0.42, 0.03, M.chrome, x + dx, 0, z + dz, scene, false);
 
   let W = 1, Hh = 1, want = 0, f = [0, 0, 0, 0], vis = false, raf = 0, last = performance.now(), camNow = CAMS[0].slice(), ex = 0, eb = 0;
   const v = new THREE.Vector3();

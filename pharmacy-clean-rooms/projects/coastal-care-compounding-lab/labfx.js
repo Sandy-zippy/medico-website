@@ -298,6 +298,20 @@ export function building(stage, { reduced = false } = {}) {
   pipe(pod, [[850, 228], [640, 228], [640, 250]], 0.35, podMat, -2);
   pipe(pod, [[640, 228], [400, 228], [400, 250]], 0.35, podMat, -2);
 
+  // detail on the pod: panel joints, base channel, entry door with a vision panel, view windows, filter housings on its roof
+  { const D = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, ...o });
+    const seam = D('#cfc4b0'), chan = D('#9aa7b4', { metalness: 0.6, roughness: 0.35 }), win = D('#bfe2fb', { emissive: '#ffe9c4', emissiveIntensity: 0.9, roughness: 0.1 }), door = D('#e6ecf2', { emissive: '#fff2dc', emissiveIntensity: 0.25 }), dk = D('#1d2a3a'), hep = D('#ffffff', { emissive: '#bfe2fb', emissiveIntensity: 0.8 }), ok = D('#17936a', { emissive: '#17d38f', emissiveIntensity: 1.5 });
+    for (let x = 169; x < 700; x += 59) box(pod, x - 1, 266, x + 1, 468, 8, 8.04, seam, false);
+    box(pod, 108, 462, 702, 470, -8.1, 8.1, chan, false); box(pod, 108, 248, 702, 253, -8.1, 8.1, chan, false);
+    box(pod, 560, 330, 610, 468, 8, 8.1, door, false); box(pod, 574, 345, 596, 385, 8.1, 8.14, win, false); box(pod, 602, 395, 606, 415, 8.1, 8.2, chan, false); box(pod, 580, 320, 590, 326, 8, 8.15, ok, false);
+    [[190, 280], [330, 420], [450, 520]].forEach(([a, b]) => { box(pod, a - 3, 327, b + 3, 403, 8, 8.05, chan, false); box(pod, a, 330, b, 400, 8.05, 8.09, win, false); });
+    [[160, -4], [280, 3], [400, -3], [520, 4], [640, -2]].forEach(([x, z]) => { box(pod, x - 22, 240, x + 22, 250, z - 1.6, z + 1.6, hep, false); box(pod, x - 26, 236, x + 26, 240, z - 1.8, z + 1.8, chan, false); });
+    // air handler: access doors, louvre, feet
+    [880, 925, 970].forEach((x) => box(pod, x - 1, 212, x + 1, 286, 4, 4.04, seam, false)); for (let y = 222; y < 250; y += 7) box(pod, 935, y, 965, y + 3, 4, 4.08, dk, false); [895, 940].forEach((x) => box(pod, x, 244, x + 3, 258, 4.02, 4.12, chan, false)); [856, 990].forEach((x) => box(pod, x, 290, x + 6, 296, -3.6, 3.6, dk, false));
+    // existing building: guard rail on the mezzanine, back wall panel joints
+    for (let x = 782; x <= 1158; x += 47) box(bldg, x, 262, x + 2, 290, DEPTH / 2 - 0.3, DEPTH / 2 - 0.1, chan, false); box(bldg, 780, 260, 1160, 263, DEPTH / 2 - 0.35, DEPTH / 2 - 0.05, chan, false); box(bldg, 780, 275, 1160, 277, DEPTH / 2 - 0.3, DEPTH / 2 - 0.1, chan, false);
+    for (let x = 180; x < 1160; x += 140) box(bldg, x - 1, 100, x + 1, 470, -DEPTH / 2, -DEPTH / 2 + 0.03, D('#0a2646'), false); }
+
   // our scope, part by part
   const parts = {};
   const mk = (k) => {
@@ -330,6 +344,15 @@ export function building(stage, { reduced = false } = {}) {
   pipe(g, [[60, 124], [760, 124]], 0.14, rm, -5);
   [150, 260, 360, 600].forEach((x) => pipe(g, [[x, 124], [x, 248]], 0.08, rm, -5));
 
+  // detail on our scope: these ride with their part when it lifts out
+  { const L = (k) => { const m = parts[k].userData.mat.clone(); m.color.set('#7cc0f0'); m.emissive.set('#7cc0f0'); (parts[k].userData.sub = parts[k].userData.sub || []).push(m); return m; };
+    let d = L('slab'); for (let x = 300; x < 380; x += 8) box(parts.slab, x, 468.5, x + 3, 470.5, -3.4, 3.4, d, false); box(parts.slab, 294, 468.8, 382, 470.2, -4.2, -3.8, d, false); box(parts.slab, 294, 468.8, 382, 470.2, 3.8, 4.2, d, false); for (let x = 240; x < 1160; x += 200) box(parts.slab, x, 469.4, x + 1.5, 470.4, -DEPTH / 2, DEPTH / 2, d, false);
+    d = L('structure'); [796, 946, 1136].forEach((x) => [-9, 9].forEach((z) => { box(parts.structure, x - 4, 312, x + 14, 316, z - 0.7, z + 0.7, d, false); box(parts.structure, x - 6, 488, x + 16, 492, z - 0.8, z + 0.8, d, false); })); [796, 946, 1136].forEach((x) => box(parts.structure, x + 2, 304, x + 8, 310, -9, 9, d, false)); for (let z = -9; z <= 9; z += 4.5) box(parts.structure, 780, 303, 1160, 306, z - 0.15, z + 0.15, d, false);
+    d = L('support'); box(parts.support, 1000, 380, 1030, 468, 12, 12.1, d, false); box(parts.support, 1024, 420, 1027, 432, 12.1, 12.2, d, false); box(parts.support, 1050, 380, 1110, 420, 12, 12.08, d, false); box(parts.support, 1085, 225, 1125, 255, 12, 12.08, d, false); box(parts.support, 974, 336, 1128, 340, 1.8, 12.2, d, false);
+    d = L('power'); box(parts.power, 55, 304, 83, 346, -9, -8.9, d, false); box(parts.power, 68, 304, 70, 346, -8.9, -8.85, d, false); for (let y = 374; y < 428; y += 9) box(parts.power, 58, y, 86, y + 4, -8, -7.9, d, false); pipe(parts.power, [[69, 300], [69, 130]], 0.12, d, -10); pipe(parts.power, [[69, 432], [69, 468]], 0.12, d, -10);
+    d = L('air'); [[200, 3], [680, 3]].forEach(([x, z]) => { [140, 190, 240].forEach((y) => box(parts.air, x - 13, y, x + 13, y + 3, z - 0.62, z + 0.62, d, false)); box(parts.air, x - 26, 68, x + 26, 72, 1.1, 4.9, d, false); for (let y = 78; y < 98; y += 6) box(parts.air, x - 22, y, x + 22, y + 2, 4.6, 4.68, d, false); }); box(parts.air, 1012, 66, 1030, 84, -0.6, 0.6, d, false);
+    d = L('roof'); [470, 530].forEach((x) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.14, 24), d); f.position.set(BX(x), BY(54) + 0.07, 0); parts.roof.add(f); }); for (let x = 446; x < 558; x += 8) box(parts.roof, x, 62, x + 3, 90, 4, 4.06, d, false); for (let x = 1064; x < 1134; x += 6) box(parts.roof, x, 68, x + 2, 92, 2, 2.06, d, false); box(parts.roof, 436, 94, 564, 98, -4.3, 4.3, d, false); box(parts.roof, 1056, 94, 1140, 98, -2.3, 2.3, d, false); [150, 260, 360, 600].forEach((x) => box(parts.roof, x - 6, 244, x + 6, 250, -5.6, -4.4, d, false)); }
+
   // tags for the selected part
   const tagsEl = stage.querySelector('.lx-btags');
   const NAMES = { slab: 'Slab and drains', structure: 'New steel', support: 'Washrooms and staff room', power: 'Power', air: 'Exhaust and fresh air', roof: 'Rooftop unit and condenser' };
@@ -358,6 +381,7 @@ export function building(stage, { reduced = false } = {}) {
       m.opacity = (0.15 + 0.85 * local) * (sel && sel !== k ? 0.4 : 1);
       m.emissiveIntensity = sel === k ? 1.5 + Math.sin(now / 260) * 0.3 : 0.3;
       m.color.lerp(C(sel === k ? '#7cc0f0' : sel ? '#1b4a78' : '#1a73bb'), 0.12);
+      (grp.userData.sub || []).forEach((q) => { q.opacity = m.opacity; q.emissiveIntensity = sel === k ? 1.2 : 0.45; q.color.lerp(C(sel === k ? '#d6ecfb' : sel ? '#2a5c8c' : '#7cc0f0'), 0.12); });
     });
     // narrow screens: move in on the selected part
     const close = false;

@@ -11,7 +11,7 @@ function once(el, fn, margin = '0px 0px -15% 0px') {
 
 // lazy 3D scenes (labfx.js); each falls back to the drawn SVG when WebGL is missing
 let FX = null;
-const fx = () => (FX = FX || import('./labfx.js?v=24'));
+const fx = () => (FX = FX || import('./labfx.js?v=25'));
 const fxApi = {};
 function lazy3d(sel, name, wrapSel) {
   const el = document.querySelector(sel);
@@ -31,7 +31,7 @@ function pins() {
   const secs = [...document.querySelectorAll('[data-pin]')];
   if (!secs.length) return;
   { const el = document.querySelector('[data-r3d]');   // the one-way route plays on the same furnished pod as the pressure scene
-    if (el) once(el, async () => { try { const mod = await import('./lab3d.js?v=23'); const api = await mod.start(el, { reduced: RM, mode: 'route' });
+    if (el) once(el, async () => { try { const mod = await import('./lab3d.js?v=24'); const api = await mod.start(el, { reduced: RM, mode: 'route' });
       if (api) { fxApi.route = api; el.closest('.lx-planwrap').classList.add('has-3d'); if (fxApi.repin) fxApi.repin(); else if (RM) api.scrub(1); } } catch (e) { console.warn('3D scene unavailable', e); } }, '0px 0px 30% 0px'); }
   lazy3d('[data-b3d]', 'building', '.lx-cutwrap');
   const cut = document.querySelector('.lx-cut');
@@ -104,7 +104,7 @@ function model() {
   rooms.forEach((b) => b.addEventListener('click', () => select(b.dataset.room)));
   once(stage, async () => {
     try {
-      const mod = await import('./lab3d.js?v=23');
+      const mod = await import('./lab3d.js?v=24');
       api = await mod.start(stage, { reduced: RM, onPick: select });
       fxApi.press = api; if (fxApi.repin) fxApi.repin(); else if (RM) api.scrub(1);
     } catch (e) { console.warn('3D model unavailable', e); }

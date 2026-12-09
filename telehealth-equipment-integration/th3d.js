@@ -7,6 +7,7 @@ const TAGS = ['STC 50 wall, built to the structure', 'Gaskets and a drop seal', 
 const CAMS = [[1.6, 0.8, 0.2, -0.5, 0.86, 17], [1.75, 1.6, 0, -0.25, 0.95, 15], [0.2, 0.9, 0.8, -0.15, 0.95, 12.5], [0.4, 1.6, 0, -0.5, 0.7, 15], [-0.2, 1.1, -0.6, -0.3, 0.95, 11], [0.2, 0.7, -0.9, -0.1, 0.95, 10], [2.6, 0.9, 0, -0.2, 0.85, 14]];
 const lerp = (a, b, t) => a + (b - a) * t;
 function radial(c0, c1) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, c0); r.addColorStop(1, c1); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function plankTex(base, line, n = 8, tile = false) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256); g.strokeStyle = line; g.lineWidth = 1.5; const st = 256 / n; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(0, i * st); g.lineTo(256, i * st); g.stroke(); } if (tile) for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * st, 0); g.lineTo(i * st, 256); g.stroke(); } else for (let i = 0; i < n; i++) { const x = ((i * 97) % 200) + 20; g.beginPath(); g.moveTo(x, i * st); g.lineTo(x, (i + 1) * st); g.stroke(); g.globalAlpha = 0.06; g.fillStyle = i % 2 ? '#000' : '#fff'; g.fillRect(0, i * st, 256, st); g.globalAlpha = 1; } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
 function screenTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 160; const g = c.getContext('2d'); g.fillStyle = '#0c4379'; g.fillRect(0, 0, 256, 160); g.fillStyle = '#1a73bb'; g.fillRect(12, 12, 160, 136); g.fillStyle = '#7cc0f0'; g.fillRect(184, 12, 60, 40); g.fillStyle = '#bfe2fb'; for (let i = 0; i < 9; i++) g.fillRect(30 + i * 14, 80 - (i % 3) * 12 - 8, 8, 16 + (i % 3) * 24); g.fillStyle = '#17d38f'; g.beginPath(); g.arc(214, 120, 12, 0, 7); g.fill(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
 function build(stage) {
@@ -32,6 +33,7 @@ function build(stage) {
   // plinth. Consult room x -1.75..1.75, exam room x 1.75..5.0, both z -1.9..1.9, corridor in front to z 3.3
   box(8.4, 0.3, 6.8, M.slab, 1.6, -0.3, 0.6, false); box(8.5, 0.04, 6.9, M.rim, 1.6, -0.32, 0.6, false);
   { const s = new THREE.Mesh(new THREE.PlaneGeometry(18, 15), new THREE.MeshBasicMaterial({ map: radial('rgba(0,0,0,0.6)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false })); s.rotation.x = -Math.PI / 2; s.position.set(1.9, -0.34, 0.9); scene.add(s); }
+  { const pk = plankTex('#d9b98c', 'rgba(90,60,30,0.35)', 9); pk.repeat.set(2, 2); M.oak.map = pk; M.oak.color.set('#ffffff'); const tl = plankTex('#e6ecf1', 'rgba(60,80,100,0.28)', 6, true); tl.repeat.set(2, 2); M.vinyl.map = tl; M.vinyl.color.set('#ffffff'); }
   box(3.5, 0.04, 3.8, M.oak, 0, 0, 0, false); box(3.25, 0.04, 3.8, M.vinyl, 3.375, 0, 0, false); box(6.75, 0.04, 1.4, M.oak, 1.625, 0, 2.6, false);
   // walls: back and left are the navy shell; the shared wall is the acoustic one
   box(6.95, H, 0.2, M.shell, 1.625, 0, -2.0); box(0.2, 1.0, 4.0, M.shell, -1.85, 0, 0); box(0.24, 0.05, 4.0, M.cap, -1.85, 1.0, 0, false); box(0.2, H, 4.0, M.shell, 5.1, 0, 0);
@@ -63,6 +65,39 @@ function build(stage) {
   // acoustic ceiling over the consult room: 0.6 m tiles that settle in for point 3
   const tiles = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { const t = box(0.56, 0.03, 0.6, M.tile, -1.46 + i * 0.585, H, -1.6 + j * 0.635, false); t.userData = { i, j }; tiles.push(t); }
 
+  // ---- detail pass: hardware, desk kit, fittings, finishes
+  M.fabric = glow('#2f5f8f', '#1a73bb', 0.12); M.frame = mat('#0c2b4f'); M.art = glow('#bfe2fb', '#7cc0f0', 0.25); M.chrome = mat('#e8eef3', { metalness: 0.9, roughness: 0.18 }); M.blk = mat('#0e1620', { roughness: 0.4 }); M.paper = glow('#ffffff', '#ffffff', 0.25); M.red = mat('#c9463d'); M.base = mat('#0c4379');
+  // wall base along every wall inside both rooms
+  box(3.5, 0.1, 0.02, M.base, 0, 0.02, -1.89, false); box(3.25, 0.1, 0.02, M.base, 3.375, 0.02, -1.89, false); box(0.02, 0.1, 3.8, M.base, -1.74, 0.02, 0, false); box(0.02, 0.1, 3.8, M.base, 1.61, 0.02, 0, false); box(0.02, 0.1, 3.8, M.base, 1.89, 0.02, 0, false); box(0.02, 0.1, 3.8, M.base, 4.99, 0.02, 0, false);
+  // acoustic fabric panels behind the desk, and two framed prints on the shared wall
+  for (const x of [-1.35, 0.85]) box(0.62, 1.3, 0.04, M.fabric, x, 0.75, -1.88, false);
+  for (const z of [-0.2, 0.75]) { box(0.03, 0.62, 0.5, M.frame, 1.6, 1.15, z, false); box(0.035, 0.52, 0.4, M.art, 1.598, 1.2, z, false); }
+  // door hardware: lever, hinges, closer, sign plate
+  box(0.14, 0.03, 0.05, M.chrome, 0.86, 1.0, 0.05, false, door); box(0.14, 0.03, 0.05, M.chrome, 0.86, 1.0, -0.05, false, door); for (const y of [0.25, 1.0, 1.8]) box(0.03, 0.12, 0.08, M.chrome, 0.01, y, 0, false, door); box(0.3, 0.05, 0.06, M.chrome, 0.2, 1.98, -0.05, false, door); box(0.22, 0.12, 0.012, M.frame, 0.5, 1.6, 0.036, false, door);
+  box(0.14, 0.03, 0.05, M.chrome, 0.86, 1.0, 0.05, false, door2); for (const y of [0.25, 1.0, 1.8]) box(0.03, 0.12, 0.08, M.chrome, 0.01, y, 0, false, door2);
+  // desk kit: keyboard, mouse, laptop, headset stand, lens on the camera, drawer pedestal with pulls, cable tray
+  box(0.42, 0.015, 0.14, M.blk, -0.2, 0.78, -1.38, false); box(0.06, 0.02, 0.1, M.blk, 0.14, 0.78, -1.38, false); box(0.34, 0.012, 0.24, M.chrome, -0.82, 0.78, -1.45, false); { const l = box(0.34, 0.22, 0.012, M.blk, -0.82, 0.79, -1.57, false); l.rotation.x = -0.25; }
+  { const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 12), M.chrome); lens.rotation.x = Math.PI / 2; lens.position.set(-0.2, 1.5, -1.66); scene.add(lens); const dot = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), new THREE.MeshBasicMaterial({ color: '#17d38f' })); dot.position.set(-0.15, 1.5, -1.665); scene.add(dot); }
+  cyl(0.05, 0.02, M.blk, 0.45, 0.78, -1.5); cyl(0.012, 0.24, M.chrome, 0.45, 0.8, -1.5); { const hs = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.014, 8, 20, Math.PI), M.blk); hs.position.set(0.45, 1.04, -1.5); scene.add(hs); }
+  box(0.42, 0.58, 0.6, M.white, 0.4, 0.12, -1.5, false); for (const y of [0.2, 0.39, 0.56]) { box(0.38, 0.005, 0.01, M.dark, 0.4, y, -1.195, false); box(0.12, 0.015, 0.02, M.chrome, 0.4, y + 0.08, -1.19, false); }
+  box(0.9, 0.04, 0.1, M.steel, -0.4, 0.6, -1.8, false);
+  // chair arms and a five-point base on the doctor's chair, coat hook, light switch, bin
+  box(0.04, 0.16, 0.3, M.blk, -0.47, 0.52, -0.75, false); box(0.04, 0.16, 0.3, M.blk, 0.07, 0.52, -0.75, false); for (let k = 0; k < 5; k++) { const b = box(0.04, 0.03, 0.3, M.blk, -0.2, 0.01, -0.75, false); b.rotation.y = k * Math.PI * 0.4; }
+  box(0.08, 0.12, 0.012, M.white, -1.2, 1.15, 1.83, false); cyl(0.13, 0.3, M.steel, 1.35, 0, 1.3);
+  // shelf contents: binders and boxes on the cabinet
+  for (const [y, n] of [[0.53, 5], [1.03, 4], [1.53, 3]]) for (let k = 0; k < n; k++) box(0.22, 0.26, 0.07, k % 2 ? M.seat : M.white, -1.46, y, 0.5 + k * 0.1, false);
+  // exam room: wall diagnostic set, paper roll, pillow, glove boxes, sharps, tap, soap, stool base, step
+  box(0.5, 0.3, 0.05, M.white, 2.6, 1.35, -1.87, false); for (const x of [2.45, 2.6, 2.75]) box(0.04, 0.18, 0.05, M.blk, x, 1.4, -1.83, false); cyl(0.06, 0.74, M.paper, 3.0, 0.72, -1.48).rotation.z = Math.PI / 2;
+  box(0.5, 0.07, 0.3, M.paper, 3.0, 0.78, -1.25, false); box(0.6, 0.012, 1.5, M.paper, 3.0, 0.692, -0.45, false);
+  for (const x of [3.7, 3.95]) box(0.2, 0.1, 0.12, M.seat, x, 1.1, -1.84, false); box(0.14, 0.2, 0.12, M.red, 4.75, 1.05, -1.84, false);
+  cyl(0.014, 0.2, M.chrome, 4.4, 0.93, -1.78); { const sp = box(0.03, 0.02, 0.14, M.chrome, 4.4, 1.12, -1.72, false); } cyl(0.03, 0.12, M.white, 4.66, 0.9, -1.78);
+  for (const x of [3.6, 4.1, 4.6]) { box(0.02, 0.56, 0.01, M.dark, x + 0.23, 1.52, -1.555, false); box(0.02, 0.12, 0.02, M.chrome, x, 1.56, -1.55, false); } for (const x of [3.7, 4.2, 4.7]) { box(0.02, 0.78, 0.01, M.dark, x + 0.13, 0.06, -1.295, false); box(0.02, 0.12, 0.02, M.chrome, x - 0.1, 0.6, -1.29, false); }
+  for (let k = 0; k < 5; k++) { const b = box(0.035, 0.03, 0.26, M.chrome, 4.1, 0.01, 0.2, false); b.rotation.y = k * Math.PI * 0.4; } box(0.4, 0.18, 0.3, M.steel, 2.45, 0, -0.2);
+  // corridor: wayfinding sign by each door and a handrail
+  box(0.2, 0.1, 0.02, M.frame, 0.62, 0.72, 1.97, false); box(0.2, 0.1, 0.02, M.frame, 3.42, 0.72, 1.97, false); box(1.4, 0.04, 0.04, M.chrome, 1.35, 0.86, 1.99, false);
+  // light fixtures that sit in the ceiling grid (shown with the tiles)
+  const fix = [[-0.9, -0.3], [0.5, -0.3]].map(([x, z]) => { const o = box(0.56, 0.035, 1.2, M.light, x, H - 0.005, z, false); o.visible = false; return o; }); const diff = box(0.5, 0.04, 0.5, M.steel, -0.2, H - 0.008, 1.2, false); diff.visible = false;
+
   let W = 1, Hh = 1, cur = 0, f = [0, 0, 0, 0, 0, 0, 0], want = 0, vis = false, raf = 0, last = performance.now(), camNow = CAMS[0].slice();
   const v = new THREE.Vector3();
   const resize = () => { W = stage.clientWidth; Hh = stage.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); camera.aspect = W / Hh; camera.updateProjectionMatrix(); };
@@ -80,7 +115,7 @@ function build(stage) {
     // 2 door: swings shut, the gaskets and drop seal light up
     door.rotation.y = lerp(1.15, 0, f[2]); M.seal.emissiveIntensity = 2.4 * f[2] * (0.7 + 0.3 * Math.sin(now / 300));
     // 3 ceiling tiles settle in
-    M.tile.opacity = 0.92 * f[3]; tiles.forEach((t) => { const k = Math.max(0, Math.min(1, f[3] * 2.2 - (t.userData.i + t.userData.j) * 0.1)); t.position.y = H + (1 - k) * 1.4; t.visible = f[3] > 0.01; });
+    M.tile.opacity = 0.92 * f[3]; tiles.forEach((t) => { const k = Math.max(0, Math.min(1, f[3] * 2.2 - (t.userData.i + t.userData.j) * 0.1)); t.position.y = H + (1 - k) * 1.4; t.visible = f[3] > 0.01; }); fix.forEach((o) => { o.visible = f[3] > 0.5; }); diff.visible = f[3] > 0.5;
     // 4 front light
     M.light.emissiveIntensity = 0.6 + 2.6 * f[4]; pool.material.opacity = 0.75 + 0.25 * f[4]; lights[0].intensity = 9 + 10 * f[4];
     // 5 network point

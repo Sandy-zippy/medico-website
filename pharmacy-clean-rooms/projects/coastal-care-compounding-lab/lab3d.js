@@ -129,7 +129,10 @@ export async function start(stage, { reduced = false, onPick = () => {}, mode = 
     const g = new THREE.Group(); g.position.set(X(dx - (dir === 'h' ? 31 : 0)), 0, Z(dy - (dir === 'v' ? 31 : 0))); g.rotation.y = dir === 'h' ? 0.95 : -Math.PI / 2 + 0.95;
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(2.8, 4.2, 0.12), M.door); leaf.position.set(1.4, 2.1, 0); leaf.castShadow = true;
     const vis = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, 0.14), M.glass); vis.position.set(1.5, 2.9, 0);
-    g.add(leaf, vis); scene.add(g);
+    const pull = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.1, 0.3), M.steel); pull.position.set(2.5, 2.2, 0); const kick = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.7, 0.15), M.steel); kick.position.set(1.4, 0.45, 0);
+    g.add(leaf, vis, pull, kick); scene.add(g);
+    // pressure monitor on the wall beside each door
+    { const ox = dir === 'h' ? 46 : 0, oz = dir === 'v' ? 46 : 0; box(dir === 'h' ? 0.6 : 0.5, 0.6, dir === 'h' ? 0.5 : 0.6, M.white, X(dx + ox), 3.1, Z(dy + oz), false); box(dir === 'h' ? 0.34 : 0.62, 0.3, dir === 'h' ? 0.62 : 0.34, M.blue, X(dx + ox), 3.25, Z(dy + oz), false); }
     box(0.3, 0.2, 0.3, M.ok, X(dx), WH + 0.12, Z(dy), false);
   });
 
@@ -138,10 +141,14 @@ export async function start(stage, { reduced = false, onPick = () => {}, mode = 
     const add = (bw, bh, bd, m, bx, by, bz) => { const geo = new THREE.BoxGeometry(bw, bh, bd); geo.translate(0, bh / 2, 0); const o = new THREE.Mesh(geo, m); o.position.set(bx, by, bz); o.castShadow = true; g.add(o); };
     add(w, 2.9, 2.5, M.steel, 0, 0, 0); add(w, 0.12, 2.5, M.top, 0, 2.9, 0); add(0.2, 2.6, 2.5, M.white, -w / 2 + 0.1, 3, 0); add(0.2, 2.6, 2.5, M.white, w / 2 - 0.1, 3, 0);
     add(w, 0.15, 2.5, M.lit, 0, 5.5, 0); add(w, 1.2, 2.5, hz ? M.amber : M.white, 0, 5.65, 0); add(w - 0.4, 2.0, 0.08, M.glass, 0, 3.4, 1.2);
+    add(w, 0.34, 0.06, M.dark, 0, 6.2, 1.26); add(0.14, 0.14, 0.08, M.ok, w / 2 - 0.5, 6.3, 1.27); add(0.5, 0.2, 0.08, M.lit, -w / 2 + 0.7, 6.27, 1.27);
+    add(0.04, 2.6, 0.03, M.dark, 0, 0.15, 1.26); add(0.06, 0.7, 0.08, M.top, -0.2, 1.3, 1.28); add(0.06, 0.7, 0.08, M.top, 0.2, 1.3, 1.28); add(w, 0.3, 0.06, M.dark, 0, 0, 1.24);
+    add(w - 0.8, 0.06, 0.06, M.steel, 0, 5.1, -0.5); add(0.5, 0.9, 0.08, M.glass, w * 0.25, 4.2, -0.5); add(0.4, 0.7, 0.08, M.glass, -w * 0.2, 4.4, -0.5);
+    [-0.3, -0.12, 0.08, 0.3].forEach((k, i) => add(0.2, 0.3 + (i % 2) * 0.15, 0.2, hz ? M.amber : i % 2 ? M.blue : M.white, k * w, 3.02, 0.1)); add(0.9, 0.05, 0.6, M.garb, 0, 3.02, 0.6);
     scene.add(g); return g; };
   const bench = (x, z, w, d, m = M.steel) => { box(w, 2.9, d, m, x, 0, z); box(w + 0.1, 0.12, d + 0.1, M.top, x, 2.9, z); };
   const stool = (x, z) => { cyl(0.6, 0.18, M.dark, x, 1.9, z); cyl(0.09, 1.9, M.steel, x, 0, z); cyl(0.7, 0.08, M.steel, x, 0, z); };
-  const cart = (x, z) => { [0.5, 1.6, 2.7].forEach((y) => box(2.2, 0.1, 1.4, M.steel, x, y, z)); [[-1, -0.6], [1, -0.6], [-1, 0.6], [1, 0.6]].forEach(([a, b]) => box(0.1, 2.8, 0.1, M.steel, x + a, 0, z + b)); };
+  const cart = (x, z) => { [0.5, 1.6, 2.7].forEach((y) => box(2.2, 0.1, 1.4, M.steel, x, y, z)); [[-1, -0.6], [1, -0.6], [-1, 0.6], [1, 0.6]].forEach(([a, b]) => { box(0.1, 2.8, 0.1, M.steel, x + a, 0, z + b); cyl(0.14, 0.14, M.dark, x + a, -0.02, z + b); }); box(1.7, 0.45, 1.0, M.garb, x, 0.6, z, false); box(0.8, 0.4, 0.9, M.white, x - 0.5, 1.7, z, false); box(0.7, 0.3, 0.7, M.blue, x + 0.5, 1.7, z, false); box(2.0, 0.08, 0.08, M.steel, x, 3.1, z - 0.7, false); };
   // 3 non-hazardous clean room, 5 hazardous clean room: hoods against the back wall
   hood(X(620), Z(425), 6, 0, false); stool(X(620), Z(500)); hood(X(760), Z(425), 4.5, 0, false); cart(X(560), Z(570));
   hood(X(1130), Z(425), 6, 0, true); stool(X(1130), Z(500)); cart(X(1225), Z(570)); box(1.4, 2.2, 1.4, M.amber, X(1235), 0, Z(440));
@@ -164,6 +171,26 @@ export async function start(stage, { reduced = false, onPick = () => {}, mode = 
     const l = new THREE.PointLight(0xffd9a0, 22, 24, 1.6); l.position.set(cx, WH + 1.5, cz); scene.add(l); lamps.push(l);
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ map: radial('rgba(255,226,170,0.35)', 'rgba(255,226,170,0)'), transparent: true, depthWrite: false })); pool.rotation.x = -Math.PI / 2; pool.position.set(cx, 0.1, cz); scene.add(pool); });
   [[600, 520], [760, 540], [680, 725], [1130, 520], [1160, 725]].forEach(([x, y]) => box(2.4, 0.15, 2.4, M.hepa, X(x), WH - 0.1, Z(y), false));
+
+  // ---- detail pass: what sits on the benches, low-wall air returns, garbing fittings, fridge, hazardous waste
+  // scale with a draft shield, capsule tray and screen in the non-sterile room
+  box(0.9, 0.3, 0.9, M.dark, X(205), 3.02, Z(770)); box(0.8, 0.9, 0.8, M.glass, X(205), 3.3, Z(770), false); box(1.3, 0.25, 0.9, M.white, X(400), 3.02, Z(808)); box(1.4, 1.0, 0.1, M.dark, X(470), 3.3, Z(822)); box(1.2, 0.05, 0.4, M.dark, X(470), 3.02, Z(800), false);
+  // bins on the staging benches: blue on the non-hazardous side, amber on the hazardous side
+  [545, 600, 655].forEach((x, i) => box(1.1, 0.6, 1.2, i === 1 ? M.white : M.blue, X(x), 3.02, Z(805), false)); [680, 730, 780].forEach((y, i) => box(1.2, 0.6, 1.1, i === 1 ? M.white : M.amber, X(1215), 3.02, Z(y), false));
+  // pass-through doors and interlock light
+  [640, 1215].forEach((x) => { box(1.7, 1.7, 0.08, M.glass, X(x), 3.15, Z(616) + 0.48, false); box(1.7, 1.7, 0.08, M.glass, X(x), 3.15, Z(616) - 0.48, false); box(0.2, 0.2, 0.2, M.ok, X(x) + 0.75, 5.05, Z(616) + 0.4, false); });
+  // low-wall air returns
+  const grille = (x, z) => { box(0.1, 1.3, 2.2, M.steel, x, 0.5, z, false); [0.75, 1.05, 1.35].forEach((y) => box(0.12, 0.06, 2.0, M.dark, x, y, z, false)); };
+  grille(X(515) + 0.16, Z(520)); grille(X(515) + 0.16, Z(735)); grille(X(1262) - 0.27, Z(520)); grille(X(178) + 0.27, Z(780));
+  // garbing: mirror and dispensers over the sink, gooseneck tap, tacky mat at the way in, bin, shoe covers under the bench
+  box(2.4, 1.8, 0.06, M.glass, X(900), 3.6, Z(403) + 0.27, false); [-1.7, 1.7].forEach((k) => box(0.5, 0.8, 0.3, M.white, X(900) + k, 3.7, Z(403) + 0.35, false)); box(0.1, 0.1, 0.6, M.steel, X(900), 4.0, Z(414), false);
+  box(2.8, 0.03, 1.8, M.blue, X(950), 0.09, Z(795), false); cyl(0.5, 1.5, M.steel, X(870), 0, Z(560)); [-2, 0, 2].forEach((k) => box(1.2, 0.5, 0.9, M.garb, X(950) + k, 1.52, Z(640), false));
+  // fridge: door split, handles, temperature display
+  box(0.04, 6.0, 0.04, M.dark, X(335), 0.1, Z(425) + 1.16, false); [-0.2, 0.2].forEach((k) => box(0.07, 1.5, 0.1, M.steel, X(335) + k, 2.6, Z(425) + 1.2, false)); box(0.6, 0.25, 0.04, M.lit, X(335) - 0.7, 5.6, Z(425) + 1.16, false);
+  // hazardous side: eyewash and a waste bin
+  cyl(0.06, 3.0, M.steel, X(1080), 0, Z(590)); cyl(0.4, 0.12, M.amber, X(1080), 3.0, Z(590)); cyl(0.55, 1.6, M.amber, X(1085), 0, Z(660)); cyl(0.58, 0.1, M.dark, X(1085), 1.6, Z(660));
+  // stool backs
+  [[620, 500], [1130, 500], [265, 500], [436, 500], [435, 740]].forEach(([x, y]) => box(1.0, 0.9, 0.12, M.dark, X(x), 2.3, Z(y) + 0.55, false));
 
   // route mode: rooms you are not in yet stay dark; a marker walks the path
   const shades = {}, walkers = [];
