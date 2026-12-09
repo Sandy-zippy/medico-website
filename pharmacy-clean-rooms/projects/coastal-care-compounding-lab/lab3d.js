@@ -39,9 +39,20 @@ function radial(c0, c1) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-export async function start(stage, { reduced = false, onPick = () => {} } = {}) {
+// the one-way route: who is in which room at each step, and the path they walk
+const LIT = [['1'], ['1', '2', '3'], ['1', '4', '5']];
+const PATHS = [
+  [[950, 905], [950, 760]],
+  [[950, 905], [950, 760], [848, 760], [770, 760], [760, 700], [760, 616], [700, 560], [700, 470]],
+  [[950, 905], [950, 760], [1058, 760], [1150, 760], [1160, 700], [1160, 616], [1160, 470]],
+];
+const along = (pts, t) => { const L = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), T = L.reduce((a, b) => a + b, 0); let d = Math.max(0, Math.min(1, t)) * T;
+  for (let i = 0; i < L.length; i++) { if (d <= L[i] || i === L.length - 1) { const k = L[i] ? Math.min(1, d / L[i]) : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; } d -= L[i]; } return pts[0]; };
+
+export async function start(stage, { reduced = false, onPick = () => {}, mode = 'press' } = {}) {
+  const ROUTE = mode === 'route';
   const canvas = stage.querySelector('canvas');
-  const tagsEl = stage.querySelector('.lx-tags');
+  const tagsEl = stage.querySelector('.lx-tags, .lx-rtags');
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return null; }
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -154,9 +165,18 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ map: radial('rgba(255,226,170,0.35)', 'rgba(255,226,170,0)'), transparent: true, depthWrite: false })); pool.rotation.x = -Math.PI / 2; pool.position.set(cx, 0.1, cz); scene.add(pool); });
   [[600, 520], [760, 540], [680, 725], [1130, 520], [1160, 725]].forEach(([x, y]) => box(2.4, 0.15, 2.4, M.hepa, X(x), WH - 0.1, Z(y), false));
 
+  // route mode: rooms you are not in yet stay dark; a marker walks the path
+  const shades = {}, walkers = [];
+  if (ROUTE) {
+    PARTS.forEach(([id, x1, y1, x2, y2]) => { const m = shades[id] || (shades[id] = new THREE.MeshBasicMaterial({ color: '#04101f', transparent: true, opacity: 0.64, depthWrite: false }));
+      const o = new THREE.Mesh(new THREE.PlaneGeometry(X(x2) - X(x1), Z(y2) - Z(y1)), m); o.rotation.x = -Math.PI / 2; o.position.set((X(x1) + X(x2)) / 2, WH + 0.3, (Z(y1) + Z(y2)) / 2); o.renderOrder = 5; scene.add(o); });
+    for (let i = 0; i < 7; i++) { const o = new THREE.Mesh(new THREE.SphereGeometry(i ? 0.42 - i * 0.04 : 0.7, 16, 12), new THREE.MeshBasicMaterial({ color: i ? '#7cc0f0' : '#ffffff', transparent: true, opacity: i ? 0.8 - i * 0.1 : 1, depthTest: false })); o.renderOrder = 8; scene.add(o); walkers.push(o); }
+  }
+  let beat = 0, bt = 0;
   let ext = null;                                   // scroll progress when the section is pinned (0..1)
   const cl = (v) => Math.max(0, Math.min(1, v));
-  const on = (id) => (ext === null ? 1 : ease(cl(PA[id] > 0 ? ext * 3.2 : ext * 3 - 1.05)));
+  const lit = {}; Object.keys(PA).forEach((id) => { lit[id] = 0; });
+  const on = (id) => (ROUTE ? lit[id] : ext === null ? 1 : ease(cl(PA[id] > 0 ? ext * 3.2 : ext * 3 - 1.05)));
   const top = (id) => (id === 'out' ? 0 : WH);
 
   // tags
@@ -247,12 +267,16 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const sway = reduced ? 0 : Math.sin(now / 2200) * 0.035;
     place(theta1 + dTheta + sway, phi1, fit);
+    if (ROUTE) {
+      Object.keys(lit).forEach((id) => { const want = LIT[beat].includes(id) ? 1 : 0; lit[id] += (want - lit[id]) * Math.min(1, dt * 6); if (shades[id]) shades[id].opacity = 0.64 * (1 - lit[id]); });
+      walkers.forEach((o, i) => { const [wx, wy] = along(PATHS[beat], bt * 1.25 - i * 0.035); o.position.set(X(wx), 2.4, Z(wy)); o.visible = bt * 1.25 - i * 0.035 > 0; });
+    }
     // floors take their pressure colour room by room: positive rooms first, then the hazardous side
     let any = 0;
     Object.entries(mats).forEach(([id, m]) => { const k = on(id); any = Math.max(any, k);
       m.color.copy(NEUTRAL).lerp(tmpC.copy(colour(PA[id])), 0.92 * k); m.emissive.set(sel === id ? '#7cc0f0' : '#ffe2b8'); m.emissiveIntensity = sel === id ? 0.45 : 0.12; });
-    pts.material.opacity = reduced ? 0 : 0.95 * any;
-    if (!reduced && any > 0.05) {
+    pts.material.opacity = reduced || ROUTE ? 0 : 0.95 * any;
+    if (!reduced && !ROUTE && any > 0.05) {
       let n = 0; const o = [0, 0, 0];
       FLOWS.forEach((f, i) => phase[i].forEach((p, j) => {
         phase[i][j] = (p + dt * 0.28) % 1;
@@ -284,7 +308,9 @@ export async function start(stage, { reduced = false, onPick = () => {} } = {}) 
   loop();
   return {
     select: (id) => { select(id); loop(); },
-    scrub: (p) => { ext = reduced ? 1 : p; dTheta = reduced ? 0 : (p - 0.5) * 0.45;
+    scrub: (p) => { if (ROUTE) { const q = cl(p) * 3 * 0.999; beat = Math.min(2, Math.floor(q)); bt = reduced ? 1 : q - beat; dTheta = reduced ? 0 : (p - 0.5) * 0.3;
+        Object.entries(tags).forEach(([k, t]) => t.el.classList.toggle('on', LIT[beat].includes(k))); loop(); return; }
+      ext = reduced ? 1 : p; dTheta = reduced ? 0 : (p - 0.5) * 0.45;
       Object.entries(tags).forEach(([k, t]) => t.el.classList.toggle('dim', ext < (PA[k] > 0 ? 0.12 : 0.55))); loop(); },
   };
 }

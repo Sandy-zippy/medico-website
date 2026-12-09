@@ -775,3 +775,5 @@ main .lx-pin .lx-again-copy h2{color:#fff}
 [data-lab3d] .lx-tag.dim{opacity:1}
 [data-lab3d] .lx-tag.dim b{opacity:0;transform:translateY(4px)}
 [data-lab3d] .lx-tag.neg b{background:#e39a3a;color:#1d1405}
+.lx-rtags .lx-tag span{order:-1;color:#fff;background:rgba(11,31,58,.92);border:1px solid rgba(124,192,240,.5);padding:4px 8px;border-radius:99px}
+.lx-fx .lx-rtags .lx-tag.neg b{background:#e39a3a!important;color:#1d1405!important}

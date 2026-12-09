@@ -30,7 +30,9 @@ const ORDER = ['slab', 'structure', 'power', 'support', 'air', 'roof'];
 function pins() {
   const secs = [...document.querySelectorAll('[data-pin]')];
   if (!secs.length) return;
-  lazy3d('[data-r3d]', 'route', '.lx-planwrap');
+  { const el = document.querySelector('[data-r3d]');   // the one-way route plays on the same furnished pod as the pressure scene
+    if (el) once(el, async () => { try { const mod = await import('./lab3d.js?v=23'); const api = await mod.start(el, { reduced: RM, mode: 'route' });
+      if (api) { fxApi.route = api; el.closest('.lx-planwrap').classList.add('has-3d'); if (fxApi.repin) fxApi.repin(); else if (RM) api.scrub(1); } } catch (e) { console.warn('3D scene unavailable', e); } }, '0px 0px 30% 0px'); }
   lazy3d('[data-b3d]', 'building', '.lx-cutwrap');
   const cut = document.querySelector('.lx-cut');
   if (cut) once(cut, () => { cut.classList.add('drawn', 'live'); });
@@ -102,7 +104,7 @@ function model() {
   rooms.forEach((b) => b.addEventListener('click', () => select(b.dataset.room)));
   once(stage, async () => {
     try {
-      const mod = await import('./lab3d.js?v=22');
+      const mod = await import('./lab3d.js?v=23');
       api = await mod.start(stage, { reduced: RM, onPick: select });
       fxApi.press = api; if (fxApi.repin) fxApi.repin(); else if (RM) api.scrub(1);
     } catch (e) { console.warn('3D model unavailable', e); }
