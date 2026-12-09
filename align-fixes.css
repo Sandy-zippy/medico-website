@@ -27,3 +27,6 @@ html body .lx-pin-in{max-width:calc(var(--container) + 2 * var(--gutter))!import
 html body .gi .wrap{max-width:var(--container)!important;width:min(var(--container),calc(100% - 2 * var(--gutter)))!important;margin-inline:auto!important;padding-inline:0!important}
 /* Form: on step 1 the hidden Back button no longer pushes Next 60px in */
 html body .cf-form.js[data-st="0"] .cf-back{display:none}
+
+/* Footer logo spans the same content width as the offices row at every size */
+.ft-mark .ft-logo{width:100%!important;max-width:1184px!important;margin-inline:auto!important}
