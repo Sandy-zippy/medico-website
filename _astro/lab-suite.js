@@ -52,17 +52,17 @@ export function createBuild(canvas, opts = {}) {
   r.outputColorSpace = SRGB; r.toneMapping = ACES; r.toneMappingExposure = 1.0;
   r.shadowMap.enabled = true; r.shadowMap.type = PCFSoft;
   const scene = new Scene();
-  const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.45; pm.dispose();
+  const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.14; pm.dispose();
   const cam = new PerspCam(30, 1, 0.1, 200);
-  scene.add(new HemiLight(0xeaf2fb, 0x22364d, 0.55));
-  const sun = new DirLight(0xfff6e8, 3.0); sun.position.set(-9, 15, 11); sun.castShadow = true;
+  scene.add(new HemiLight(0x7fa3d0, 0x0c1a2e, 0.2));
+  const sun = new DirLight(0x9cc0ee, 0.7); sun.position.set(-9, 15, 11); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 });
   sun.shadow.bias = -4e-4; sun.shadow.normalBias = 0.03; sun.shadow.radius = 5; scene.add(sun);
 
   const mat = (c, o = {}) => new StdMat({ color: c, roughness: 0.7, metalness: 0, ...o });
   const M = {
-    slab: mat(0x13233a, { roughness: 0.55 }), floor: new StdMat({ color: 0xffffff, map: tileTex(), roughness: 0.28, metalness: 0.05 }), cove: mat(0x9fb2c4, { roughness: 0.5 }), door: mat(0xe4ebf1, { roughness: 0.4 }), frame: mat(0x1d3048, { roughness: 0.5 }), rim: new StdMat({ color: 0x1a73bb, emissive: 0x1a73bb, emissiveIntensity: 1.6 }), okl: new StdMat({ color: 0x17936a, emissive: 0x17d38f, emissiveIntensity: 1.4 }), screen: new StdMat({ color: 0x0c4379, emissive: 0x3f9ee8, emissiveIntensity: 0.9 }), panel: mat(0xf8fafc, { roughness: 0.5 }), cap: mat(0x1d3048, { roughness: 0.6 }),
-    steel: mat(0xd5dce3, { metalness: 0.75, roughness: 0.28 }), top: mat(0xf3f5f7, { metalness: 0.5, roughness: 0.2 }), white: mat(0xffffff, { roughness: 0.45 }),
+    slab: mat(0x060f1e, { roughness: 0.55 }), shell: mat(0x0c2b4f, { roughness: 0.45 }), floor: new StdMat({ color: 0xfff4e2, map: tileTex(), roughness: 0.28, metalness: 0.05, emissive: 0xffe2b8, emissiveIntensity: 0.3 }), cove: mat(0x9fb2c4, { roughness: 0.5 }), door: mat(0xe4ebf1, { roughness: 0.4 }), frame: mat(0x1d3048, { roughness: 0.5 }), rim: new StdMat({ color: 0x1a73bb, emissive: 0x1a73bb, emissiveIntensity: 2.2 }), okl: new StdMat({ color: 0x17936a, emissive: 0x17d38f, emissiveIntensity: 1.4 }), screen: new StdMat({ color: 0x0c4379, emissive: 0x3f9ee8, emissiveIntensity: 0.9 }), panel: new StdMat({ color: 0xf4efe4, roughness: 0.5, emissive: 0xffdba6, emissiveIntensity: 0.42 }), cap: mat(0x0c4379, { roughness: 0.6 }),
+    steel: new StdMat({ color: 0xd5dce3, metalness: 0.6, roughness: 0.3, emissive: 0xd5dce3, emissiveIntensity: 0.3 }), top: new StdMat({ color: 0xf3f5f7, metalness: 0.3, roughness: 0.2, emissive: 0xfff2dc, emissiveIntensity: 0.35 }), white: new StdMat({ color: 0xffffff, roughness: 0.45, emissive: 0xfff2dc, emissiveIntensity: 0.4 }),
     glass: new StdMat({ color: 0xa9d3ef, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3, depthWrite: false }),
     sash: new StdMat({ color: 0xbfe2fb, roughness: 0.05, transparent: true, opacity: 0.4, depthWrite: false }),
     lit: new StdMat({ color: 0xffffff, emissive: 0xdff1ff, emissiveIntensity: 1.2 }),
@@ -70,7 +70,7 @@ export function createBuild(canvas, opts = {}) {
     hepa: new StdMat({ color: 0xffffff, emissive: 0x7cc0f0, emissiveIntensity: 0, roughness: 0.5 }),
     duct: mat(0xc6ced6, { metalness: 0.6, roughness: 0.3 }), hzduct: mat(0xf0a34a, { metalness: 0.2, roughness: 0.45 }),
     red: mat(0xd6453b), mat: mat(0x2f6fb0, { roughness: 0.9 }), green: mat(0x17936a), blue: mat(0x1a73bb), amber: mat(0xf0a34a), dark: mat(0x27303a, { roughness: 0.4 }),
-    shelf: mat(0xe9edf1, { roughness: 0.5 }), garb: mat(0x8fc3ea, { roughness: 0.9 }), bin: mat(0xe8eef3, { roughness: 0.6 }),
+    shelf: new StdMat({ color: 0xe9edf1, roughness: 0.5, emissive: 0xfff2dc, emissiveIntensity: 0.3 }), garb: mat(0x8fc3ea, { roughness: 0.9 }), bin: mat(0xe8eef3, { roughness: 0.6 }),
   };
   const box = (w, h, d, m, x = 0, y = 0, z = 0, shadow = true) => { const g = new BoxGeo(w, h, d); g.translate(0, h / 2, 0); const o = new Mesh(g, m); o.position.set(x, y, z); o.castShadow = shadow; o.receiveShadow = true; return o; };
   const run = (x1, z1, x2, z2, y, t, h, m) => { const len = Math.hypot(x2 - x1, z2 - z1) + t, g = new BoxGeo(len, h, t); g.translate(len / 2 - t / 2, h / 2, 0); const o = new Mesh(g, m); o.position.set(x1, y, z1); o.rotation.y = -Math.atan2(z2 - z1, x2 - x1); o.castShadow = true; o.receiveShadow = true; return o; };
@@ -96,11 +96,11 @@ export function createBuild(canvas, opts = {}) {
     g.add(box(0.16, H, 0.06, M.frame, 0, 0, 0), box(0.16, H, 0.06, M.frame, 0, 0, w), box(0.1, 0.07, 0.1, M.okl, 0, H + 0.05, w / 2, false));
     const lf = new Group(); lf.rotation.y = sw; lf.add(box(0.05, 2.0, w - 0.06, M.door, 0, 0, w / 2), box(0.06, 0.7, w * 0.42, M.glass, 0, 1.05, w / 2, false), box(0.09, 0.04, 0.16, M.steel, 0, 1.0, w - 0.18, false)); g.add(lf); add(g); return g; });
   // pools of light on the floor under every HEPA filter and at each hood
-  const pools = [[-1.75, -2.25, 2.6], [1, -1.6, 2.4], [2.6, -3, 2.4], [3.1, -1, 2.2], [-1.75, 2.25, 2.6], [1, 1.6, 2.4], [2.8, 3, 2.4], [-5.25, 0, 4.2], [5.75, 0, 3.6]].map(([x, z, s]) => { const o = add(new Mesh(new PlaneGeo(s, s), new BasicMat({ map: glowTex('rgba(255,255,255,0.55)', 'rgba(255,255,255,0)'), transparent: true, depthWrite: false }))); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.045, z); o.renderOrder = 2; return o; });
+  const pools = [[-1.75, -2.25, 2.6], [1, -1.6, 2.4], [2.6, -3, 2.4], [3.1, -1, 2.2], [-1.75, 2.25, 2.6], [1, 1.6, 2.4], [2.8, 3, 2.4], [-5.25, 0, 4.2], [5.75, 0, 3.6]].map(([x, z, s]) => { const o = add(new Mesh(new PlaneGeo(s, s), new BasicMat({ map: glowTex('rgba(255,222,160,0.85)', 'rgba(255,222,160,0)'), transparent: true, depthWrite: false }))); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.045, z); o.renderOrder = 2; return o; });
   // room floors tinted by kind (planning), brighter when the room is in focus
   const zones = ROOMS.map(([n, x0, z0, x1, z1, pa, k], i) => { const o = add(box(x1 - x0 - 0.1, 0.02, z1 - z0 - 0.1, new StdMat({ color: KIND[k], transparent: true, opacity: 0, depthWrite: false, roughness: 0.6 }), (x0 + x1) / 2, 0.02, (z0 + z1) / 2, false)); o.userData = { i }; return o; });
   // walls, caps, view windows
-  const walls = WALLS.map(([a, b, c, d], i) => { const o = add(run(a, b, c, d, 0, 0.12, H, M.panel)); o.userData.t = i / WALLS.length; return o; });
+  const walls = WALLS.map(([a, b, c, d], i) => { const o = add(run(a, b, c, d, 0, i < 6 ? 0.2 : 0.12, H, i < 6 ? M.shell : M.panel)); o.userData.t = i / WALLS.length; return o; });
   const caps = WALLS.map(([a, b, c, d]) => add(run(a, b, c, d, H, 0.15, 0.05, M.cap)));
   const glass = GLASS.map(([a, b, c, d]) => [add(run(a, b, c, d, 0, 0.12, 0.85, M.panel)), add(run(a, b, c, d, 0.85, 0.04, H - 0.85, M.glass)), add(run(a, b, c, d, H, 0.15, 0.05, M.cap))]).flat();
   // 1 non-sterile room: two benches, a powder containment hood with its duct, a balance, a fridge, a cart
