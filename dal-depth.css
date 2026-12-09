@@ -70,3 +70,13 @@
 .lx-more ul{display:grid;gap:10px}
 .lx-more ul a{display:flex;align-items:center;gap:14px;background:#f3f6fa;border-radius:14px;padding:10px 14px 10px 10px}
 .lx-more ul a .sb-ic{flex:none;width:44px;height:44px}
+/* spacing pass (10 Dec): even section rhythm on the clinic type pages and Telehealth; to-scale row centred when it has few clinics */
+section.sx-set{padding-bottom:clamp(56px,7vw,96px)!important}
+section.sx-scale{padding-block:clamp(56px,7vw,96px)!important}
+section.sx-scale .sc-row{justify-content:center}
+section.scope{padding-top:clamp(56px,7vw,96px)!important}
+section.sb{padding-block:clamp(56px,7vw,96px)!important}
+section.seen,section.proof{padding-top:clamp(64px,8vw,112px)!important}
+section.seen{padding-bottom:clamp(64px,8vw,112px)!important}
+.dd{padding:clamp(56px,7vw,96px) 0}
+.sb-grid li .sb-ic{margin-bottom:8px}
