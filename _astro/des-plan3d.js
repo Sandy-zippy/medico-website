@@ -32,7 +32,7 @@ const WALLS = [
 ];
 const EXAMS = [[405, 203, 535, 295], [405, 340, 518, 458], [405, 458, 518, 575], [405, 575, 518, 690], [672, 400, 775, 530], [600, 535, 705, 648], [705, 535, 805, 648], [862, 450, 968, 570], [862, 570, 968, 685], [862, 685, 968, 803]];
 const ZONES = [...EXAMS.map(r => [...r, 0x1a73bb]),
-  [600, 400, 672, 530, 0x2fb5a0], [622, 732, 820, 803, 0x2fb5a0], [800, 203, 968, 320, 0xf2a33a], [535, 203, 800, 290, 0xb48ee0], [862, 320, 968, 450, 0x9aa7ff], [405, 690, 548, 803, 0x2fa86a]];
+  [600, 400, 672, 530, 0x2fb5a0], [622, 732, 820, 803, 0x2fb5a0], [800, 203, 968, 320, 0xf2a33a], [535, 203, 800, 290, 0x0c4379], [862, 320, 968, 450, 0x7cc0f0], [405, 690, 548, 803, 0x2fa86a]];
 // room names, as written on the plan [text, px, py, size]
 const NAMES = [['EXAM 7', 465, 252, 1], ['EXAM 8', 462, 398, 1], ['EXAM 9', 462, 516, 1], ['EXAM 10', 462, 632, 1], ['EXAM 6', 724, 446, 1], ['EXAM 2', 652, 580, 1], ['EXAM 1', 755, 580, 1],
   ['EXAM 5', 915, 520, 1], ['EXAM 4', 915, 634, 1], ['EXAM 3', 915, 760, 1], ['WAITING', 884, 286, 1.25], ['RECEPTION', 700, 340, 1.1], ['OFFICE', 650, 268, 0.8], ['ADMIN', 740, 248, 0.8],
@@ -56,8 +56,9 @@ const woodTex = () => { const t = canvasTex(512, 512, (x, w, h) => {
   t.wrapS = t.wrapT = 1000; t.repeat.set(3, 3); return t; };
 const textTex = (txt, w, h, col = '#0b1a33', px = 74) => canvasTex(w, h, x => { x.fillStyle = col; x.font = `700 ${px}px Inter, Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.letterSpacing = '4px'; x.fillText(txt, w / 2, h / 2 + 4); });
 const pillTex = txt => { const m = document.createElement('canvas').getContext('2d'); m.font = '700 58px Inter, Arial, sans-serif'; const cw = Math.ceil(m.measureText(txt).width) + 140;
-  return canvasTex(cw, 128, x => { x.fillStyle = '#ffffff'; x.beginPath(); x.roundRect(4, 10, cw - 8, 108, 54); x.fill(); x.fillStyle = '#1a73bb'; x.beginPath(); x.arc(60, 64, 15, 0, 7); x.fill();
-  x.fillStyle = '#0b1a33'; x.font = '700 58px Inter, Arial, sans-serif'; x.textBaseline = 'middle'; x.fillText(txt, 96, 68); }); };
+  return canvasTex(cw, 128, x => { x.fillStyle = '#0b1f3a'; x.beginPath(); x.roundRect(4, 10, cw - 8, 108, 54); x.fill(); x.strokeStyle = 'rgba(124,192,240,0.55)'; x.lineWidth = 3; x.stroke(); x.fillStyle = '#3f9ee8'; x.beginPath(); x.arc(60, 64, 15, 0, 7); x.fill();
+  x.fillStyle = '#ffffff'; x.font = '700 58px Inter, Arial, sans-serif'; x.textBaseline = 'middle'; x.fillText(txt, 96, 68); }); };
+const glowTex = (c0, c1) => canvasTex(128, 128, x => { const g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
 const PILLS = [['Waiting', 884, 262], ['Reception', 645, 312], ['Exam 1', 755, 592], ['Exam 4', 915, 628], ['Exam 8', 462, 398], ['Staff room', 476, 765], ['Treatment', 721, 768], ['Office', 650, 245]];
 const stampTex = (lines, col, w = 640, h = 220) => canvasTex(w, h, x => {
   x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 14; x.strokeRect(10, 10, w - 20, h - 20); x.lineWidth = 4; x.strokeRect(28, 28, w - 56, h - 56);
@@ -69,16 +70,16 @@ export function createBuild(canvas, opts = {}) {
   r.outputColorSpace = SRGB; r.toneMapping = ACES; r.toneMappingExposure = 1.0;
   r.shadowMap.enabled = true; r.shadowMap.type = PCFSoft;
   const scene = new Scene();
-  const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.55; pm.dispose();
+  const pm = new PMREM(r); scene.environment = pm.fromScene(new RoomEnv(), 0.04).texture; scene.environmentIntensity = 0.42; pm.dispose();
   const cam = new PerspCam(30, 1, 0.1, 200);
-  scene.add(new HemiLight(0xeef3fa, 0x223040, 0.9));
-  const sun = new DirLight(0xfff1dc, 2.4); sun.position.set(-9, 16, 7); sun.castShadow = true;
+  scene.add(new HemiLight(0xeef3fa, 0x22364d, 0.55));
+  const sun = new DirLight(0xfff1dc, 3.1); sun.position.set(-9, 16, 7); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50 });
-  sun.shadow.bias = -4e-4; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3; scene.add(sun);
+  sun.shadow.bias = -4e-4; sun.shadow.normalBias = 0.03; sun.shadow.radius = 5; scene.add(sun);
 
   const mat = (c, o = {}) => new StdMat({ color: c, roughness: 0.8, metalness: 0, ...o });
   const M = {
-    shell: mat(0xeef1f4, { transparent: true }), slab: mat(0x1c2a3c), cap: mat(0x1d3048, { roughness: 0.6 }),
+    shell: mat(0xeef1f4, { transparent: true }), slab: mat(0x13233a, { roughness: 0.55 }), rim: new StdMat({ color: 0x1a73bb, emissive: 0x1a73bb, emissiveIntensity: 1.6 }), cove: mat(0x9fb2c4, { roughness: 0.5, transparent: true }), lamp: new StdMat({ color: 0xffffff, emissive: 0xfff3dc, emissiveIntensity: 1.3 }), cap: mat(0x1d3048, { roughness: 0.6 }),
     wire: new StdMat({ color: 0x8fc6f2, roughness: 0.5, transparent: true, opacity: 0.35, depthWrite: false }),
     board: mat(0xf6f7f9, { roughness: 0.7, transparent: true }),
     vinyl: mat(0xdde4ea, { roughness: 0.55 }), wood: mat(0xffffff, { roughness: 0.55, map: woodTex() }), tile: mat(0xcfd9e2, { roughness: 0.4 }),
@@ -109,6 +110,8 @@ export function createBuild(canvas, opts = {}) {
   sheet.rotation.x = -Math.PI / 2; sheet.position.set(X(330 + 390), 0.005, Z(20 + 455)); add(sheet);
   const slab = add(box(sheetW + 0.6, 0.3, sheetD + 0.6, M.slab, sheet.position.x, -0.31, sheet.position.z, false));
 
+  add(box(sheetW + 0.72, 0.035, sheetD + 0.72, M.rim, sheet.position.x, -0.32, sheet.position.z, false));
+  { const sh = add(new Mesh(new PlaneGeo(sheetW * 2, sheetD * 1.8), new BasicMat({ map: glowTex('rgba(0,0,0,0.6)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false }))); sh.rotation.x = -Math.PI / 2; sh.position.set(sheet.position.x + 0.6, -0.34, sheet.position.z + 0.6); }
   // 0 Planning: the existing shell rises off the plan
   const ext = EXT.map(w => add(runPx(w, 0, 0.3, HE, M.shell)));
   const extCaps = EXT.map(w => add(runPx(w, HE, 0.32, 0.05, M.cap)));
@@ -122,6 +125,8 @@ export function createBuild(canvas, opts = {}) {
   const wires = WALLS.map(w => { const o = add(runPx(w, 0, 0.12, H, M.wire)); o.castShadow = false; return o; });
   const boards = WALLS.map(w => add(runPx(w, 0, 0.12, H, M.board)));
   const caps = WALLS.map(w => add(runPx(w, H, 0.14, 0.04, M.cap)));
+  const coves = WALLS.map(w => { const o = add(runPx(w, 0, 0.17, 0.1, M.cove)); o.castShadow = false; return o; });
+  const pools = [...EXAMS.map(([a, b, c, d]) => [(a + c) / 2, (b + d) / 2, 2.6]), [884, 262, 4], [690, 345, 4.4], [826, 520, 3], [826, 650, 3], [476, 746, 3], [721, 768, 3.4]].map(([px, py, sz]) => { const o = new Mesh(new PlaneGeo(sz, sz), new BasicMat({ map: glowTex('rgba(255,246,228,0.6)', 'rgba(255,246,228,0)'), transparent: true, opacity: 0, depthWrite: false })); o.rotation.x = -Math.PI / 2; o.position.set(X(px), 0.045, Z(py)); o.renderOrder = 2; add(o); return o; });
   // 3 Interior design: floors, exam rooms, reception, waiting, staff room
   const floors = [...EXAMS.map(r => rectPx(r, 0.01, 0.02, M.vinyl, 0.03)), rectPx([800, 203, 968, 320], 0.01, 0.02, M.wood, 0.03), rectPx([518, 295, 862, 400], 0.008, 0.02, M.wood), rectPx([775, 400, 862, 732], 0.008, 0.02, M.wood), rectPx([548, 648, 862, 732], 0.008, 0.02, M.wood),
     rectPx([862, 320, 968, 450], 0.01, 0.02, M.tile, 0.03), rectPx([405, 690, 548, 803], 0.01, 0.02, M.wood, 0.03), rectPx([535, 203, 800, 290], 0.01, 0.02, M.vinyl, 0.03)];
@@ -168,7 +173,7 @@ export function createBuild(canvas, opts = {}) {
   });
 
   // camera: [p, azimuth deg, polar deg (from straight down), distance]. Opens on the finished clinic, then top-down to the drawing.
-  const CAM = [[0, 34, 42, 48], [0.03, 34, 42, 48], [0.1, 16, 16, 52], [0.16, 14, 12, 50], [0.28, 10, 12, 48], [0.4, 30, 42, 42], [0.52, 24, 42, 41], [0.64, 30, 34, 44], [0.76, 14, 22, 50], [1, 14, 22, 50]];
+  const CAM = [[0, 34, 44, 58], [0.03, 34, 44, 58], [0.1, 16, 16, 52], [0.16, 14, 12, 50], [0.28, 10, 12, 48], [0.4, 30, 42, 42], [0.52, 24, 42, 41], [0.64, 30, 34, 44], [0.76, 14, 22, 50], [1, 14, 22, 50]];
   const target = new Vec3(0, 0.6, 0.3);
   let VW = 1, VH = 1, zoom = 1;
   const tmp = new Vec3(), look = new Vec3();
@@ -200,7 +205,7 @@ export function createBuild(canvas, opts = {}) {
     dashes.forEach(d => { const v = rng(c1, 0.5 + d.userData.at * 0.4, 0.52 + d.userData.at * 0.4) * (1 - rng(c2, 0.5, 0.8)); d.visible = v > 0; d.scale.setScalar(Math.max(v, 1e-4)); });
     const nm = Math.max(rng(c1, 0.1, 0.4) * (1 - rng(c2, 0, 0.2)), rng(c5, 0.05, 0.3) * (1 - rng(c6, 0, 0.2)));
     const pl = Math.max(fin, rng(c3, 0.6, 0.9) * (1 - rng(c4, 0, 0.15)), rng(c4, 0.85, 1) * (1 - rng(c5, 0, 0.1)), rng(c6, 0.1, 0.4));
-    const ps = DI / zoom / asp / 26; pills.forEach(o => { o.material.opacity = pl; o.visible = false; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ps); });
+    const ps = DI / zoom / asp / 26; pills.forEach(o => { o.material.opacity = pl; o.visible = pl > 0.01; o.quaternion.copy(cam.quaternion); o.scale.setScalar(ps); });
     names.forEach(o => { o.material.opacity = nm * 0.92; o.visible = nm > 0.01; o.position.y = c3 > 0.5 ? 0.05 : 0.04; });
     // architectural: walls rise as a drawing, then turn solid
     wires.forEach((o, k) => grow(o, eo(rng(c2, 0.05 + (k / wires.length) * 0.45, 0.35 + (k / wires.length) * 0.45))));
@@ -209,6 +214,7 @@ export function createBuild(canvas, opts = {}) {
     caps.forEach((o, k) => { o.visible = solid > 0.6 && wires[k].scale.y > 0.98; });
     wires.forEach(o => { if (c3 > 0.3) o.visible = false; });
     // interior
+    M.cove.opacity = solid; coves.forEach(o => { o.visible = solid > 0.5; }); { const lp = eo(rng(c3, 0.5, 0.9)) * (1 - rng(c4, 0, 0.2) * (1 - rng(c4, 0.85, 1))) * (1 - rng(c5, 0, 0.2) * (1 - rng(c6, 0, 0.2))); pools.forEach(o => { o.material.opacity = lp; o.visible = lp > 0.01; }); }
     floors.forEach(o => grow(o, eo(rng(c3, 0.15 + o.userData.t, 0.4 + o.userData.t)), 'x'));
     furn.forEach(f => { const v = eo(rng(c3, 0.3 + f.t * 0.7, 0.5 + f.t * 0.7)); f.o.visible = v > 0; f.o.position.y = (1 - v) * 1.6; });
     // engineering
