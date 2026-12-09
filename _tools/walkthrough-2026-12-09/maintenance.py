@@ -12,7 +12,8 @@ s = f.read_text()
 src = ', '.join(f'{B}/{base}-{w}.avif {w}w' for w in (960, 1440, 2048, 2560))
 pic = (f'<picture class="zb-v on"><source type="image/avif" srcset="{src}" sizes="100vw">'
        f'<img src="{B}/{base}-1440.jpg" alt="" width="1440" height="960" loading="eager" decoding="async" style="object-position:40% 55%"></picture>'
-       f'<span class="zt">Reception: Mt. Pleasant Optometry</span>')
+       f'<span class="zts" style="position:absolute;right:4%;bottom:7%;z-index:3;font:500 13px/1 var(--display);color:rgb(255 255 255/.8)">Reception: Mt. Pleasant Optometry</span>')
+s = s.replace('<span class="zt">Reception: Mt. Pleasant Optometry</span>', pic.split('</picture>')[1])
 s, n = re.subn(r'<video class="con-vid zh-v zb-v on" data-k="mnt-hero".*?</video><div class="ztl".*?</i></i></div>', pic, s, flags=re.S)
 f.write_text(s)
 print('maintenance banner -> still:', n, '| videos left:', s.count('<video'))
