@@ -1,0 +1,27 @@
+/* Alignment audit fixes, 9 Dec 2026 (_tools/walkthrough-2026-12-09/alignfix.py) */
+/* Footer: link columns line up with the office columns above */
+html body .ft-nav.ft-nav3{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:var(--s-6,32px) 0 var(--s-5,24px);border-top:0;max-width:none}
+.ft-nav3>div{padding:0 var(--s-5,24px) 0 0;min-width:0}
+.ft-nav3>div+div{padding-left:var(--s-5,24px)}
+.ft-nav3 .ft-h{margin:0 0 10px;font:600 .75rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+html body .ft-nav3 ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-width:none}
+html body .ft-nav3 a{display:inline-block;padding-block:6px;color:var(--fg-2);font:600 .9375rem/1.2 var(--display)}
+html body .ft-nav3 a:hover{color:var(--accent)}
+@media (min-width:900px){html body .ft-offices li:nth-child(n+2){padding-left:var(--s-5,24px)!important;border-left:1px solid rgb(var(--fg-rgb) / .16)!important}}
+@media (max-width:899px){html body .ft-nav.ft-nav3{grid-template-columns:1fr 1fr;row-gap:28px}.ft-nav3>div:first-child{grid-row:span 2}}
+/* Footer logo: never past the page edges */
+.ft-mark{padding-inline:var(--gutter)!important}
+.ft-mark .ft-logo{max-width:100%!important}
+.ft-base{align-items:baseline}
+/* Project pages: the spec strip sits in the page container, not on the screen edge */
+html body .cs-spec{width:min(var(--container),calc(100% - 2 * var(--gutter)))!important;margin-inline:auto!important}
+@media (min-width:900px){html body .cs-spec{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (max-width:899px){html body .cs-spec>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* Testimonials band: heading and quotes on the same left edge as the page */
+html body .pf-head,html body .pf-in{max-width:calc(var(--container) + 2 * var(--gutter))!important}
+/* About values: the card deck had the browser's 40px list indent */
+html body .ab-deck{padding-left:0!important;list-style:none}
+/* Compounding Lab scroll scenes: copy on the page's left edge */
+html body .lx-pin-in{max-width:calc(var(--container) + 2 * var(--gutter))!important;padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}
+/* Clean Room guides grid: full page width, lined up with the banner copy */
+html body .gi .wrap{max-width:var(--container)!important;width:min(var(--container),calc(100% - 2 * var(--gutter)))!important;margin-inline:auto!important;padding-inline:0!important}
