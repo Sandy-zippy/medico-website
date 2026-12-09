@@ -25,3 +25,5 @@ html body .ab-deck{padding-left:0!important;list-style:none}
 html body .lx-pin-in{max-width:calc(var(--container) + 2 * var(--gutter))!important;padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}
 /* Clean Room guides grid: full page width, lined up with the banner copy */
 html body .gi .wrap{max-width:var(--container)!important;width:min(var(--container),calc(100% - 2 * var(--gutter)))!important;margin-inline:auto!important;padding-inline:0!important}
+/* Form: on step 1 the hidden Back button no longer pushes Next 60px in */
+html body .cf-form.js[data-st="0"] .cf-back{display:none}

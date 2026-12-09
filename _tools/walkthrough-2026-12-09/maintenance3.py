@@ -63,7 +63,7 @@ CSS = ('<style id="zs-mnt3">'
        '.mx-steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#1A73BB}'
        '.mx-steps i{font:600 .85rem/1 var(--display);font-style:normal;color:#1A73BB;margin-top:8px}'
        '.mx-steps b{font:600 1.15rem/1.25 var(--display);color:#0b1a33}.mx-steps span{color:#5b6675;line-height:1.5}'
-       '@media(max-width:900px){.mx-story .wrap{grid-template-columns:1fr}.mx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}'
+       '@media(max-width:900px){.mx-story .wrap{grid-template-columns:1fr}.mx-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}'
        '.mx-steps{grid-template-columns:1fr;border-top:0;border-left:2px solid #0b1a33;padding-left:22px;gap:26px}.mx-steps li{padding:0}.mx-steps li::before{left:-29px;top:4px}}'
        '@media(max-width:520px){.mx-story-p{grid-template-columns:1fr}.mx-story-p figure:nth-child(2){margin-bottom:0}}'
        '</style>')

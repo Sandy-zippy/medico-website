@@ -2,7 +2,7 @@
 import re, glob, os
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 B = '/medico-website/'
-LINK = '<link rel="stylesheet" href="/medico-website/align-fixes.css?v=1">'
+LINK = '<link rel="stylesheet" href="/medico-website/align-fixes.css?v=2">'
 def ul(items):
     return '<ul>' + ''.join('<li><a href="%s%s">%s</a></li>' % (B, h, t) for t, h in items) + '</ul>'
 NAV = ('<nav class="ft-nav ft-nav3" aria-label="Footer">'
