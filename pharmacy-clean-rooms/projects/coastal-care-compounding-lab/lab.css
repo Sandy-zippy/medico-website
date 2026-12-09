@@ -768,3 +768,10 @@ main .lx-pin .lx-again-copy h2{color:#fff}
 /* Footer offices: no slide-in offset, so the 2x2 grid lines up even while it fades in */
 .ft-offices li{transform:none!important}
 @media (min-width:760px){.ft-offices li:nth-child(odd){padding-left:0!important;border-left:0!important}}
+
+/* 3D pod (9 Dec): every room keeps its name; the pressure value lights up when the scroll reaches the room */
+[data-lab3d] .lx-tag span{display:block;order:-1;color:#fff;background:rgba(11,31,58,.92);border:1px solid rgba(124,192,240,.5);padding:4px 8px;border-radius:99px}
+[data-lab3d] .lx-tag b{transition:opacity .35s,transform .35s}
+[data-lab3d] .lx-tag.dim{opacity:1}
+[data-lab3d] .lx-tag.dim b{opacity:0;transform:translateY(4px)}
+[data-lab3d] .lx-tag.neg b{background:#e39a3a;color:#1d1405}

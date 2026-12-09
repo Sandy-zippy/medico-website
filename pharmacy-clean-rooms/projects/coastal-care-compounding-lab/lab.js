@@ -102,7 +102,7 @@ function model() {
   rooms.forEach((b) => b.addEventListener('click', () => select(b.dataset.room)));
   once(stage, async () => {
     try {
-      const mod = await import('./lab3d.js?v=20');
+      const mod = await import('./lab3d.js?v=22');
       api = await mod.start(stage, { reduced: RM, onPick: select });
       fxApi.press = api; if (fxApi.repin) fxApi.repin(); else if (RM) api.scrub(1);
     } catch (e) { console.warn('3D model unavailable', e); }
