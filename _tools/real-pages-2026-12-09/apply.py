@@ -1,0 +1,80 @@
+"""Sector and service pages finished in the CSA Z8000 pattern (Sandy 9 Dec 6:20 AM IST: "finish those pages also in as much
+detail as we have finished the previous 3 pages"). See lib.py for the pattern; clips are cut by cut.py from clips.py.
+
+Per page: the template banner (sx-hero) becomes a real-footage banner, and the one-line "What we build" band (sx-do)
+becomes articles whose rows each play their own real clip. The project sheets, the to-scale wall, the testimonials, the
+process and the form stay as they are (Sandy's own design). Copy: few words, only what the projects and footage show.
+Run after construction, z8000, millwork-off; before clips-play. Idempotent.
+"""
+import os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE); sys.dont_write_bytecode = True
+os.chdir(os.path.join(HERE, '..', '..'))
+from lib import B, hero, scope, install, section_swap
+import ast
+_MOB = ast.parse(open('_tools/mobile-2026-12-07/apply.py', encoding='utf-8').read())
+SXJS = next(ast.literal_eval(n.value) for n in _MOB.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'SXJS')
+
+RV = 'Real Medico footage: '
+
+PAGES = {
+ 'medical-clinic': dict(
+    crumb='Medical Clinics', kick='Medical clinics', h1='Medical clinic construction and design',
+    lede='Reception, exam rooms and the Pharmacy next door, designed and built by one team. 21 Medical clinics across BC.',
+    hero=('med-hero', RV + 'reception at Goshen Pharmacy & Medical Clinic, a consult room at iCollab Healthcare, an exam room at Axis Primary Care'),
+    wall=['img/2026/11/freya/freya-medical-surrey-2', 'img/2024/08/Harvard-Place-Medical-Clinic-06', 'img/2023/05/pulse-medical-05',
+          'img/2026/11/vida/vida-medical-clinic-vancouver-corridor', 'img/2026/02/Dr-Tony-Lin-03', 'img/2022/10/restore-sports-medicine-clinic_06',
+          'img/2022/11/CPRI-05', 'img/2026/02/Cornerstone-Pediatric-03', 'img/2023/01/Divine-Pharmacy-Medical-Clinic-06',
+          'img/2024/10/Surrey-Ophthalmic-Surgeons-White-Rock-04', 'img/2025/06/iCollab-Healthcare-12', 'img/2026/11/freya/freya-medical-surrey-9',
+          'img/2024/08/Harvard-Place-Medical-Clinic-04', 'img/2023/05/pulse-medical-08', 'img/2026/11/vida/vida-medical-clinic-vancouver-2'],
+    h2='What a Medical clinic needs', sub='Open any line for the detail.',
+    arts=[
+     ('Patients arrive', 'A front desk that sees the whole room.', [
+       ('Reception', 'Sized for your check-in team.',
+        'A reception desk with room for your front-desk team, built in durable millwork, with a clear line to the entrance and the waiting room.',
+        'med-recep', RV + 'reception desks at Pulse Medical Clinic and Babylon by TELUS Health'),
+       ('Waiting room', 'Every chair in view of the desk.',
+        'Seating laid out so the front desk sees every chair, with room to pass for wheelchairs and strollers.',
+        'med-wait', RV + 'waiting rooms at Pulse Medical Clinic and Axis Primary Care')]),
+     ('Care rooms', 'Where patients spend their visit.', [
+       ('Exam rooms', 'Built around the exam table.',
+        'Exam rooms sized for the table, the physician and a companion, with casework, a hand-hygiene sink and wall-mounted diagnostics where you want them.',
+        'med-exam', RV + 'exam rooms at Pulse Medical Clinic and Babylon by TELUS Health'),
+       ('Private rooms', 'What is said stays in the room.',
+        'Walls built for speech privacy, doors that close and frosted glass that lets light in and keeps eyes out.',
+        'med-priv', RV + 'frosted glass doors at iCollab Healthcare')]),
+     ('Behind the rooms', 'Flow, your team and the Pharmacy next door.', [
+       ('Corridors', 'Patients find their own way.',
+        'Clear corridors from the waiting room to the exam rooms, so patients and staff are not crossing at the front desk.',
+        'med-flow', RV + 'the corridor to the exam rooms at Babylon by TELUS Health'),
+       ('Staff room', 'A place for your team.',
+        'A staff kitchen and storage away from patients, so your team has somewhere to take a break.',
+        'med-staff', RV + 'the staff kitchen at iCollab Healthcare'),
+       ('Medical clinic and Pharmacy', 'Planned side by side.',
+        'Goshen in Port Moody, iHealth in Chilliwack and Divine in Burnaby share a unit with their Pharmacy. We plan both together: the counter, the dispensary and the flow between them.',
+        'med-pharm', RV + 'the Pharmacy at Pulse Medical Clinic and the dispensary at Humble Pharmacy')]),
+    ]),
+}
+
+
+def build(page, cfg):
+    p = f'{page}/index.html'
+    s0 = open(p, encoding='utf-8').read()
+    src = f'{B}/{page}'
+    s = section_swap(s0, 'zh' if '<section class="zh' in s0 else 'sx-hero',
+                     hero(cfg['crumb'], cfg['kick'], cfg['h1'], cfg['lede'], src, cfg['hero'][0], cfg['hero'][1], cfg['wall']))
+    s = section_swap(s, 'scope' if '<section class="scope' in s else 'sx-do', scope(cfg['h2'], cfg['sub'], src, cfg['arts']))
+    s = install(s)
+    # gate fixes shared with Construction: one CTA on screen, logo not counted twice, sheet photos sharp at desktop size
+    if SXJS not in s:
+        s = s.replace('</body>', SXJS + '</body>', 1)
+    s = re.sub(r'(<img class="ft-logo" src="/medico-website/brand/the-medico-group\.png" alt="")(?! aria-hidden)', r'\1 aria-hidden="true"', s)
+    s = s.replace('sizes="(min-width: 768px) 64vw, 100vw"', 'sizes="(min-width: 768px) 80vw, 100vw"')
+    if 'name="zs-gate"' not in s:
+        s = s.replace('</title>', '</title><meta name="zs-gate" content="landing-page-build">', 1)
+    if s != s0:
+        open(p, 'w', encoding='utf-8').write(s); print(page, 'rebuilt')
+
+
+for page in (sys.argv[1:] or PAGES):
+    build(page, PAGES[page])
