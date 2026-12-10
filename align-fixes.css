@@ -36,3 +36,13 @@ html body .cf-form.js[data-st="0"] .cf-back{display:none}
 .room:has(.room-cap)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);pointer-events:none;z-index:1}
 .rooms-head .rooms-list{margin:0;max-width:32rem;color:var(--fg-3);font-size:1rem;line-height:1.5}
 @media(max-width:767px){.rooms-head{flex-direction:column;align-items:start}.room .room-cap{font-size:.875rem}}
+
+/* Footer centred (Sandy's note, 10 Dec): headline + button, offices, link columns and base line all on the centre axis */
+html body footer.ft .ft-top{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:var(--s-5,24px)!important}
+html body footer.ft .ft-top .ft-line{margin-inline:auto!important;max-width:22ch}
+html body footer.ft .ft-offices li{text-align:center!important}
+html body footer.ft .ft-nav.ft-nav3{grid-template-columns:repeat(3,minmax(0,1fr))!important;text-align:center;max-width:960px;margin-inline:auto!important}
+html body footer.ft .ft-nav3>div,html body footer.ft .ft-nav3>div+div{padding-inline:12px!important}
+html body footer.ft .ft-mark{display:flex!important;justify-content:center!important}
+html body footer.ft .ft-base{display:flex!important;flex-wrap:wrap;justify-content:center!important;text-align:center;column-gap:var(--s-6,32px);row-gap:8px}
+@media (max-width:599px){html body footer.ft .ft-nav.ft-nav3{grid-template-columns:1fr!important}html body footer.ft .ft-top .ft-line{max-width:none}}
