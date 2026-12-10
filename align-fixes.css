@@ -46,3 +46,10 @@ html body footer.ft .ft-nav3>div,html body footer.ft .ft-nav3>div+div{padding-in
 html body footer.ft .ft-mark{display:flex!important;justify-content:center!important}
 html body footer.ft .ft-base{display:flex!important;flex-wrap:wrap;justify-content:center!important;text-align:center;column-gap:var(--s-6,32px);row-gap:8px}
 @media (max-width:599px){html body footer.ft .ft-nav.ft-nav3{grid-template-columns:1fr!important}html body footer.ft .ft-top .ft-line{max-width:none}}
+
+/* First load (10 Dec): 3D canvases fade in once their first frame is drawn, instead of popping in */
+@keyframes zsFadeIn{from{opacity:0}}
+html body .hero3:not(.h3-ready) .h3-canvas{opacity:0}
+html body .h3-ready .h3-canvas{animation:zsFadeIn .7s ease-out both}
+html body [data-con] .sv-cv{opacity:0;transition:opacity .7s ease-out}
+html body [data-con] .sv-cv.zs-on,html body [data-con].sv-static .sv-cv{opacity:1}

@@ -7,7 +7,7 @@ async function start() {
   const [{ gsap }, { ScrollTrigger }, { createBuild, PH }] = await Promise.all([import('./index.Bvu9zNsI.js'), import('./ScrollTrigger.7Zy99s9Q.js'), import({ des: './des-plan3d.js', lab: './lab-suite.js' }[sec.dataset.mod] || './con-build.js')]);
   gsap.registerPlugin(ScrollTrigger);
   const stick = sec.querySelector('.sv-stick'), cv = sec.querySelector('.sv-cv');
-  let u; try { u = createBuild(cv); } catch { sec.classList.add('sv-static'); return () => {}; }
+  let u; try { u = createBuild(cv); } catch { sec.classList.add('sv-static'); return () => {}; } requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add('zs-on')));
   window.__con = u;
   const hero = sec.querySelector('.sv-hero'), rail = sec.querySelector('.sv-rail'), lis = [...rail.querySelectorAll('li')], chs = [...sec.querySelectorAll('.sv-ch')], lead = sec.querySelector('.sv-lead'), real = sec.querySelector('.con-real'), NS = 'http://www.w3.org/2000/svg';
   const labs = chs.flatMap((ch, ci) => [...ch.querySelectorAll('.sv-lab')].map(el => {

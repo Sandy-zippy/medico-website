@@ -20,7 +20,8 @@ for f in subprocess.check_output(['git', 'ls-files', '*.html']).decode().split()
     s = re.sub(r'<!-- zs-perf -->.*?<!-- /zs-perf -->', '', s, flags=re.S)
     mods = list(BASE)
     if any(m in s for m in SCENE_MARKS): mods += SCENES
-    if 'data-build' in s: mods += BUILD
+    # build3d is lazy (scenes.js imports it ~1600px before the section): only preload when the hero 3D needs three.js anyway
+    if 'data-build' in s and 'data-hero3d' in s: mods += BUILD
     if 'data-hero3d' in s: mods += HERO
     mods = list(dict.fromkeys(mods))
     block = '<!-- zs-perf -->' + '<link rel="preload" href="/medico-website/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>' + \
