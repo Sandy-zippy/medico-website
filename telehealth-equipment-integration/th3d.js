@@ -1,6 +1,6 @@
 // Telehealth: one consult room and the exam room next door, in 3D. Opens finished and furnished with both rooms named;
 // each of the six points in "What makes a room work on camera" lights the part of the room it is about as you scroll.
-import * as THREE from '/medico-website/vendor/three-0.170.0.module.min.js';
+import * as THREE from '/vendor/three-0.170.0.module.min.js';
 
 const TAGS = ['STC 50 wall, built to the structure', 'Gaskets and a drop seal', 'CAC 40 ceiling tiles', 'Soft light in front', 'Network point at the desk', 'Exam room down the hall'];
 // camera per point: [target x, y, z, azimuth, polar from vertical, distance]; index 0 = the opening view

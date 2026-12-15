@@ -2,7 +2,7 @@
 // 1. route(): the pod plan in 3D, with a walker taking each path from the garbing room.
 // 2. building(): the section through the unit in 3D, lifting out each part of our scope.
 // Plan geometry from Mecart C-3753 sheet M150 (drawing px); section geometry from our section drawing (cut.svg).
-import * as THREE from '/medico-website/vendor/three-0.170.0.module.min.js';
+import * as THREE from '/vendor/three-0.170.0.module.min.js';
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const C = (h) => new THREE.Color(h);

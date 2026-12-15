@@ -1,6 +1,6 @@
 // Millwork: a reception desk and back counter in 3D beside "How it comes together". Opens finished; on scroll the desk
 // comes apart into the pieces that are drawn, shows the services roughed in for it, then goes back together installed.
-import * as THREE from '/medico-website/vendor/three-0.170.0.module.min.js';
+import * as THREE from '/vendor/three-0.170.0.module.min.js';
 
 const CAMS = [[0, 0.8, -0.5, 0.5, 1.0, 13.5], [0.2, 1.5, 0, 0.5, 1.0, 16], [0, 1.1, -0.7, 0.32, 0.86, 14.5], [0, 0.8, -0.3, 0.38, 1.05, 12]];
 // tag text, the step it belongs to, anchor [x,y,z] and the part it rides with

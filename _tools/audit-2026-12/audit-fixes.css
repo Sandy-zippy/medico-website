@@ -1,5 +1,5 @@
 /* Audit fixes, 4 Dec 2026. Brand label font, one-group strip, new menu, new service pages. */
-@font-face{font-family:Michroma;src:url(/medico-website/fonts/michroma.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Michroma;src:url(/fonts/michroma.woff2) format("woff2");font-weight:400;font-display:swap}
 
 /* Brand font (Michroma, the logo's face) for small labels only. Reading text stays Inter Tight + Inter. */
 .mx-label,.mx-kick,.ab-kick,.sv-kick,.pi-kick,.pfh-kick,.bf-kick{font-family:Michroma,var(--display),sans-serif!important;font-weight:400!important;font-size:.75rem!important;line-height:1.5!important;letter-spacing:.08em!important;text-transform:uppercase!important}

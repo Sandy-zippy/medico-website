@@ -1,6 +1,6 @@
 // 3D pressure model of the Coastal Care clean room pod.
 // Geometry and set pressures from Mecart C-3753 sheet M150 (pressure diagram), traced in drawing pixels.
-import * as THREE from '/medico-website/vendor/three-0.170.0.module.min.js';
+import * as THREE from '/vendor/three-0.170.0.module.min.js';
 
 const PX = 20.8, CX = 721.5, CY = 615.5;          // drawing px per foot, pod centre
 const X = (px) => (px - CX) / PX, Z = (py) => (py - CY) / PX;
