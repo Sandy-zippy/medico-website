@@ -31,3 +31,5 @@ if k<5: fail('smile count %d'%k)
 h=h.replace(S1+'1800.avif 1800w',S1+'1800.avif 1800w, '+S1+'2400.avif 2400w')
 h=h.replace(S1,S2)
 open(p,'w').write(h); print('ok coastal refs',n,'smile refs',k)
+# follow-up: no empty gap where the reviews were
+h=open(p).read(); h=h.replace('.pf-clients[data-astro-cid-aadlzisc]{margin-top:var(--s-9)}','.pf-clients[data-astro-cid-aadlzisc]{margin-top:0}'); open(p,'w').write(h)
