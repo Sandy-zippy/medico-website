@@ -72,3 +72,5 @@ def csa(t):
     assert t.count(a) == 1
     return t.replace(a, SEC + a)
 rw('csa-z8000-standard/index.html', csa)
+# Design: no CSA Z8000 link in the page body (Dal: "not needed" on Design)
+rw('design/index.html', lambda t: t.replace(' Also see <a class="link" href="/csa-z8000-standard/">how we build to CSA Z8000</a>.', ''))
