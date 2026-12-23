@@ -20,6 +20,8 @@ for p in sorted(glob.glob('**/index.html', recursive=True)):
             s = s.replace('</title>', '</title><meta name="robots" content="noindex">', 1)
         if 'zs-thanks' not in s:
             s = s.replace('</body>', '''<script id="zs-thanks">(()=>{const f=()=>{const el=document.querySelector('#ty-h1 .ty-l > span');if(!el)return;try{const n=(JSON.parse(sessionStorage.getItem('medico_thanks')||'{}').first||'').trim();if(/^[\\p{L}'’-]{2,14}$/u.test(n))el.textContent='Thank you, '+n[0].toUpperCase()+n.slice(1)+'.'}catch(e){}};f();document.addEventListener('astro:page-load',f)})()</script></body>''', 1)
+        if 'zs-ty-clip' not in s:  # tails of y and p were cut off in the headline
+            s = s.replace('</head>', '<style id="zs-ty-clip">html body .ty-h1 .ty-l{padding-bottom:.2em;margin-bottom:-.14em}</style></head>', 1)
     if s != s0:
         open(p, 'w', encoding='utf-8').write(s); n += 1
 s = open('sitemap.xml', encoding='utf-8').read()
