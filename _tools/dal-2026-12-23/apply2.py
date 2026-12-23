@@ -74,3 +74,8 @@ def csa(t):
 rw('csa-z8000-standard/index.html', csa)
 # Design: no CSA Z8000 link in the page body (Dal: "not needed" on Design)
 rw('design/index.html', lambda t: t.replace(' Also see <a class="link" href="/csa-z8000-standard/">how we build to CSA Z8000</a>.', ''))
+# FAQ heading: 'Common Questions' everywhere
+import glob
+for p in glob.glob('**/index.html', recursive=True):
+    t=open(p).read(); n=t.replace('>Common questions<','>Common Questions<')
+    if n!=t: open(p,'w').write(n)
