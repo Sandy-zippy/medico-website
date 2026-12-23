@@ -12,3 +12,9 @@
 .walk .wk-img img { transform: none !important; }
 /* phone hero ran 10px past the screen edge (sideways scroll at 390px); clip keeps sticky sections working */
 html, body { overflow-x: clip; }
+/* 23 Dec: CSA Z8000 is its own top tab, so keep the bar on one line at laptop widths */
+.nav-btn { white-space: nowrap; }
+@media (min-width: 921px) and (max-width: 1240px) {
+  .nav-links > ul { gap: 0 !important; }
+  .nav-links a { padding: 10px 9px !important; font-size: .875rem !important; }
+}
