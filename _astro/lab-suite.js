@@ -21,8 +21,8 @@ const chp = (p, i) => rng(p, PH.ch[i][0], PH.ch[i][1]);
 const H = 2.2; // cutaway wall height
 // rooms: name, x0, z0, x1, z1, Pa, kind, focus chapter
 const ROOMS = [
-  ['Gowning', -7, -4.5, -3.5, 4.5, 5, 'st', 2], ['Anteroom', -3.5, -4.5, 0, 0, 12.5, 'st', 2], ['Sterile clean room', 0, -4.5, 4, 0, 20, 'st', 3],
-  ['Hazardous anteroom', -3.5, 0, 0, 4.5, -7.5, 'hz', 4], ['Hazardous clean room', 0, 0, 4, 4.5, -15, 'hz', 4], ['Non-sterile room', 4, -4.5, 7.5, 4.5, -2.5, 'ns', 1],
+  ['Gowning', -7, -4.5, -3.5, 4.5, 5, 'st', 2], ['Anteroom', -3.5, -4.5, 0, 0, 12.5, 'st', 2], ['Sterile Clean Room', 0, -4.5, 4, 0, 20, 'st', 3],
+  ['Hazardous Anteroom', -3.5, 0, 0, 4.5, -7.5, 'hz', 4], ['Hazardous Clean Room', 0, 0, 4, 4.5, -15, 'hz', 4], ['Non-Sterile Room', 4, -4.5, 7.5, 4.5, -2.5, 'ns', 1],
 ];
 const KIND = { st: 0x5aa7ef, hz: 0xf0a34a, ns: 0x3f6f9c };
 const WALLS = [

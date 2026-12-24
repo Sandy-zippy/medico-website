@@ -59,7 +59,7 @@ const pillTex = txt => { const m = document.createElement('canvas').getContext('
   return canvasTex(cw, 128, x => { x.fillStyle = '#0b1f3a'; x.beginPath(); x.roundRect(4, 10, cw - 8, 108, 54); x.fill(); x.strokeStyle = 'rgba(124,192,240,0.55)'; x.lineWidth = 3; x.stroke(); x.fillStyle = '#3f9ee8'; x.beginPath(); x.arc(60, 64, 15, 0, 7); x.fill();
   x.fillStyle = '#ffffff'; x.font = '700 58px Inter, Arial, sans-serif'; x.textBaseline = 'middle'; x.fillText(txt, 96, 68); }); };
 const glowTex = (c0, c1) => canvasTex(128, 128, x => { const g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
-const PILLS = [['Waiting', 884, 262], ['Reception', 645, 312], ['Exam 1', 755, 592], ['Exam 4', 915, 628], ['Exam 8', 462, 398], ['Staff room', 476, 765], ['Treatment', 721, 768], ['Office', 650, 245]];
+const PILLS = [['Waiting', 884, 262], ['Reception', 645, 312], ['Exam 1', 755, 592], ['Exam 4', 915, 628], ['Exam 8', 462, 398], ['Staff Room', 476, 765], ['Treatment', 721, 768], ['Office', 650, 245]];
 const stampTex = (lines, col, w = 640, h = 220) => canvasTex(w, h, x => {
   x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 14; x.strokeRect(10, 10, w - 20, h - 20); x.lineWidth = 4; x.strokeRect(28, 28, w - 56, h - 56);
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 64px Inter, Arial, sans-serif'; x.fillText(lines[0], w / 2, h / 2 - 16); x.font = '600 30px Inter, Arial, sans-serif'; x.fillText(lines[1], w / 2, h / 2 + 46); });

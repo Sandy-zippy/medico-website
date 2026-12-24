@@ -229,3 +229,20 @@ html body .lb.lb figcaption{position:fixed;left:0;right:0;bottom:calc(max(20px,e
 }
 /* Forms: say what is missing in a colour people notice */
 html body form:has([aria-invalid=true]) :is(.cf-note,.note):not(:empty){color:#b3261e;font-weight:600}
+/* Blog: the Contents button is solid, so the article never shows through it */
+html body .toc-dock{background:rgb(var(--ground-rgb,8 18 32))}
+/* Phone held sideways: the 3D pages' opening text and button fit the short screen; step names stay readable over the model */
+@media (max-height:480px) and (orientation:landscape){
+html.js body .sv.sv:not(.sv-static) .sv-hero{top:84px!important;bottom:auto!important}
+html body .sv-hero .sv-crumbs,html body .sv-hero .sv-kick,html body .sv-hero .sv-cue{display:none!important}
+html body .sv-hero h1{font-size:32px!important;line-height:1.05!important;margin:0!important}
+html body .sv-hero .sv-lede{font-size:15px!important;line-height:1.45!important;margin:12px 0 0!important;max-width:44ch}
+html body .sv-hero .svh-ctas{margin-top:16px!important}
+}
+/* Small laptops (short windows): the button under the 3D pages' opening text stays on screen */
+@media (min-width:900px) and (max-height:700px){
+html body .sv-hero h1{font-size:44px!important}
+html body .sv-hero .sv-cue{display:none!important}
+html.js body .sv.sv:not(.sv-static) .sv-hero{top:100px!important;bottom:auto!important}
+html body .sv-hero .sv-crumbs{margin-bottom:16px!important}
+}
