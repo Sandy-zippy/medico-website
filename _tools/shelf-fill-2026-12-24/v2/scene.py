@@ -93,6 +93,11 @@ def walls_geo():
                 tl = math.radians(TILTS(wl, k))
                 if tl: ob.matrix_world = Matrix.Translation((0, 0, z)) @ Matrix.Rotation(tl, 4, 'X') @ Matrix.Translation((0, 0, -z)) @ ob.matrix_world
                 objs.append(ob)
+                if wl['cfg'].get('double'):
+                    c2 = 2 * float(wl['cfg'].get('center', D))
+                    ob2 = box(bn + 'shb%d' % k, B['x0'], B['x1'], c2 - D, c2, z - T / 2, z + T / 2, wood)
+                    if tl: ob2.matrix_world = Matrix.Translation((0, c2, z)) @ Matrix.Rotation(-tl, 4, 'X') @ Matrix.Translation((0, -c2, -z)) @ ob2.matrix_world
+                    objs.append(ob2)
             if wl['top']: objs.append(box(bn + 'top', B['x0'] - .02, B['x1'] + .02, -.03, D + .02, TOPZ, TOPZ + .04, wood))
         for o in objs: o.matrix_world = A @ o.matrix_world
 walls_geo()
@@ -228,21 +233,27 @@ for m in labmats:
 
 # ---- stock the shelves
 prods = []
-def place(sku, X, Y, Z, rot, A, tilt=0.0, zs=None):
+def place(sku, X, Y, Z, rot, A, tilt=0.0, zs=None, post=None):
     o = bpy.data.objects.new('p', sku['me']); sc.collection.objects.link(o)
     o.location = (X, Y, Z); o.rotation_euler = (0, 0, rot)
     if sku['kind'] == 'bottle': o.rotation_euler = (0, 0, rot + rnd.uniform(-1.2, 1.2) - math.pi / 2)
     L = Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4()
     if tilt:   # tilted shelf: pivot about the shelf's front edge (Y=0, Z=zs)
         L = Matrix.Translation((0, 0, zs)) @ Matrix.Rotation(tilt, 4, 'X') @ Matrix.Translation((0, 0, -zs)) @ L
+    if post is not None: L = post @ L
     o.matrix_world = (A @ L) if A is not None else L
     prods.append(o)
 for wi, wl in enumerate(WALLS):
   A = Matrix(to_world(wl).tolist()) if wi else None
   Cw, D, T, ALLZ, TOPZ = wl['C'], wl['D'], wl['T'], wl['ALLZ'], wl['TOPZ']; camZ = wl['eye']
   sclw = 1.0
-  for B in wl['BAYS']:
+  for B, side in [(B_, sd_) for B_ in wl['BAYS'] for sd_ in ([0, 1] if wl['cfg'].get('double') else [0])]:
     used = set()
+    post = None
+    if side:   # other face of a double-sided rack: turn the stock 180 deg about the bay centre on the rack's centre line
+        xc = (B['x0'] + B['x1']) / 2
+        cy_ = float(wl['cfg'].get('center', D))
+        post = Matrix.Translation((xc, cy_, 0)) @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Translation((-xc, -cy_, 0))
     for k, z in enumerate(ALLZ):
         ztop = z + T / 2
         if ztop < B['zmin'] - .01 or ztop > B['zmax'] + .01: continue
@@ -265,7 +276,7 @@ for wi, wl in enumerate(WALLS):
             used.add(id(s)); n = rnd.choice([3, 4, 5, 6, 8] if s.get('office') else ([2, 3, 3, 4, 4, 5, 6] if os.environ.get('DENSE') else [1, 1, 2, 2, 2, 3, 3, 4, 5]))
             sw, sd, sh = s['w'] * sclw, s['d'] * sclw, s['h'] * sclw
             if rnd.random() < (.015 if os.environ.get('DENSE') else .04): x += rnd.uniform(.03, .1) * sclw; continue        # gap where stock has run down
-            if wl['cfg'].get('labels', True):
+            if wl['cfg'].get('labels', True) and not side:
                 lo = bpy.data.objects.new('lab', rnd.choice(labme)); sc.collection.objects.link(lo)
                 lo.location = (min(x + .027 * sclw, B['x1'] - .03 * sclw), -.0008, z)
                 if A is not None: lo.matrix_world = A @ Matrix.Translation(lo.location)
@@ -289,7 +300,7 @@ for wi, wl in enumerate(WALLS):
                     Y = yf + rr * (sd + .004) + (s['r'] * sclw if s['kind'] == 'bottle' else 0)
                     for st in range(stack if rr == 0 else 1):
                         place(s, X + rnd.uniform(-.001, .001), Y + rnd.uniform(-.002, .002), ztop + st * (sh + .0005),
-                              rnd.uniform(-.05, .05), A, math.radians(TILTS(wl, k)), ztop)
+                              rnd.uniform(-.05, .05), A, math.radians(TILTS(wl, k)), ztop, post)
                 x += sw + g
             if done: break
 print('objects', len(prods))
