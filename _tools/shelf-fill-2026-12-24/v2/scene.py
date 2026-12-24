@@ -252,9 +252,9 @@ for wi, wl in enumerate(WALLS):
                 sm = [q for q in fits if q['w'] * sclw + .006 <= rem]
                 if not sm: break
                 s = rnd.choice(sm)
-            used.add(id(s)); n = rnd.choice([3, 4, 5, 6, 8] if s.get('office') else [1, 1, 2, 2, 2, 3, 3, 4, 5])
+            used.add(id(s)); n = rnd.choice([3, 4, 5, 6, 8] if s.get('office') else ([2, 3, 3, 4, 4, 5, 6] if os.environ.get('DENSE') else [1, 1, 2, 2, 2, 3, 3, 4, 5]))
             sw, sd, sh = s['w'] * sclw, s['d'] * sclw, s['h'] * sclw
-            if rnd.random() < .04: x += rnd.uniform(.03, .1) * sclw; continue        # gap where stock has run down
+            if rnd.random() < (.015 if os.environ.get('DENSE') else .04): x += rnd.uniform(.03, .1) * sclw; continue        # gap where stock has run down
             if wl['cfg'].get('labels', True):
                 lo = bpy.data.objects.new('lab', rnd.choice(labme)); sc.collection.objects.link(lo)
                 lo.location = (min(x + .027 * sclw, B['x1'] - .03 * sclw), -.0008, z)

@@ -10,14 +10,20 @@ JOBS = {'452': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-05', '455': 'img/20
         '290': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-27', '291': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-26',
         '815': 'img/2026/06/AME02815-HDR', '175': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-03',
         '808': 'img/2026/06/AME02808-HDR', '823': 'img/2026/06/AME02823-HDR', '836': 'img/2026/06/AME02836-HDR',
-        'IH06': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-06', 'IH03': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-03'}
+        'IH06': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-06', 'IH03': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-03',
+        '879': 'img/2026/06/AME02879-HDR', '878': 'img/2026/06/AME02878-HDR', '887': 'img/2026/06/AME02887-HDR'}
+import glob, re
 for arg in sys.argv[1:]:
     k, src = arg.split('=', 1); b = JOBS[k]
     big = Image.open(src).convert('RGB')
     def at(w): return big if w == big.width else big.resize((w, round(big.height * w / big.width)), Image.LANCZOS)
-    at(1440).save(f'{R}/{b}-1440.jpg', quality=86, optimize=True, progressive=True)
-    for w in (480, 960, 1440, 2048, 2560):
-        p = f'{R}/{b}-{w}.avif'
-        if w > 1440 and not os.path.exists(p): continue
-        at(w).save(p, quality=68)
+    done = []
+    for p in sorted(glob.glob(f'{R}/{b}-*.*')):                     # rewrite every size this base is served at
+        m = re.fullmatch(re.escape(f'{R}/{b}-') + r'(\d+)\.(jpg|avif)', p)
+        if not m: continue
+        w = int(m.group(1))
+        if w > big.width: continue
+        at(w).save(p, quality=86 if m.group(2) == 'jpg' else 68, **({'optimize': True, 'progressive': True} if m.group(2) == 'jpg' else {}))
+        done.append(os.path.basename(p))
+    print(done)
     print('done', k, b, big.size)
