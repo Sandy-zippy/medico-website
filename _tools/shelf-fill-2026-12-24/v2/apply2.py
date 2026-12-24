@@ -8,7 +8,8 @@ JOBS = {'452': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-05', '455': 'img/20
         '416': 'img/2026/06/AME02800-HDR', '422': 'img/2026/06/AME02816-HDR', '262': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-02',
         '459': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-12', '456': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-13',
         '290': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-27', '291': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-26',
-        '815': 'img/2026/06/AME02815-HDR', '175': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-03'}
+        '815': 'img/2026/06/AME02815-HDR', '175': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-03',
+        '808': 'img/2026/06/AME02808-HDR', '823': 'img/2026/06/AME02823-HDR', '836': 'img/2026/06/AME02836-HDR'}
 for arg in sys.argv[1:]:
     k, src = arg.split('=', 1); b = JOBS[k]
     big = Image.open(src).convert('RGB')
