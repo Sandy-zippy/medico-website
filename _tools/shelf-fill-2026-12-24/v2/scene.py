@@ -240,7 +240,7 @@ for wi, wl in enumerate(WALLS):
         if yimgs.min() > by1 + 20 or yimgs.max() < by0 - 150: continue
         ceil_ = (ALLZ[k - 1] - T / 2) if k > 0 else TOPZ
         clear = ceil_ - ztop - wl['clear_extra']
-        fits = [q for q in SKUS if q['h'] * sclw <= clear and q['d'] * sclw < D - .01]
+        fits = [q for q in SKUS if q['h'] * sclw <= clear * float(os.environ.get('MAXH', '1')) and q['d'] * sclw < D - .01]
         if len(fits) < 6: continue
         below = ztop < camZ - .05
         x = B['x0'] + rnd.uniform(.006, .02) * sclw

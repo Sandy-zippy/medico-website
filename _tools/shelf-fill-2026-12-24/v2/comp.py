@@ -46,7 +46,7 @@ if BLUR > 0:
 out = pm + base * (1 - a)
 # grain like the photo's
 rng = np.random.default_rng(1); n = rng.normal(0, .006, out.shape[:2])[..., None]
-out = out + n * a
+out = out + n * a * np.clip(lum(out)[..., None] / 0.15, 0.15, 1.0)          # grain fades in dark cubbies (linear-space noise is loud there)
 out = out * (1 - occ) + P * occ
 cv2.imwrite(OUTF, (srgb(out)[..., ::-1] * 255).round().astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 95])
 print('g median', float(np.median(g[a[..., 0] > .5])) if (a > .5).any() else 0)
