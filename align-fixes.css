@@ -71,13 +71,17 @@ html body footer.ft .ft-nav3 a{padding-block:9px}
 html body .pg[data-view=grid] .pg-items{grid-template-columns:1fr 1fr;gap:28px 12px;grid-auto-flow:dense}
 html body .pg[data-view=grid] .pg-it:nth-child(5n+1){grid-column:1 / -1}
 html body .pg[data-view=grid] .pg-ph{margin-bottom:10px}
+html body .pg[data-view=grid] .pg-it:last-child:is(:nth-child(5n+2),:nth-child(5n+4)){grid-column:1 / -1}
+html body .pg[data-view=grid] .pg-it:last-child:is(:nth-child(5n+2),:nth-child(5n+4)) .pg-ph picture{aspect-ratio:3 / 2!important}
 html body .pg[data-view=grid] .pg-it:not(:nth-child(5n+1)) .pg-ph picture{aspect-ratio:4 / 5}
 html body .pg[data-view=grid] .pg-it:not(:nth-child(5n+1)) .pg-name{font-size:1.0625rem}
 html body .pg[data-view=grid] .pg-it:not(:nth-child(5n+1)) .pg-size{grid-row:5;grid-column:1 / -1;text-align:left}
-/* Clinic pages: the drawn-to-scale row at a readable size, swipe sideways */
+/* Clinic pages: the drawn-to-scale row at a readable size, gliding past by itself */
 html body section.sx-scale .sc-fig{margin-top:var(--s-6,32px)}
-html body section.sx-scale .sc-row{position:relative;justify-content:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
-html body section.sx-scale .sc-row::-webkit-scrollbar{display:none}
+html body section.sx-scale .sc-fig{overflow:clip;margin-inline:calc(-1 * var(--gutter))}
+html body section.sx-scale .sc-row{position:relative;justify-content:flex-start;gap:12px;width:max-content;max-width:none;min-width:100%;padding-inline:var(--gutter);animation:scGlide 26s ease-in-out infinite alternate}
+@keyframes scGlide{0%,6%{transform:none}94%,to{transform:translateX(min(0px,calc(100vw - 100%)))}}
+html body section.sx-scale .sc-fig>:not(.sc-row){margin-inline:var(--gutter)}
 html body section.sx-scale .sq{width:calc(230px * var(--r))}
 html body section.sx-scale .sq .sq-n{display:block}
 /* 3D service pages: no breadcrumb across the model */
@@ -139,13 +143,13 @@ html body .zh.zb-on .zh-lede{font-size:1.0625rem;line-height:1.5;margin-bottom:2
 html body .zh.zb-on .zb .zt{top:92px;bottom:auto;right:var(--gutter,16px)}
 html body .zh.zb-on .zb .zt span{top:0;bottom:auto;font-size:12px;border-radius:99px;background:rgb(255 255 255 / .92)}
 html body .zh.zb-on .zb .zt span:not(.on){transition:none}
-/* Card stacks become a row you swipe, next card peeking in */
-html body .sb-grid,html body .dd-rows,html body .dc-grid{display:flex!important;gap:12px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter,16px);overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter,16px))!important;padding:4px var(--gutter,16px) 26px!important;position:relative}
-html body .sb-grid::-webkit-scrollbar,html body .dd-rows::-webkit-scrollbar,html body .dc-grid::-webkit-scrollbar{display:none}
-html body .sb-grid>li,html body .dd-rows>li,html body .dc-grid>li{flex:0 0 84%;scroll-snap-align:start;box-shadow:0 18px 36px -26px rgb(12 40 80 / .5)}
-html body .sb-grid>li{flex-basis:76%;min-height:290px;border-radius:22px;padding:24px 22px}
-html body .sb-grid>li h3{font-size:1.375rem;line-height:1.15;letter-spacing:-.02em;margin-top:auto}
-html body .sb-grid>li p{font-size:1rem}
+/* Cards pin under the header and the next one slides over it. No sideways swiping (Sandy, 5 Dec: swipe rows are gadgets nobody uses) */
+html body .sb-grid{display:grid!important;grid-template-columns:minmax(0,1fr);gap:16px}
+html body .sb-grid>li{position:sticky;top:calc(82px + 10px * var(--d,0));min-height:270px;border-radius:22px;padding:24px 22px;box-shadow:0 -14px 34px -22px rgb(12 40 80 / .45)}
+html body .sb-grid>li:nth-child(2){--d:1}html body .sb-grid>li:nth-child(3){--d:2}html body .sb-grid>li:nth-child(4){--d:3}html body .sb-grid>li:nth-child(5){--d:4}html body .sb-grid>li:nth-child(n+6){--d:5}
+html body .sb-grid>li h3{font-size:1.5rem;line-height:1.12;letter-spacing:-.02em;margin-top:auto}
+html body .sb-grid>li p{font-size:1.0625rem}
+html body .dd-rows>li,html body .dc-grid>li{box-shadow:0 18px 36px -26px rgb(12 40 80 / .5)}
 /* Project pages: one tall photo, then a pair */
 html body .cs-table .lt{grid-template-columns:1fr 1fr;gap:10px}
 html body .cs-table .lt-item:nth-child(3n+1){grid-column:1 / -1}
@@ -154,7 +158,10 @@ html body .cs-table .lt-item picture{aspect-ratio:3 / 4;border-radius:14px;overf
 html body .cs-table .lt-item:nth-child(3n+1) picture{aspect-ratio:1}
 html body .cs-table .lt-item img{height:100%;object-fit:cover}
 html body .cs-table .lt-item{transform:none!important}
-html body .rooms-head h2{text-align:left}
+html body .cs-rooms .rooms-head{align-items:flex-start}
+/* A last photo on its own takes the full width, never half a row */
+html body .cs-table .lt-item:last-child:nth-child(3n+2){grid-column:1 / -1}
+html body .cs-table .lt-item:last-child:nth-child(3n+2) picture{aspect-ratio:4 / 3}
 /* Buttons: easier to press, a little depth */
 html body main .btn-primary{min-height:52px;padding-inline:26px;background-image:linear-gradient(180deg,rgb(255 255 255 / .16),transparent 60%);box-shadow:0 14px 28px -14px rgb(26 115 187 / .85),inset 0 1px 0 rgb(255 255 255 / .28)}
 }
@@ -166,3 +173,5 @@ html body #nav-sheet ul.sh-main>li:nth-child(2){--n:1}html body #nav-sheet ul.sh
 html.js body .hero3:not(.h3-fail) .h3-scrim{background:linear-gradient(rgb(var(--ground-rgb) / .96) 0 38%,rgb(var(--ground-rgb) / .55) 56%,transparent 76%)}
 html.js body .hero3:not(.h3-fail) .hero-copy h1{font-size:clamp(2.5rem,11.4vw,3.2rem);line-height:.98;letter-spacing:-.045em}
 }
+
+@media (max-width:767px) and (prefers-reduced-motion:reduce){html body section.sx-scale .sc-row{animation:none}html body section.sx-scale .sc-fig{overflow-x:auto}}
