@@ -194,3 +194,12 @@ html .bm-topics.bm-topics,html .pg-chips.pg-chips{flex-wrap:wrap;overflow:visibl
  :is(.cs-open-pic,.nx-a) img[src*="Sigma-Eyecare_12"]{object-position:8% 50%!important}
  .ft-offices p{text-wrap:balance}
 }
+/* Phones: the clinic's own sign sits whole inside the tall crop */
+@media (max-width:767px){
+ :is(.cs-open-pic,.nx-a) img[src*="freya-medical-surrey-1-"]{object-position:80% 50%!important}
+ :is(.cs-open-pic,.nx-a) img[src*="goshen-port-moody-04053"]{object-position:35.5% 50%!important}
+ :is(.cs-open-pic,.nx-a) img[src*="legend-physiotherapy-02-"]{object-position:67% 50%!important}
+ /* Legend has a second sign on the desk: end the photo above the title so the name never prints over it */
+ .cs-open-pic:has(img[src*="legend-physiotherapy-02-"]),.cs-open-pic picture:has(img[src*="legend-physiotherapy-02-"]){background:rgb(2 10 22)!important}
+ .cs-open-pic img[src*="legend-physiotherapy-02-"]{height:80%!important;object-position:66% 50%!important;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+}
