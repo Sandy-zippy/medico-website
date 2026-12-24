@@ -1,0 +1,694 @@
+[
+ {
+  "id": "261",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-07",
+  "ai": false,
+  "pages": 4,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio",
+   "portfolio-category",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-07-1440.jpg"
+ },
+ {
+  "id": "262",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-02",
+  "ai": true,
+  "pages": 0,
+  "sizes": [
+   1440
+  ],
+  "where": [],
+  "src": "/tmp/sf/orig_262.jpg"
+ },
+ {
+  "id": "263",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-01",
+  "ai": false,
+  "pages": 3,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "pharmacy-clinic",
+   "medical-clinic",
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-01-1440.jpg"
+ },
+ {
+  "id": "264",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-30",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-30-1440.jpg"
+ },
+ {
+  "id": "265",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-06",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-06-1440.jpg"
+ },
+ {
+  "id": "266",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-05",
+  "ai": false,
+  "pages": 2,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "medical-clinic",
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-05-1440.jpg"
+ },
+ {
+  "id": "267",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-17",
+  "ai": false,
+  "pages": 4,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio",
+   "portfolio-category",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-17-1440.jpg"
+ },
+ {
+  "id": "268",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-09",
+  "ai": false,
+  "pages": 4,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio",
+   "portfolio-category",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-09-1440.jpg"
+ },
+ {
+  "id": "269",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-11",
+  "ai": false,
+  "pages": 4,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio",
+   "portfolio-category",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-11-1440.jpg"
+ },
+ {
+  "id": "272",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-16",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-16-1440.jpg"
+ },
+ {
+  "id": "273",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-13",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-13-1440.jpg"
+ },
+ {
+  "id": "274",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-10",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-10-1440.jpg"
+ },
+ {
+  "id": "275",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-23",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-23-1440.jpg"
+ },
+ {
+  "id": "279",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-31",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-31-1440.jpg"
+ },
+ {
+  "id": "280",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-08",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-08-1440.jpg"
+ },
+ {
+  "id": "281",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-12",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-12-1440.jpg"
+ },
+ {
+  "id": "282",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-29",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-29-1440.jpg"
+ },
+ {
+  "id": "283",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-14",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-14-1440.jpg"
+ },
+ {
+  "id": "284",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-32",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-32-1440.jpg"
+ },
+ {
+  "id": "288",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-21",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-21-1440.jpg"
+ },
+ {
+  "id": "290",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-27",
+  "ai": true,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-27-1440.jpg"
+ },
+ {
+  "id": "291",
+  "base": "img/2023/01/Divine-Pharmacy-Medical-Clinic-26",
+  "ai": true,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2023/01/Divine-Pharmacy-Medical-Clinic-26-1440.jpg"
+ },
+ {
+  "id": "416",
+  "base": "img/2026/06/AME02800-HDR",
+  "ai": true,
+  "pages": 0,
+  "sizes": [
+   1440
+  ],
+  "where": [],
+  "src": "/tmp/sf/orig_416.jpg"
+ },
+ {
+  "id": "420",
+  "base": "img/2026/06/AME02864-HDR",
+  "ai": true,
+  "pages": 0,
+  "sizes": [
+   1440
+  ],
+  "where": [],
+  "src": "/tmp/sf/orig_420.jpg"
+ },
+ {
+  "id": "422",
+  "base": "img/2026/06/AME02816-HDR",
+  "ai": true,
+  "pages": 0,
+  "sizes": [
+   1440
+  ],
+  "where": [],
+  "src": "/tmp/sf/orig_422.jpg"
+ },
+ {
+  "id": "427",
+  "base": "img/2026/06/AME02927-HDR",
+  "ai": true,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2026/06/AME02927-HDR-1440.jpg"
+ },
+ {
+  "id": "451",
+  "base": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-02",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-02-1440.jpg"
+ },
+ {
+  "id": "452",
+  "base": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-05",
+  "ai": true,
+  "pages": 0,
+  "sizes": [
+   1440
+  ],
+  "where": [],
+  "src": "/tmp/sf/orig_452.jpg"
+ },
+ {
+  "id": "455",
+  "base": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-08",
+  "ai": true,
+  "pages": 0,
+  "sizes": [
+   1440
+  ],
+  "where": [],
+  "src": "/tmp/sf/orig_455.jpg"
+ },
+ {
+  "id": "456",
+  "base": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-13",
+  "ai": true,
+  "pages": 4,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio",
+   "portfolio-category",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-13-1440.jpg"
+ },
+ {
+  "id": "457",
+  "base": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-15",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-15-1440.jpg"
+ },
+ {
+  "id": "459",
+  "base": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-12",
+  "ai": true,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-12-1440.jpg"
+ },
+ {
+  "id": "460",
+  "base": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-09",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-09-1440.jpg"
+ },
+ {
+  "id": "30",
+  "base": "img/2021/09/Coastal_care_pharmacy_10-1",
+  "ai": true,
+  "pages": 0,
+  "sizes": [
+   1440
+  ],
+  "where": [],
+  "src": "/tmp/sf/orig_30.jpg"
+ },
+ {
+  "id": "148",
+  "base": "img/2021/09/Coastal_care_pharmacy_01-1",
+  "ai": false,
+  "pages": 9,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "pharmacy-clinic",
+   "pharmacy-clean-rooms",
+   "portfolio",
+   "portfolio-category",
+   "portfolio-2",
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Coastal_care_pharmacy_01-1-1440.jpg"
+ },
+ {
+  "id": "176",
+  "base": "img/2021/09/Coastal_care_pharmacy_02-1",
+  "ai": false,
+  "pages": 12,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "services",
+   "pharmacy-clean-rooms",
+   "pharmacy-clean-rooms",
+   "pharmacy-clean-rooms",
+   "pharmacy-clean-rooms",
+   "pharmacy-clean-rooms"
+  ],
+  "src": "img/2021/09/Coastal_care_pharmacy_02-1-1440.jpg"
+ },
+ {
+  "id": "182",
+  "base": "img/2021/09/Coastal_care_pharmacy_11-1",
+  "ai": false,
+  "pages": 4,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "pharmacy-clean-rooms",
+   "portfolio",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Coastal_care_pharmacy_11-1-1440.jpg"
+ },
+ {
+  "id": "600",
+  "base": "img/2022/08/mishe-optometry-04",
+  "ai": false,
+  "pages": 2,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "optometry-clinic",
+   "portfolio-2"
+  ],
+  "src": "img/2022/08/mishe-optometry-04-1440.jpg"
+ },
+ {
+  "id": "938",
+  "base": "img/2021/09/Sigma-Eyecare_01-1-1",
+  "ai": false,
+  "pages": 5,
+  "sizes": [
+   480,
+   1920
+  ],
+  "where": [
+   "index.html",
+   "optometry-clinic",
+   "portfolio",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Sigma-Eyecare_01-1-1-1920.jpg"
+ },
+ {
+  "id": "939",
+  "base": "img/2021/09/Sigma-Eyecare_01-2-1",
+  "ai": false,
+  "pages": 4,
+  "sizes": [
+   800,
+   1920
+  ],
+  "where": [
+   "optometry-clinic",
+   "portfolio",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Sigma-Eyecare_01-2-1-1920.jpg"
+ },
+ {
+  "id": "E22",
+  "base": "img/2021/09/Sigma-Eyecare_01-1",
+  "ai": false,
+  "pages": 5,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "index.html",
+   "optometry-clinic",
+   "portfolio",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Sigma-Eyecare_01-1-1440.jpg"
+ },
+ {
+  "id": "643",
+  "base": "img/2021/09/Origin-27-1",
+  "ai": false,
+  "pages": 3,
+  "sizes": [
+   480,
+   1280
+  ],
+  "where": [
+   "portfolio",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Origin-27-1-1280.jpg"
+ },
+ {
+  "id": "658",
+  "base": "img/2021/09/Origin-50-1",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   800,
+   1920
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Origin-50-1-1920.jpg"
+ },
+ {
+  "id": "659",
+  "base": "img/2021/09/Origin-43-1",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   800,
+   1920
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Origin-43-1-1920.jpg"
+ },
+ {
+  "id": "661",
+  "base": "img/2021/09/Origin-40-1",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   480,
+   1289
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Origin-40-1-1289.jpg"
+ },
+ {
+  "id": "662",
+  "base": "img/2021/09/Origin-45-1",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   800,
+   1920
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Origin-45-1-1920.jpg"
+ },
+ {
+  "id": "665",
+  "base": "img/2021/09/Origin-66-1",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   800,
+   1920
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Origin-66-1-1920.jpg"
+ },
+ {
+  "id": "667",
+  "base": "img/2021/09/Origin-35-1",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   480,
+   1289
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Origin-35-1-1289.jpg"
+ },
+ {
+  "id": "247",
+  "base": "img/2021/09/Delta-Eye-Clinic_12",
+  "ai": false,
+  "pages": 3,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio",
+   "portfolio-category",
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Delta-Eye-Clinic_12-1440.jpg"
+ },
+ {
+  "id": "248",
+  "base": "img/2021/09/Delta-Eye-Clinic_09",
+  "ai": false,
+  "pages": 1,
+  "sizes": [
+   1440
+  ],
+  "where": [
+   "portfolio-2"
+  ],
+  "src": "img/2021/09/Delta-Eye-Clinic_09-1440.jpg"
+ }
+]
