@@ -11,7 +11,7 @@ JOBS = {'452': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-05', '455': 'img/20
         '815': 'img/2026/06/AME02815-HDR', '175': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-03',
         '808': 'img/2026/06/AME02808-HDR', '823': 'img/2026/06/AME02823-HDR', '836': 'img/2026/06/AME02836-HDR',
         'IH06': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-06', 'IH03': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-03',
-        '879': 'img/2026/06/AME02879-HDR', '878': 'img/2026/06/AME02878-HDR', '887': 'img/2026/06/AME02887-HDR', '939': 'img/2026/06/AME02939-HDR', 'IH14': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-14-staged', 'IH11': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-11'}
+        '879': 'img/2026/06/AME02879-HDR', '878': 'img/2026/06/AME02878-HDR', '887': 'img/2026/06/AME02887-HDR', '939': 'img/2026/06/AME02939-HDR', 'IH14': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-14-staged', 'IH11': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-11', 'D22': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-22', 'D24': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-24', 'D25': 'img/2023/01/Divine-Pharmacy-Medical-Clinic-25', 'C09': 'img/2021/09/Coastal_care_pharmacy_09-1', 'IH07': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-07', 'IH10': 'img/2024/08/iHealth-45619-Yale-Rd-Chilliwack-10'}
 import glob, re
 for arg in sys.argv[1:]:
     k, src = arg.split('=', 1); b = JOBS[k]
