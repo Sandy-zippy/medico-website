@@ -6,7 +6,7 @@ ceiling, low-wall return grilles, stainless compounding hoods, a pass-through, a
 flush window and an interlocked door. Several camera set-ups give different rooms.
 
     python3 cleanroom.py <view> <out.png> [samples]
-views: hoods, hazardous, ante, hoodclose
+views: hoods, hazardous, ante, hoodclose, pod
 """
 import sys, math
 import bpy
@@ -196,16 +196,21 @@ def window_in(wall, cx, cz, w, h):
     if wall in ('left', 'right'):
         xw = 0 if wall == 'left' else L
         cut(wall, (xw, cx, cz), (0.3, w, h))
-        box('frame', (xw + (0.01 if wall == 'left' else -0.01), cx, cz), (0.02, w + 0.04, h + 0.04), DSTEEL)
+        for (fy, fz, fw, fh) in ((cx, cz + h / 2 + 0.02, w + 0.08, 0.04), (cx, cz - h / 2 - 0.02, w + 0.08, 0.04),
+                                 (cx - w / 2 - 0.02, cz, 0.04, h), (cx + w / 2 + 0.02, cz, 0.04, h)):
+            box('frame', (xw + (0.01 if wall == 'left' else -0.01), fy, fz), (0.02, fw, fh), DSTEEL)
         box('gl', (xw, cx, cz), (0.01, w, h), GLASS)
         bx = xw - 1.2 if wall == 'left' else xw + 1.2
         box('beyond', (bx, cx, cz), (0.02, w + 1, h + 1), BEYOND)
     else:
         yw = D if wall == 'back' else 0
         cut(wall, (cx, yw, cz), (w, 0.3, h))
-        box('frame', (cx, yw - 0.01, cz), (w + 0.04, 0.02, h + 0.04), DSTEEL)
+        for (fx, fz, fw, fh) in ((cx, cz + h / 2 + 0.02, w + 0.08, 0.04), (cx, cz - h / 2 - 0.02, w + 0.08, 0.04),
+                                 (cx - w / 2 - 0.02, cz, 0.04, h), (cx + w / 2 + 0.02, cz, 0.04, h)):
+            box('frame', (fx, yw - 0.01, fz), (fw, 0.02, fh), DSTEEL)
         box('gl', (cx, yw, cz), (w, 0.01, h), GLASS)
-        box('beyond', (cx, yw + 1.5, cz), (w + 1.5, 0.02, h + 1), BEYOND)
+        if VIEW != 'pod':
+            box('beyond', (cx, yw + 1.5, cz), (w + 1.5, 0.02, h + 1), BEYOND)
 
 
 def door(wall, c, w=1.0):
@@ -321,6 +326,26 @@ elif VIEW == 'hoodclose':    # close on a hood: lit work zone, sash, stainless s
         cyl('cap', (bx, by, 1.215), 0.02, 0.012, mat('cap%d' % i, (0.1, 0.35, 0.65) if i % 2 else (0.85, 0.85, 0.85), 0.4))
     box('bag', (2.3, D - 0.42, 1.19), (0.16, 0.03, 0.14), mat('bag', (0.9, 0.93, 0.95), 0.15, trans=0.6))
     camera((0.9, D - 1.9, 1.38), (2.25, D - 0.5, 1.3), 26)
+
+elif VIEW == 'pod':          # Coastal Care 2026 pod: sterile room, hoods on the side wall, flush window and door to the next room
+    hood(0.42, 1.55, math.pi / 2); hood(0.42, 3.0, math.pi / 2)
+    stool(1.3, 1.6); stool(1.35, 3.05)
+    window_in('back', 2.55, 1.45, 1.9, 1.1)
+    door('back', 4.35)
+    gauge('back', 3.75)
+    passthrough('right', 2.2)
+    cart(L - 0.35, 3.5, math.pi / 2)
+    # the next room of the pod, seen through the window: its own hood, LED panel and back wall
+    R2 = 3.0
+    box('f2', (L / 2, D + R2 / 2, -0.02), (L, R2, 0.04), FLOOR)
+    box('c2', (L / 2, D + R2 / 2, H + 0.02), (L, R2, 0.04), CEIL)
+    box('w2', (L / 2, D + R2 + T / 2, H / 2), (L, T, H), WHITE)
+    box('w2l', (-T / 2, D + R2 / 2, H / 2), (T, R2, H), WHITE)
+    box('led2', (2.4, D + 1.4, H - 0.006), (0.6, 1.2, 0.012), LED)
+    hood(2.3, D + R2 - 0.42)
+    stool(2.0, D + 1.6)
+    cove(0, D + R2, L, D + R2, (0, -1))
+    camera((L - 0.5, 0.3, 1.55), (1.9, D - 0.2, 1.4), 19)
 
 bpy.context.view_layer.update()
 sc.render.filepath = OUT
