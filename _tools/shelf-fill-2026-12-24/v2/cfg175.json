@@ -1,5 +1,5 @@
 {
- "photo": "hi_175.png (the real photo from commit 28cfed4c)",
+ "photo": "hi_175.png (real photo from 28cfed4c, Durex boxes patched out with the empty shelf beside them)",
  "size": [
   1440,
   960
@@ -36,6 +36,17 @@
    "name": "1",
    "x0": {
     "front_x": 368
+   },
+   "x1": {
+    "front_x": 560
+   },
+   "ymin": 600,
+   "ymax": 800
+  },
+  {
+   "name": "1r",
+   "x0": {
+    "front_x": 563
    },
    "x1": {
     "front_x": 664
