@@ -74,6 +74,8 @@ def box(name, x0, x1, y0, y1, z0, z1, mat):
         v.co.x = x0 + (v.co.x + .5) * (x1 - x0); v.co.y = y0 + (v.co.y + .5) * (y1 - y0); v.co.z = z0 + (v.co.z + .5) * (z1 - z0)
     bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); o.data.materials.append(mat); sc.collection.objects.link(o); return o
 
+def TILTS(wl, k):
+    t = wl['cfg']['shelves'].get('tilt'); return float(t[k]) if t and k < len(t) else 0.0
 def walls_geo():
     for wl in WALLS:
         A = Matrix(to_world(wl).tolist()); D, T, ALLZ, TOPZ, sp = wl['D'], wl['T'], wl['ALLZ'], wl['TOPZ'], wl['sp']
@@ -81,11 +83,16 @@ def walls_geo():
         objs = []
         for B in wl['BAYS']:
             bn = B['name']
-            objs.append(box(bn + 'back', B['x0'] - .02, B['x1'] + .02, D, D + .02, ZLO, ZHI, wood))
-            objs.append(box(bn + 'sideL', B['x0'] - .019, B['x0'], -.001, D, ZLO, ZHI, wood))
-            objs.append(box(bn + 'sideR', B['x1'], B['x1'] + .019, -.001, D, ZLO, ZHI, wood))
+            if not wl['cfg'].get('noback'):
+                objs.append(box(bn + 'back', B['x0'] - .02, B['x1'] + .02, D, D + .02, ZLO, ZHI, wood))
+            if not wl['cfg'].get('nosides'):
+                objs.append(box(bn + 'sideL', B['x0'] - .019, B['x0'], -.001, D, ZLO, ZHI, wood))
+                objs.append(box(bn + 'sideR', B['x1'], B['x1'] + .019, -.001, D, ZLO, ZHI, wood))
             for k, z in enumerate(ALLZ):
-                objs.append(box(bn + 'sh%d' % k, B['x0'], B['x1'], 0, D, z - T / 2, z + T / 2, wood))
+                ob = box(bn + 'sh%d' % k, B['x0'], B['x1'], 0, D, z - T / 2, z + T / 2, wood)
+                tl = math.radians(TILTS(wl, k))
+                if tl: ob.matrix_world = Matrix.Translation((0, 0, z)) @ Matrix.Rotation(tl, 4, 'X') @ Matrix.Translation((0, 0, -z)) @ ob.matrix_world
+                objs.append(ob)
             if wl['top']: objs.append(box(bn + 'top', B['x0'] - .02, B['x1'] + .02, -.03, D + .02, TOPZ, TOPZ + .04, wood))
         for o in objs: o.matrix_world = A @ o.matrix_world
 walls_geo()
@@ -221,11 +228,14 @@ for m in labmats:
 
 # ---- stock the shelves
 prods = []
-def place(sku, X, Y, Z, rot, A):
+def place(sku, X, Y, Z, rot, A, tilt=0.0, zs=None):
     o = bpy.data.objects.new('p', sku['me']); sc.collection.objects.link(o)
     o.location = (X, Y, Z); o.rotation_euler = (0, 0, rot)
     if sku['kind'] == 'bottle': o.rotation_euler = (0, 0, rot + rnd.uniform(-1.2, 1.2) - math.pi / 2)
-    if A is not None: o.matrix_world = A @ (Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4())
+    L = Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4()
+    if tilt:   # tilted shelf: pivot about the shelf's front edge (Y=0, Z=zs)
+        L = Matrix.Translation((0, 0, zs)) @ Matrix.Rotation(tilt, 4, 'X') @ Matrix.Translation((0, 0, -zs)) @ L
+    o.matrix_world = (A @ L) if A is not None else L
     prods.append(o)
 for wi, wl in enumerate(WALLS):
   A = Matrix(to_world(wl).tolist()) if wi else None
@@ -279,7 +289,7 @@ for wi, wl in enumerate(WALLS):
                     Y = yf + rr * (sd + .004) + (s['r'] * sclw if s['kind'] == 'bottle' else 0)
                     for st in range(stack if rr == 0 else 1):
                         place(s, X + rnd.uniform(-.001, .001), Y + rnd.uniform(-.002, .002), ztop + st * (sh + .0005),
-                              rnd.uniform(-.05, .05), A)
+                              rnd.uniform(-.05, .05), A, math.radians(TILTS(wl, k)), ztop)
                 x += sw + g
             if done: break
 print('objects', len(prods))
