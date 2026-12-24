@@ -110,14 +110,14 @@ def main_html():
       + '<i class="zlamp" aria-hidden="true"></i></div> <div class="wrap ph-in" data-astro-cid-cjp6lpap> <nav aria-label="Breadcrumb" class="crumbs t-sm" data-astro-cid-cjp6lpap> <a href="/" data-astro-cid-cjp6lpap>Home</a><span aria-hidden="true" data-astro-cid-cjp6lpap>/</span><span aria-current="page" data-astro-cid-cjp6lpap>Clinic Equipment</span> </nav>'
       '<div class="svh-copy"><p class="eq-soon"><i aria-hidden="true"></i>Coming soon</p><h1 class="ph-h1 svh-h1" data-astro-cid-cjp6lpap>Equipment that fits the room, because we built the room.</h1>'
       '<p class="svh-sub">Soon the team behind your clinic will supply the equipment inside it too.</p>'
-      '<div class="svh-ctas"><a class="btn btn-primary" href="#consult">Send My List</a><a class="svh-more" href="#eq-rooms">See what each room needs <span aria-hidden="true">&darr;</span></a></div></div> </div> </header>')
+      '<div class="svh-ctas"><a class="btn btn-primary" href="#consult">Talk to Us About Equipment</a><a class="svh-more" href="#eq-rooms">See what each room needs <span aria-hidden="true">&darr;</span></a></div></div> </div> </header>')
     sec_rooms = ('<section class="sv mist eq-sec" id="eq-rooms" aria-labelledby="eq-h"><div class="wrap"><div class="sv-head"><h2 id="eq-h">Every piece asks something of the room.</h2>'
       '<p>Pick your clinic. These are rooms we built, marked with what each piece needs from the walls, floor and ceiling.</p></div>'
       f'<div class="eq-tabs" role="tablist" aria-label="Clinic type">{tabs}</div><div class="eq-view">{panels}</div>'
       '<p class="eq-fine">The equipment pictured belongs to the clinics. It is not a list of what we will sell.</p></div></section>')
     sec_now = ('<section class="sv night" data-dark><div class="wrap"><div class="sv-head"><h2>One team for the room and what goes in it.</h2></div>'
       '<div class="eq-two"><div><h3>What We Do Today</h3><ul><li>Place every piece of equipment on your drawings</li><li>Run the power, data and plumbing each one needs</li><li>Build the wall backing and ceiling supports that carry them</li><li>Work from your supplier’s spec sheets</li></ul></div>'
-      '<div class="soon"><h3>What We Are Adding</h3><ul><li>Clinical and office equipment, supplied through The Medico Group</li><li>Delivery planned around the build schedule</li><li>One team to call about the room and the equipment</li></ul><a class="btn btn-primary" href="#consult">Send My List</a></div></div></div></section>')
+      '<div class="soon"><h3>What We Are Adding</h3><ul><li>Clinical and office equipment, supplied through The Medico Group</li><li>Delivery planned around the build schedule</li><li>One team to call about the room and the equipment</li></ul><a class="btn btn-primary" href="#consult">Talk to Us About Equipment</a></div></div></div></section>')
     steps = [('Before the Drawings', 'List what each room needs. Sizes, weights and power loads shape the plan.'),
              ('Before the Walls Close', 'Power, data, water and backing go in where each piece will stand.'),
              ('Before Delivery Day', 'Doors, corridors and elevators are checked against the largest piece.'),

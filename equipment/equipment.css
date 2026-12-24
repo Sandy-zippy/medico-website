@@ -90,3 +90,8 @@ html body .phead.svh-equipment .ph-pic img{object-position:60% 40%}
 }
 @media (prefers-reduced-motion:reduce){.eq-pin i,.eq-faq svg,.eq-tabs button{transition:none}}
 @media (max-width:380px){.eq-tabs button{font-size:.875rem}}
+/* fewer type sizes on this page */
+@media (min-width:960px){
+ html body .phead.svh-equipment .svh-sub,html body .eq-sec .sv-head>p,html body .eq-sec .eq-fine,html body .cf .cf-lead{font-size:1.125rem!important}
+ html body .phead.svh-equipment .crumbs,html body .phead.svh-equipment .crumbs *,html body .ft .ft-base *{font-size:.9375rem!important}
+}
