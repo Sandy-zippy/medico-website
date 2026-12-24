@@ -107,3 +107,62 @@ html.js body .sx-set .sh-tb h3{font-size:1.375rem;margin:12px 0 10px}
 html.js body .sx-set .sh-tb dl div{padding:6px 0}
 html.js body .sx-set .sh-go{margin-top:4px}
 }
+
+/* Phones, round 2 (Sandy, 24 Dec: "make the mobile version premium"). CSS only: menu links stay owned by the page HTML */
+@media (max-width:767px){
+/* Header: lighter glass bar */
+html body .nav .nav-bar{height:58px;padding:0 7px 0 18px}
+html body .nav .nav-bar.glass{background:rgb(255 255 255 / .95);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgb(255 255 255 / .7);box-shadow:0 10px 34px -14px rgb(4 13 28 / .45)}
+html body .nav .nav-logo img{width:172px}
+/* Menu: full screen, dark, big type */
+html body .nav .sheet#nav-sheet:not([hidden]){display:flex;flex-direction:column;height:calc(100dvh - 90px);max-height:none;gap:14px;padding:10px 22px 18px;border-radius:26px;background:radial-gradient(120% 60% at 100% 0,#12427a 0,transparent 62%),#050f1f;box-shadow:0 0 0 100vmax rgb(3 9 20 / .72);scrollbar-width:none}
+html body #nav-sheet.sheet::-webkit-scrollbar{display:none}
+html body #nav-sheet.sheet ul.sh-main{flex:1 0 auto;justify-content:space-between}
+html body #nav-sheet.sheet ul.sh-main>li{border-bottom:1px solid rgb(255 255 255 / .11)}
+html body #nav-sheet.sheet ul.sh-main>li:last-child{border-bottom:0}
+html body #nav-sheet.sheet ul.sh-main a.sh-top{min-height:54px;padding:0;color:#fff;font-size:1.625rem;font-weight:600;letter-spacing:-.03em}
+html body #nav-sheet.sheet ul.sh-main a.sh-top::after{content:"";width:9px;height:9px;margin-left:auto;margin-right:4px;border:solid #7fb3e6;border-width:2px 2px 0 0;transform:rotate(45deg)}
+html body #nav-sheet.sheet ul.sh-main .sh-sub{padding:0 0 14px;gap:7px}
+html body #nav-sheet.sheet ul.sh-main .sh-sub a{color:#dbe9f7;background:rgb(255 255 255 / .08);border-color:rgb(255 255 255 / .16);min-height:38px}
+html body #nav-sheet.sheet .sh-cta{position:sticky;bottom:-18px;grid-template-columns:1fr 1fr;gap:10px;margin:0 -22px -18px;padding:12px 22px 18px;background:linear-gradient(transparent,#050f1f 30%)}
+html body #nav-sheet.sheet .sh-cta a{min-height:52px;font-size:1rem}
+html body #nav-sheet.sheet .sh-cta a:only-child{grid-column:1 / -1}
+html body #nav-sheet.sheet .sh-cta .sheet-phone{color:#fff;border-color:rgb(255 255 255 / .28);background:#0c1d33}
+/* Opening screen on clinic, lab, CSA and telehealth pages: the photo fills the phone, the words sit on it */
+html body .zh.zb-on{display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;padding:0 0 34px}
+html body .zh.zb-on .zb{position:absolute;inset:0 0 auto;height:72svh;margin:0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+html body .zh.zb-on:after{height:78%;background:linear-gradient(transparent 0,rgb(4 13 28 / .62) 38%,#040d1c 66%)}
+html body .zh.zb-on .zh-crumbs{display:none}
+html body .zh.zb-on .zh-kick{margin-bottom:14px;text-shadow:0 1px 12px #040d1c}
+html body .zh.zb-on h1{font-size:clamp(2.35rem,11vw,3rem);line-height:1;margin-bottom:16px;text-shadow:0 2px 30px rgb(4 13 28 / .55)}
+html body .zh.zb-on .zh-lede{font-size:1.0625rem;line-height:1.5;margin-bottom:22px;color:rgb(255 255 255 / .88)}
+html body .zh.zb-on .zb .zt{top:92px;bottom:auto;right:var(--gutter,16px)}
+html body .zh.zb-on .zb .zt span{top:0;bottom:auto;font-size:12px;border-radius:99px;background:rgb(255 255 255 / .92)}
+html body .zh.zb-on .zb .zt span:not(.on){transition:none}
+/* Card stacks become a row you swipe, next card peeking in */
+html body .sb-grid,html body .dd-rows,html body .dc-grid{display:flex!important;gap:12px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter,16px);overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter,16px))!important;padding:4px var(--gutter,16px) 26px!important;position:relative}
+html body .sb-grid::-webkit-scrollbar,html body .dd-rows::-webkit-scrollbar,html body .dc-grid::-webkit-scrollbar{display:none}
+html body .sb-grid>li,html body .dd-rows>li,html body .dc-grid>li{flex:0 0 84%;scroll-snap-align:start;box-shadow:0 18px 36px -26px rgb(12 40 80 / .5)}
+html body .sb-grid>li{flex-basis:76%;min-height:290px;border-radius:22px;padding:24px 22px}
+html body .sb-grid>li h3{font-size:1.375rem;line-height:1.15;letter-spacing:-.02em;margin-top:auto}
+html body .sb-grid>li p{font-size:1rem}
+/* Project pages: one tall photo, then a pair */
+html body .cs-table .lt{grid-template-columns:1fr 1fr;gap:10px}
+html body .cs-table .lt-item:nth-child(3n+1){grid-column:1 / -1}
+html body .cs-table .lt-item a{max-width:none!important;padding:0!important;border:0!important;background:none!important;border-radius:14px;overflow:hidden}
+html body .cs-table .lt-item picture{aspect-ratio:3 / 4;border-radius:14px;overflow:hidden}
+html body .cs-table .lt-item:nth-child(3n+1) picture{aspect-ratio:1}
+html body .cs-table .lt-item img{height:100%;object-fit:cover}
+html body .cs-table .lt-item{transform:none!important}
+html body .rooms-head h2{text-align:left}
+/* Buttons: easier to press, a little depth */
+html body main .btn-primary{min-height:52px;padding-inline:26px;background-image:linear-gradient(180deg,rgb(255 255 255 / .16),transparent 60%);box-shadow:0 14px 28px -14px rgb(26 115 187 / .85),inset 0 1px 0 rgb(255 255 255 / .28)}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+@keyframes shIn{from{opacity:0;transform:translateY(22px)}}
+html body #nav-sheet.sheet ul.sh-main>li{animation:shIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(40ms * var(--n,0))}
+html body #nav-sheet ul.sh-main>li:nth-child(2){--n:1}html body #nav-sheet ul.sh-main>li:nth-child(3){--n:2}html body #nav-sheet ul.sh-main>li:nth-child(4){--n:3}html body #nav-sheet ul.sh-main>li:nth-child(5){--n:4}html body #nav-sheet ul.sh-main>li:nth-child(6){--n:5}html body #nav-sheet ul.sh-main>li:nth-child(n+7){--n:6}
+/* Home: brighter clinic under a taller headline */
+html.js body .hero3:not(.h3-fail) .h3-scrim{background:linear-gradient(rgb(var(--ground-rgb) / .96) 0 38%,rgb(var(--ground-rgb) / .55) 56%,transparent 76%)}
+html.js body .hero3:not(.h3-fail) .hero-copy h1{font-size:clamp(2.5rem,11.4vw,3.2rem);line-height:.98;letter-spacing:-.045em}
+}
