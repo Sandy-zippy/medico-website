@@ -1,0 +1,9 @@
+// node render.js <three dir> <out dir> <scene> [--still t,t] : renders frames (PNG) for one Equipment clip. Needs `npm i three@0.170.0` in <three dir>.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const [, , root, out, name, flag, ts] = process.argv, W = +process.env.W || 960, H = +process.env.H || 720, N = +process.env.N || 16, FR = +process.env.FR || 192, from = +process.env.FROM || 0, to = +process.env.TO || FR;
+const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = u.startsWith('/node_modules') ? path.join(root, u) : path.join(__dirname, u); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end() } r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(b) }) }).listen(0, async () => {
+  fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: W, height: H } }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => /error|warn/.test(m.type()) && console.log(m.text().slice(0, 400)));
+  await p.goto(`http://localhost:${srv.address().port}/page.html?s=${name}&w=${W}&h=${H}`); await p.waitForFunction('window.ready', null, { timeout: 60000 });
+  const T = flag ? ts.split(',').map(Number) : Array.from({ length: to - from }, (_, i) => (from + i) / FR); const t0 = Date.now();
+  for (let i = 0; i < T.length; i++) { const d = await p.evaluate(([t, n]) => { X.frame(t, n); return X.s.R.domElement.toDataURL('image/png') }, [T[i], N]); fs.writeFileSync(path.join(out, flag ? `${name}-${T[i]}.png` : `${name}-${String(from + i).padStart(4, '0')}.png`), Buffer.from(d.split(',')[1], 'base64')) }
+  console.log(name, T.length, 'frames', ((Date.now() - t0) / T.length / 1000).toFixed(2), 's each'); await b.close(); srv.close() });
