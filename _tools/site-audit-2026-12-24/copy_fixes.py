@@ -90,6 +90,15 @@ F=[
 ('*','like Dermatology','like dermatology'),
 ('*','How good design contributes to patient experience?','How good design contributes to patient experience'),
 ('*','What to look for when choosing a Medical clinic builder?','What to look for when choosing a Medical clinic builder'),
+('*','such as medical and dental clinics','such as Medical and Dental clinics'),
+('*','sq ft dental clinic','sq ft Dental clinic'),
+('*','<meta name="zs-gate" content="web">','<meta name="zs-gate" content="landing-page-build">'),
+('*','Dental, Optometry and physiotherapy clinics','Dental, Optometry and Physiotherapy clinics'),
+('*','<b>Dispensary</b><span>and pharmacy</span>','<b>Dispensary</b><span>and Pharmacy</span>'),
+('*','a projecting pharmacy sign','a projecting Pharmacy sign'),
+('*','building a new dental practice','building a new Dental practice'),
+# walk-through photos are cropped tall on phones, so ask for a wider file than the screen
+('*','sizes="(min-width: 768px) 80vw, 100vw"','sizes="(min-width: 768px) 80vw, 140vw"'),
 ]
 E1={"'":r"(?:'|’|‘|&#39;|&#x27;|&rsquo;)"," ":r"(?: |&nbsp;)"}
 def rx(o):
