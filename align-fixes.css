@@ -175,3 +175,22 @@ html.js body .hero3:not(.h3-fail) .hero-copy h1{font-size:clamp(2.5rem,11.4vw,3.
 }
 
 @media (max-width:767px) and (prefers-reduced-motion:reduce){html body section.sx-scale .sc-row{animation:none}html body section.sx-scale .sc-fig{overflow-x:auto}}
+
+/* 24 Dec audit: step bar over the model. The pale 3D room passed behind the labels and hid them. */
+@media (min-width:900px){
+.sv-rail::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-120px;bottom:-34px;pointer-events:none;background:linear-gradient(rgb(var(--ground-rgb)/.94) 74%,rgb(var(--ground-rgb)/0))}
+.sv-rail[data-astro-cid-mjittxup] li:not(.on){color:rgb(var(--fg-rgb)/.78)}
+}
+/* 24 Dec audit: topic and clinic-type buttons wrap on phones, so none are cut off at the edge */
+@media (max-width:767px){
+html .bm-topics.bm-topics,html .pg-chips.pg-chips{flex-wrap:wrap;overflow:visible;row-gap:8px;-webkit-mask:none;mask:none;margin-inline:0;padding-inline:0}
+}
+/* Phones: these opening photos are cropped to a tall strip. Keep the clinic's sign or desk inside it, not half cut off. */
+@media (max-width:767px){
+ :is(.cs-open-pic,.nx-a) img[src*="iCollab-Healthcare-09-1"]{object-position:84% 50%!important}
+ :is(.cs-open-pic,.nx-a) img[src*="Chilliwack-01-staged"]{object-position:79% 50%!important}
+ :is(.cs-open-pic,.nx-a) img[src*="Woodland-veterinary-02"]{object-position:14% 50%!important}
+ :is(.cs-open-pic,.nx-a) img[src*="sports-medicine-clinic_04"]{object-position:74% 50%!important}
+ :is(.cs-open-pic,.nx-a) img[src*="Sigma-Eyecare_12"]{object-position:8% 50%!important}
+ .ft-offices p{text-wrap:balance}
+}
