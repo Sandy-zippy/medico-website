@@ -26,12 +26,36 @@ OTC = {'Ibuprofen': ['200 mg', '400 mg'], 'Acetaminophen': ['325 mg', '500 mg'],
  'Turmeric': ['500 mg'], 'Vitamin B Complex': ['50 mg'], 'Fish Oil': ['1200 mg'], 'Diphenhydramine': ['25 mg']}
 if os.environ.get('PACK_SET') == 'otc':
     DOSE = OTC; DRUGS = list(OTC)
+SUP = {'Nitrile Exam Gloves': (['Small', 'Medium', 'Large'], 'Powder-free', '100 gloves'),
+       'Gauze Sponges': (['2 x 2 in', '4 x 4 in'], '8-ply, non-sterile', '200 sponges'),
+       'Alcohol Prep Pads': (['Medium'], '70% isopropyl alcohol', '200 pads'),
+       'Cotton Tipped Applicators': (['6 in'], 'Wooden handle', '1000 applicators'),
+       'Tongue Depressors': (['Adult'], 'Wooden, non-sterile', '500 depressors'),
+       'Adhesive Bandages': (['1 x 3 in'], 'Fabric', '100 bandages'),
+       'Procedure Face Masks': (['ASTM Level 2'], 'Ear loop', '50 masks'),
+       'Disposable Syringes': (['3 mL', '5 mL'], 'Luer lock', '100 syringes'),
+       'Sterile Dressings': (['4 x 4 in'], 'Non-adherent', '100 dressings'),
+       'Facial Tissue': (['2-ply'], 'Unscented', '100 tissues')}
+# real carton sizes in metres (front width, height, depth) as they sit on a shelf
+SUPDIM = {'Nitrile Exam Gloves': (.24, .065, .125), 'Gauze Sponges': (.11, .105, .21), 'Alcohol Prep Pads': (.21, .065, .11),
+          'Cotton Tipped Applicators': (.165, .09, .125), 'Tongue Depressors': (.16, .09, .10), 'Adhesive Bandages': (.08, .14, .055),
+          'Procedure Face Masks': (.19, .085, .10), 'Disposable Syringes': (.20, .095, .12), 'Sterile Dressings': (.11, .11, .11),
+          'Facial Tissue': (.24, .09, .12)}
+if os.environ.get('PACK_SET') == 'supply':
+    DRUGS = list(SUP); DOSE = {k: v[0] for k, v in SUP.items()}
+    DOSE['Hand Sanitizer'] = ['70% alcohol']; DOSE['Hand Soap'] = ['Unscented']
 CAPS = {'Omega-3', 'Fish Oil', 'Probiotic', 'Turmeric', 'Gabapentin', 'Celecoxib', 'Duloxetine', 'Venlafaxine', 'Omeprazole', 'Tamsulosin'}
 STR = ['5 mg', '10 mg', '20 mg', '25 mg', '40 mg', '50 mg', '100 mg', '250 mg', '500 mg', '850 mg', '1000 IU', '2.5 mg']
 FORM = ['Tablets', 'Film-coated tablets', 'Capsules', 'Extended-release tablets', 'Tablets USP']
 SMALL = ['Each tablet contains the active ingredient as listed.', 'Store at 15-30 C. Protect from light and moisture.',
          'Keep out of reach and sight of children.', 'Pharmacist: dispense with the patient information leaflet.',
          'Read the leaflet before use. Prescription drug.', 'Do not use if the seal is broken.']
+if os.environ.get('PACK_SET') == 'otc':
+    SMALL = ['Use only as directed. Read the label before use.', 'Store at 15-30 C in a dry place.', 'Keep out of reach of children.',
+             'Do not use if the seal under the cap is broken.', 'Ask a pharmacist if you have questions.', 'Natural health product.']
+if os.environ.get('PACK_SET') == 'supply':
+    SMALL = ['Single use only. Do not reuse.', 'Store in a cool, dry place.', 'Do not use if the package is damaged.',
+             'For professional use.', 'Keep away from direct sunlight.', 'Latex free.']
 ACC = [(0, 94, 160), (0, 128, 96), (182, 32, 52), (226, 118, 20), (96, 48, 140), (0, 140, 170), (40, 60, 90),
        (200, 160, 0), (0, 104, 70), (150, 20, 90), (30, 110, 190), (210, 70, 40)]
 INK = (34, 36, 44)
@@ -40,8 +64,9 @@ def tint(c, k): return tuple(int(255 - (255 - v) * k) for v in c)
 
 def lines(d, x, y, w, sz, n, rnd, ink=INK):
     f = F('r', sz)
+    pick = rnd.sample(SMALL, len(SMALL))                      # no line printed twice on one face
     for i in range(n):
-        t = rnd.choice(SMALL); tw = d.textlength(t, font=f)
+        t = pick[i % len(pick)]; tw = d.textlength(t, font=f)
         while tw > w and ' ' in t: t = t.rsplit(' ', 1)[0]; tw = d.textlength(t, font=f)
         d.text((x, y), t, fill=ink, font=f); y += sz * 1.35
     return y
@@ -50,11 +75,11 @@ def fit(d, txt, font_kind, maxw, size):
     while size > 6 and d.textlength(txt, font=F(font_kind, size)) > maxw: size *= 0.92
     return F(font_kind, size), size
 
-def box_faces(rnd, w, h, dpt, out, pxmm=8):
+def box_faces(rnd, w, h, dpt, out, pxmm=8, drug=None):
     """front, side, top images for a carton w x h (front) x dpt (m)."""
     W, Hh, Dd = int(w * 1000 * pxmm), int(h * 1000 * pxmm), int(dpt * 1000 * pxmm)
     a = rnd.choice(ACC); b = rnd.choice(ACC)
-    drug = rnd.choice(DRUGS); st = rnd.choice(DOSE[drug]); form = 'Capsules' if drug in CAPS else rnd.choice(['Tablets', 'Film-coated tablets', 'Tablets USP']); cnt = rnd.choice([28, 30, 90, 100, 500, 30, 100])
+    drug = drug or rnd.choice(DRUGS); st = rnd.choice(DOSE[drug]); form = 'Capsules' if drug in CAPS else rnd.choice(['Tablets', 'Film-coated tablets', 'Tablets USP']); cnt = rnd.choice([28, 30, 90, 100, 500, 30, 100])
     q = rnd.random()
     base = (250, 250, 248) if q < .62 else tint(a, .14) if q < .8 else tint(a, .85)
     style = rnd.randint(0, 3)
@@ -80,8 +105,9 @@ def box_faces(rnd, w, h, dpt, out, pxmm=8):
         bw = d.textlength(st, font=fs) + s2 * .6
         d.rounded_rectangle([x0, y, x0 + bw, y + s2 * 1.35], int(s2 * .25), fill=b)
         d.text((x0 + s2 * .3, y + s2 * .12), st, fill=(255, 255, 255), font=fs); y += s2 * 1.8
-        f3, s3 = fit(d, form, 'sb', tw, s * .55); d.text((x0, y), form, fill=INK, font=f3); y += s3 * 1.6
-        ct = '%d %s' % (cnt, 'capsules' if form == 'Capsules' else 'tablets')
+        fm = SUP[drug][1] if drug in SUP else form
+        f3, s3 = fit(d, fm, 'sb', tw, s * .55); d.text((x0, y), fm, fill=INK, font=f3); y += s3 * 1.6
+        ct = SUP[drug][2] if drug in SUP else '%d %s' % (cnt, 'capsules' if form == 'Capsules' else 'tablets')
         f4, s4 = fit(d, ct, 'sb', tw, s * .5); d.text((x0, y), ct, fill=(90, 92, 100), font=f4); y += s4 * 2
         lim = Hf * (.74 if style == 2 else .84 if style == 3 else .95)
         y = lines(d, x0, y, tw, max(7, Hf * .022), int(max(0, (lim - y) / (max(7, Hf * .022) * 1.35))), rnd)
@@ -98,7 +124,7 @@ def box_faces(rnd, w, h, dpt, out, pxmm=8):
 
 def bottle_label(rnd, circ, h, out, pxmm=8):
     W, Hh = int(circ * 1000 * pxmm), int(h * 1000 * pxmm)
-    a = rnd.choice(ACC); drug = rnd.choice(DRUGS); st = rnd.choice(DOSE[drug])
+    a = rnd.choice(ACC); drug = rnd.choice(['Hand Sanitizer', 'Hand Soap'] if os.environ.get('PACK_SET') == 'supply' else DRUGS); st = rnd.choice(DOSE[drug])
     im = Image.new('RGB', (W, Hh), (252, 252, 250)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, int(Hh * .18)], fill=a); d.rectangle([0, int(Hh * .9), W, Hh], fill=a)
     x0 = int(W * .3); tw = int(W * .38)

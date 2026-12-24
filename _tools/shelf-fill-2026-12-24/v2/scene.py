@@ -32,7 +32,7 @@ R = Matrix([[xc[i], -yc[i], -zc[i]] for i in range(3)])
 cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam
 cam.matrix_world = Matrix.Translation(Vector(pos)) @ R.to_4x4()
 cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width = 36; cd.lens = C['f'] * 36 / IW0
-cd.shift_x = (IW0 / 2 - C['px']) / max(IW0, IH0); cd.shift_y = -(IH0 / 2 - C['py']) / max(IW0, IH0)
+cd.shift_x = (IW0 / 2 - C["px"]) / IW0; cd.shift_y = -(IH0 / 2 - C["py"]) / IW0   # HORIZONTAL fit: shift is in image-width units
 cd.clip_start = 0.1; cd.clip_end = 100
 bpy.context.view_layer.update()
 from bpy_extras.object_utils import world_to_camera_view
@@ -119,8 +119,11 @@ PS = max(wl['prod_scale'] for wl in WALLS)
 def box_sku(i):
     w = rnd.choice([.045, .05, .055, .06, .065, .07, .08, .09, .1, .11]); h = rnd.uniform(.065, .17); d = rnd.choice([.02, .025, .03, .04, .05])
     if rnd.random() < .3: w, h = max(w, .07), min(h, .08)      # low wide cartons
+    nm = None
+    if os.environ.get('PACK_SET') == 'supply':                 # clinical supplies: real carton sizes, every item in the mix
+        nm = list(packs.SUPDIM)[i % len(packs.SUPDIM)]; w, h, d = (v * rnd.uniform(.97, 1.03) for v in packs.SUPDIM[nm])
     w, h, d = w * PS, h * PS, d * PS
-    p = f'{TEX}/b{i}'; packs.box_faces(rnd, w, h, d, p)
+    p = f'{TEX}/b{i}'; packs.box_faces(rnd, w, h, d, p, drug=nm)
     me = bpy.data.meshes.new('sku%d' % i); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts: v.co.x *= w; v.co.y = (v.co.y + .5) * d; v.co.z = (v.co.z + .5) * h
     bm.normal_update(); uv_box(bm, w, d, h)
@@ -165,7 +168,45 @@ def bottle_sku(i):
     me.materials.append(flat_mat(f'cp{i}', rnd.choice([(0.85, 0.85, 0.83), (0.85, 0.85, 0.83), (0.02, 0.02, 0.02), lin(rnd.choice(packs.ACC))]), rough=.45))
     for poly in me.polygons: poly.use_smooth = True
     return dict(kind='bottle', me=me, w=2 * r, d=2 * r, h=hb + caph, r=r)
-SKUS = [box_sku(i) if rnd.random() < .6 else bottle_sku(i) for i in range(140)]
+from PIL import Image as PImage, ImageDraw as PDraw
+def office_sku(i):
+    """binder, magazine file or storage box: spine faces the room, no words"""
+    t = rnd.random()
+    if t < .62:   # ring binder
+        w, h, d = rnd.choice([.04, .05, .06, .075]), rnd.uniform(.29, .315), rnd.uniform(.255, .28)
+        col = rnd.choice([(28, 52, 98), (24, 24, 26), (120, 20, 30), (30, 90, 60), (235, 235, 232), (60, 110, 170), (90, 90, 96), (24, 24, 26), (28, 52, 98)])
+    elif t < .86:  # magazine file
+        w, h, d = rnd.uniform(.075, .1), rnd.uniform(.25, .3), rnd.uniform(.23, .25)
+        col = rnd.choice([(240, 240, 238), (200, 200, 198), (40, 40, 44)])
+    else:          # lidded storage box
+        w, h, d = rnd.uniform(.26, .33), rnd.uniform(.12, .2), rnd.uniform(.25, .27)
+        col = rnd.choice([(238, 236, 230), (214, 200, 176), (230, 230, 228)])
+    PX = 1600
+    def img(Wm, Hm, kind):
+        W_, H_ = max(8, int(Wm * PX)), max(8, int(Hm * PX)); im = PImage.new('RGB', (W_, H_), col); dr = PDraw.Draw(im)
+        if kind == 'front' and t < .62:
+            dr.rectangle([int(W_ * .16), int(H_ * .1), int(W_ * .84), int(H_ * .36)], fill=(250, 250, 248), outline=tuple(max(0, c - 30) for c in col))
+            r = int(W_ * .2); cx, cy = W_ // 2, int(H_ * .83); dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(max(0, c - 45) for c in col))
+        elif kind == 'front' and t >= .86:
+            dr.rectangle([0, 0, W_, int(H_ * .2)], fill=tuple(max(0, c - 18) for c in col))
+            dr.rectangle([int(W_ * .38), int(H_ * .42), int(W_ * .62), int(H_ * .62)], fill=(252, 252, 250), outline=(150, 150, 150))
+        elif kind == 'front':
+            dr.rectangle([int(W_ * .2), int(H_ * .08), int(W_ * .8), int(H_ * .2)], fill=(250, 250, 248))
+        return im
+    p = f'{TEX}/o{i}'
+    img(w, h, 'front').save(p + '_f.png'); img(d, h, 'side').save(p + '_s.png'); img(w, d, 'top').save(p + '_t.png')
+    me = bpy.data.meshes.new('osku%d' % i); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co.x *= w; v.co.y = (v.co.y + .5) * d; v.co.z = (v.co.z + .5) * h
+    bm.normal_update(); uv_box(bm, w, d, h)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=.002, segments=2, affect='EDGES')
+    bm.to_mesh(me); bm.free()
+    for n in 'fst': me.materials.append(tex_mat(f'o{i}{n}', f'{p}_{n}.png', rough=.35 if t < .62 else .6))
+    for poly in me.polygons: poly.use_smooth = False
+    return dict(kind='box', me=me, w=w, d=d, h=h, office=True)
+if CFG.get('kind') == 'office':
+    SKUS = [office_sku(i) for i in range(CFG.get('n_sku', 40))]
+else:
+    SKUS = [box_sku(i) if rnd.random() < CFG.get('box_frac', .6) else bottle_sku(i) for i in range(CFG.get('n_sku', 140))]
 labmats = []
 for i in range(14):
     packs.shelf_label(rnd, f'{TEX}/sl{i}.png'); labmats.append(tex_mat(f'sl{i}', f'{TEX}/sl{i}.png', rough=.55))
@@ -206,7 +247,12 @@ for wi, wl in enumerate(WALLS):
         while True:
             s = rnd.choice(fits)
             if id(s) in used and len(used) < len(fits) - 2: continue
-            used.add(id(s)); n = rnd.choice([1, 1, 2, 2, 2, 3, 3, 4, 5])
+            rem = B['x1'] - .004 - x
+            if s['w'] * sclw + .006 > rem:                                   # fill the end of the shelf with something narrower
+                sm = [q for q in fits if q['w'] * sclw + .006 <= rem]
+                if not sm: break
+                s = rnd.choice(sm)
+            used.add(id(s)); n = rnd.choice([3, 4, 5, 6, 8] if s.get('office') else [1, 1, 2, 2, 2, 3, 3, 4, 5])
             sw, sd, sh = s['w'] * sclw, s['d'] * sclw, s['h'] * sclw
             if rnd.random() < .04: x += rnd.uniform(.03, .1) * sclw; continue        # gap where stock has run down
             if wl['cfg'].get('labels', True):
@@ -214,7 +260,7 @@ for wi, wl in enumerate(WALLS):
                 lo.location = (min(x + .027 * sclw, B['x1'] - .03 * sclw), -.0008, z)
                 if A is not None: lo.matrix_world = A @ Matrix.Translation(lo.location)
                 prods.append(lo)
-            stack = 1 if s['kind'] == 'bottle' else (rnd.choice([1, 1, 1, 2]) if s['h'] < .09 else 1)
+            stack = 1 if (s['kind'] == 'bottle' or s.get('office')) else (rnd.choice([1, 1, 1, 2]) if s['h'] < .09 else 1)
             stack = max(1, min(stack, int(clear / sh)))
             rows = (rnd.choice([2, 2, 3]) if below else rnd.choice([1, 2]))
             q = rnd.random(); gy = (rnd.uniform(.008, .02) if q < .6 else rnd.uniform(.03, .07) if q < .85 else rnd.uniform(.08, .14)) * sclw
@@ -223,8 +269,8 @@ for wi, wl in enumerate(WALLS):
             if room < .008: rows = max(1, int((D - .018) / (sd + .004)))
             done = False
             for j in range(n):
-                g = rnd.uniform(.0015, .005) if s['kind'] == 'box' else rnd.uniform(.003, .008)
-                if x + sw + g > B['x1'] - .004: done = True; break
+                g = (rnd.uniform(.0005, .002) if s.get('office') else rnd.uniform(.0015, .005)) if s['kind'] == 'box' else rnd.uniform(.003, .008)
+                if x + sw + g > B['x1'] - .004: break
                 X = x + sw / 2
                 yf = gy + rnd.uniform(-.004, .004)
                 for rr in range(rows):

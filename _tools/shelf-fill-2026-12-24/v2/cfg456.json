@@ -1,0 +1,78 @@
+{
+ "photo": "hi_456.png (the real photo from commit 28cfed4c, at 2560 wide)",
+ "size": [
+  1440,
+  2160
+ ],
+ "cam": {
+  "f": 1060,
+  "px": 730,
+  "py": 1028,
+  "v1x": -10000000
+ },
+ "S": 0.3,
+ "ref": [
+  727,
+  782
+ ],
+ "refspacing": 205,
+ "D": 0.3,
+ "T": 0.004,
+ "shelves": {
+  "x": 727,
+  "y": [
+   782
+  ],
+  "above": 0,
+  "below": 0
+ },
+ "top_y": 577,
+ "bays": [
+  {
+   "name": "C",
+   "x0": {
+    "front_x": 453
+   },
+   "x1": {
+    "front_x": 1001
+   }
+  }
+ ],
+ "labels": false,
+ "border": [
+  440,
+  560,
+  1020,
+  800
+ ],
+ "clear_extra": 0.03,
+ "prod_scale": 0.83,
+ "box_frac": 1.0,
+ "n_sku": 30,
+ "wood_col": [
+  0.62,
+  0.48,
+  0.32
+ ],
+ "world": 1.0,
+ "lights": {
+  "ceiling": [
+   [
+    0.3,
+    -1.5,
+    0.6
+   ],
+   [
+    0.3,
+    0.1,
+    -0.3
+   ],
+   [
+    2.5,
+    1.5
+   ],
+   10
+  ]
+ },
+ "occ": []
+}

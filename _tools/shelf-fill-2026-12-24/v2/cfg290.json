@@ -1,0 +1,81 @@
+{
+ "photo": "hi_290.png (the real photo from commit 28cfed4c, at 2560 wide)",
+ "size": [
+  1440,
+  2160
+ ],
+ "cam": {
+  "f": 1100,
+  "px": 756,
+  "py": 1083,
+  "v1x": -10000000
+ },
+ "S": 0.3,
+ "ref": [
+  400,
+  450
+ ],
+ "refspacing": 249,
+ "D": 0.365,
+ "T": 0.022,
+ "shelves": {
+  "x": 400,
+  "y": [
+   166,
+   450,
+   752
+  ],
+  "above": 0,
+  "below": 0
+ },
+ "top_y": 78,
+ "bays": [
+  {
+   "name": "A",
+   "x0": {
+    "front_x": -300
+   },
+   "x1": {
+    "front_x": 845
+   }
+  }
+ ],
+ "labels": false,
+ "kind": "office",
+ "n_sku": 40,
+ "border": [
+  0,
+  40,
+  870,
+  800
+ ],
+ "clear_extra": 0.01,
+ "prod_scale": 1.0,
+ "wood_col": [
+  0.8,
+  0.8,
+  0.79
+ ],
+ "alb": 0.8,
+ "world": 1.0,
+ "lights": {
+  "ceiling": [
+   [
+    0.3,
+    -1.2,
+    0.9
+   ],
+   [
+    0.3,
+    0.1,
+    -0.3
+   ],
+   [
+    2.5,
+    1.5
+   ],
+   10
+  ]
+ },
+ "occ": []
+}
