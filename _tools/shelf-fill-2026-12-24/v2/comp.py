@@ -35,7 +35,7 @@ sg = 28 * SC * 2
 num = cv2.GaussianBlur(g * wood, (0, 0), sg); den = cv2.GaussianBlur(wood.astype(np.float32), (0, 0), sg)
 g = (num / np.maximum(den, 1e-3))[..., None] * GAIN
 # shadows/occlusion the packs throw on the wood
-S = np.where(bs[..., 3:] > .5, np.clip(lum(sh[..., :3]) / np.maximum(lum(bs[..., :3]), 1e-4), 0, 1.0)[..., None], 1.0)
+S = np.where((bs[..., 3:] > .5) & (lum(bs[..., :3])[..., None] > .004), np.clip(lum(sh[..., :3]) / np.maximum(lum(bs[..., :3]), 1e-4), 0, 1.0)[..., None], 1.0)
 S = cv2.GaussianBlur(S, (0, 0), .6 * SC * 2)[..., None] if S.ndim == 2 else cv2.GaussianBlur(S[..., 0], (0, 0), .6 * SC * 2)[..., None]
 base = P * S
 a = pr[..., 3:]; rgb = pr[..., :3] * g * np.array([1.0, 0.975, 0.93], np.float32)
