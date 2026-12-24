@@ -33,8 +33,9 @@ if '/phone.css' not in h:
     h = h[:m.end()] + '<link rel="stylesheet" href="/phone.css?v=1">' + h[m.end():]
 # photo sizes for the panning phone stage (150svh wide)
 i, j = h.index('<section class="rooms'), h.index('<section class="build')
-h = h[:i] + h[i:j].replace('(max-width: 767px) 120vh, 100vw', '(max-width: 767px) 75vh, 100vw') + h[j:]
+h = h[:i] + h[i:j].replace('(max-width: 767px) 120vh, 100vw', '(max-width: 767px) 55vh, 100vw') + h[j:]
 i, j = h.index('<section class="walk'), h.index('<section class="wall')
-h = h[:i] + h[i:j].replace('sizes="100vw"', 'sizes="(max-width: 767px) 75vh, 100vw"') + h[j:]
-i, j = h.index('<section class="tix'), h.index('<section class="rooms')
+h = h[:i] + h[i:j].replace('sizes="100vw"', 'sizes="(max-width: 767px) 55vh, 100vw"') + h[j:]
+# 55vh, not the painted 75vh: a 3x phone then loads the 1440 file, so the photo decodes in time for the name to rise
+h = h.replace('(max-width: 767px) 75vh', '(max-width: 767px) 55vh')
 open(H, 'w').write(h)
