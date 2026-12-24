@@ -246,3 +246,14 @@ html body .sv-hero .sv-cue{display:none!important}
 html.js body .sv.sv:not(.sv-static) .sv-hero{top:100px!important;bottom:auto!important}
 html body .sv-hero .sv-crumbs{margin-bottom:16px!important}
 }
+
+/* Home, clinics we've built: the next clinic's type and city used to show under the
+   previous clinic's name while the photo wiped up. It now arrives with its own name. */
+@media (prefers-reduced-motion:no-preference){
+  html.ph.js body section.rooms.tone-light .rm-slide .rm-cap .rm-meta{opacity:0;transition:none}
+  html.ph.js body section.rooms.tone-light .rm-slide.up .rm-cap .rm-meta{opacity:.88;transition:opacity .45s ease .12s}
+}
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  html.js body section.rooms.tone-light .rm-slide .rm-cap .rm-meta{opacity:0;transition:none}
+  html.js body section.rooms.tone-light .rm-slide.up .rm-cap .rm-meta{opacity:.88;transition:opacity .45s ease .12s}
+}
