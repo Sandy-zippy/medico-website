@@ -1,4 +1,4 @@
-"""Put the 4 shelf-filled photos back in the galleries the 24 Dec audit took them out of.
+"""Put the shelf-filled photos back in the galleries the 24 Dec audit took them out of.
 Each item comes back from the page as it was before commit 09bdf7f3, at its old place
 (before the next item of the same kind that is still there). Idempotent."""
 import os, re, subprocess, sys
@@ -6,7 +6,8 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 IH = 'iHealth-45619-Yale-Rd-Chilliwack-'
 BACK = {'portfolio-2/ihealth-pharmacy-clinic-construction-chilliwack/index.html': [IH + '05', IH + '08'],
-        'portfolio-2/humble-compounding-pharmacy-langley-bc/index.html': ['AME02800-HDR', 'AME02816-HDR']}
+        'portfolio-2/humble-compounding-pharmacy-langley-bc/index.html': ['AME02800-HDR', 'AME02816-HDR'],
+        'portfolio-2/divine-pharmacy-and-medical-clinic-burnaby/index.html': ['Divine-Pharmacy-Medical-Clinic-02']}
 ITEM = [('<li class="room"', '</li>'), ('<figure class="lt-item"', '</figure>'), ('<li class="sh-it"', '</li>')]
 BASE = re.compile(r'/img/[^"\s,]+?/([^/"\s,]+?)-(?:480|960|1440|2048|2560)\.(?:avif|jpg|webp)')
 NUM = re.compile(r'aria-label="Open photo (\d+) of \d+"')
