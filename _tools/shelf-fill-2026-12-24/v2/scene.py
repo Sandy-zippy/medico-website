@@ -261,6 +261,8 @@ for wi, wl in enumerate(WALLS):
                 if A is not None: lo.matrix_world = A @ Matrix.Translation(lo.location)
                 prods.append(lo)
             stack = 1 if (s['kind'] == 'bottle' or s.get('office')) else (rnd.choice([1, 1, 1, 2]) if s['h'] < .09 else 1)
+            if os.environ.get('PACK_SET') == 'supply':                 # supply cartons are kept stacked in the cubby
+                stack = rnd.choice([2, 3, 3, 4]) if s['h'] < .085 else rnd.choice([1, 2, 2])
             stack = max(1, min(stack, int(clear / sh)))
             rows = (rnd.choice([2, 2, 3]) if below else rnd.choice([1, 2]))
             q = rnd.random(); gy = (rnd.uniform(.008, .02) if q < .6 else rnd.uniform(.03, .07) if q < .85 else rnd.uniform(.08, .14)) * sclw
