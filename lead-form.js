@@ -46,3 +46,37 @@
     }
   };
 })();
+/* Phones that cannot read the AVIF format (iOS 15 and older) get the JPG of the same photo instead of a broken picture. */
+addEventListener('error', e => {
+  const i = e.target;
+  if (!i || i.tagName !== 'IMG' || !/-\d+\.avif(\?|$)/.test(i.src) || i.dataset.jpg === i.src) return;
+  i.dataset.jpg = i.src;
+  const base = i.src.replace(/-\d+\.avif.*$/, '');
+  const same = [...document.images].find(x => x !== i && (x.getAttribute('src') || '').endsWith('.jpg') && x.src.replace(/-\d+\.jpg$/, '') === base);
+  i.src = same ? same.src : base + '-1440.jpg';
+}, true);
+/* Forms: check the phone number on its own step, and take people to the first thing that is missing. */
+(() => {
+  const okPhone = v => /^[2-9]\d{2}[2-9]\d{6}$/.test(v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''));
+  const seen = x => x && x.offsetParent;
+  addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-cf-next],form [type="submit"]'); if (!b) return;
+    const f = b.closest('form'); if (!f || !f.elements.phone) return;
+    const p = f.elements.phone, note = f.querySelector('[role="status"],[aria-live]');
+    if (b.matches('[data-cf-next]') && seen(p) && p.value.trim() && !okPhone(p.value) && f.elements.name.value.trim() && f.elements.email.value.trim()) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      p.setAttribute('aria-invalid', 'true'); p.focus(); if (note) note.textContent = 'Add a 10-digit phone number.';
+      return;
+    }
+    if (b.type === 'submit') setTimeout(() => {
+      if (f.dataset.sending) return;
+      const pick = f.elements.sector && f.elements.sector.tagName === 'SELECT' ? document : f;
+      const radios = [...pick.querySelectorAll('input[type="radio"][name$="sector"]')];
+      const miss = radios.length && !radios.some(r => r.checked) ? (radios[0].labels[0] || radios[0])
+        : ['name', 'phone', 'email'].map(n => f.elements[n]).find(x => seen(x) && (!x.value.trim() || !x.checkValidity() || (x === p && !okPhone(x.value))));
+      if (!seen(miss)) return;
+      miss.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (miss.matches('input')) miss.focus({ preventScroll: true });
+    }, 60);
+  }, true);
+})();

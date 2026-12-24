@@ -88,13 +88,11 @@ html body section.sx-scale .sq .sq-n{display:block}
 html body .sv .sv-crumbs,html body .sv[data-mod=lab] .sv-kick{display:none}
 }
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){
-/* Projects: photos open sooner, no blank rows while scrolling */
-html.js body .pg[data-anim] .pg-it .pg-ph{clip-path:inset(10% 4% 10% 4% round var(--r-md));transition-duration:.7s;transition-delay:0s}
-html.js body .pg[data-anim] .pg-it.in .pg-ph{clip-path:inset(0 0 0 0 round var(--r-md))}
-html.js body .pg[data-anim] .pg-it .pg-ph picture{transform:scale(1.12);transition-duration:.9s;transition-delay:0s}
-html.js body .pg[data-anim] .pg-it.in .pg-ph picture{transform:none}
-html.js body .pg[data-anim] .pg-it .pg-name>span{transition-duration:.6s;transition-delay:.05s}
-html.js body .pg[data-anim] .pg-it :is(.pg-no,.pg-type,.pg-city,.pg-size){transition-duration:.5s;transition-delay:.1s}
+/* Projects: photos and names are there before you reach them. Only a small settle-in moves. (!important: the page's own rules carry three scope ids) */
+html.js body .pg .pg-it .pg-ph{clip-path:none!important}
+html.js body .pg .pg-it .pg-ph picture{transform:scale(1.07)!important;transition:transform .9s cubic-bezier(.16,1,.3,1)!important}
+html.js body .pg .pg-it.in .pg-ph picture,html.js body .pg:not([data-anim]) .pg-it .pg-ph picture{transform:none!important}
+html.js body .pg .pg-it .pg-name>span,html.js body .pg .pg-it :is(.pg-no,.pg-type,.pg-city,.pg-size){transform:none!important;opacity:1!important}
 /* 3D service pages: the step rail, as slim bars under the header */
 html.js body .sv.sv.sv:not(.sv-static) .sv-rail{display:flex!important;position:absolute;z-index:4;top:86px;left:var(--gutter);right:var(--gutter);gap:5px;list-style:none;margin:0;padding:0}
 html.js body .sv.sv.sv:not(.sv-static) .sv-rail li{flex:1;font-size:0;line-height:0}
@@ -203,3 +201,31 @@ html .bm-topics.bm-topics,html .pg-chips.pg-chips{flex-wrap:wrap;overflow:visibl
  .cs-open-pic:has(img[src*="legend-physiotherapy-02-"]),.cs-open-pic picture:has(img[src*="legend-physiotherapy-02-"]){background:rgb(2 10 22)!important}
  .cs-open-pic img[src*="legend-physiotherapy-02-"]{height:80%!important;object-position:66% 50%!important;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 }
+/* Phone menu: every item, About included, shows without scrolling on a normal iPhone screen */
+@media (max-width:899px){
+html body #nav-sheet.sheet ul.sh-main a.sh-top{min-height:clamp(40px,6.1dvh,54px);font-size:clamp(1.3rem,2.9dvh,1.625rem)}
+html body #nav-sheet.sheet ul.sh-main .sh-sub{padding:0 0 clamp(7px,1.3dvh,14px);gap:6px}
+html body #nav-sheet.sheet ul.sh-main .sh-sub a{min-height:34px;padding:0 10px;font-size:.8125rem;letter-spacing:-.01em}
+}
+/* Phones: footer offices are simply there, no blank gap while they wipe in */
+@media (max-width:767px){html.js body footer.ft .ft-offices.ft-offices.ft-offices li{clip-path:none!important;transition:none!important}}
+@media (max-width:899px) and (max-height:779px){
+html body #nav-sheet.sheet ul.sh-main{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-content:space-between}
+html body #nav-sheet.sheet ul.sh-main>li{grid-column:1 / -1}
+html body #nav-sheet.sheet ul.sh-main>li:is(:nth-child(1),:nth-child(2),:nth-child(4),:nth-child(5)){grid-column:auto}
+html body #nav-sheet.sheet .sh-cta a{min-height:48px}
+}
+/* Photo viewer: buttons you can see on any photo. Phones: arrows sit under the photo, close sits above it. */
+html body .lb.lb :is(.lb-x,.lb-nav){z-index:2;display:grid;place-items:center;background:#0d1b2e;color:#fff;border:1px solid rgb(255 255 255/.4);padding:0 0 3px}
+html body .lb.lb :is(.lb-x,.lb-nav):hover{background:#1f6fbf}
+@media (max-width:767px){
+html body .lb.lb :is(.lb-prev,.lb-next){top:auto;bottom:max(20px,env(safe-area-inset-bottom))}
+html body .lb.lb .lb-prev{left:calc(50% - 92px)}
+html body .lb.lb .lb-next{right:calc(50% - 92px)}
+html body .lb.lb .lb-x{top:14px;right:14px}
+html body .lb.lb figure{position:static}
+html body .lb.lb img{max-height:calc(100dvh - 176px)}
+html body .lb.lb figcaption{position:fixed;left:0;right:0;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 14px);text-align:center;pointer-events:none}
+}
+/* Forms: say what is missing in a colour people notice */
+html body form:has([aria-invalid=true]) :is(.cf-note,.note):not(:empty){color:#b3261e;font-weight:600}

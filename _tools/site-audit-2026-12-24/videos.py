@@ -19,3 +19,21 @@ for f in glob.glob('**/index.html',recursive=True):
         return x[:i]+sm+''.join(mp4+webm)+x[i:]
     s=re.sub(r'<video data-anim.*?</video>',v,s,flags=re.S)
     if s!=o: open(f,'w').write(s); print(f)
+# Every clip on the site: MP4 before WebM (iPhones decode it in hardware), and the still picture sits behind it so it is never a grey box.
+for f in glob.glob('**/index.html',recursive=True):
+    if f[0]=='_' or f.startswith('marketing'): continue
+    s=o=open(f,encoding='utf-8',newline='').read()
+    def v(m):
+        x=m[0]; src=re.findall(r'<source [^>]*>',x)
+        if src and any('mp4' in a for a in src):
+            i=x.index(src[0]); y=x
+            for a in src: y=y.replace(a,'',1)
+            x=y[:i]+''.join([a for a in src if 'mp4' in a]+[a for a in src if 'mp4' not in a])+y[i:]
+        tag=x[:x.index('>')+1]; p=re.search(r'poster="([^"]+)"',tag)
+        if p and 'data-bgp' not in tag:
+            bg=f'background:url({p[1]}) center/cover no-repeat'
+            t=re.sub(r'style="',f'data-bgp style="{bg};',tag,count=1) if ' style="' in tag else tag[:-1]+f' data-bgp style="{bg}">'
+            x=t+x[len(tag):]
+        return x
+    s=re.sub(r'<video\b.*?</video>',v,s,flags=re.S)
+    if s!=o: open(f,'w',encoding='utf-8',newline='').write(s); print('mp4 first / still behind:',f)
