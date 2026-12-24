@@ -53,3 +53,57 @@ html body .hero3:not(.h3-ready) .h3-canvas{opacity:0}
 html body .h3-ready .h3-canvas{animation:zsFadeIn .7s ease-out both}
 html body [data-con] .sv-cv{opacity:0;transition:opacity .7s ease-out}
 html body [data-con] .sv-cv.zs-on,html body [data-con].sv-static .sv-cv{opacity:1}
+
+/* Phones, 24 Dec 2026 (Dal: "mobile version sucks compared to online"). Built with _tools/phone-2026-12-24 */
+@media (max-width:767px){
+/* Footer: offices two by two, link columns side by side */
+html body footer.ft .ft-offices{grid-template-columns:1fr 1fr!important}
+html body footer.ft .ft-offices li{padding:var(--s-5,24px) 8px!important;border:0!important}
+html body footer.ft .ft-offices li:nth-child(n+3){border-top:1px solid rgb(var(--fg-rgb) / .16)!important}
+html body footer.ft .ft-offices h3{font-size:1.375rem}
+html body footer.ft .ft-offices p{font-size:.875rem}
+html body footer.ft .ft-nav.ft-nav3{grid-template-columns:1fr 1fr!important;row-gap:28px!important;text-align:left}
+html body footer.ft .ft-nav3>div,html body footer.ft .ft-nav3>div+div{padding-inline:8px!important}
+html body footer.ft .ft-nav3>div:last-child{grid-column:1 / -1}
+html body footer.ft .ft-nav3>div:last-child ul{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:16px}
+html body footer.ft .ft-nav3 a{padding-block:9px}
+/* Projects: one wide photo, then a pair, like the desktop wall */
+html body .pg[data-view=grid] .pg-items{grid-template-columns:1fr 1fr;gap:28px 12px;grid-auto-flow:dense}
+html body .pg[data-view=grid] .pg-it:nth-child(5n+1){grid-column:1 / -1}
+html body .pg[data-view=grid] .pg-ph{margin-bottom:10px}
+html body .pg[data-view=grid] .pg-it:not(:nth-child(5n+1)) .pg-ph picture{aspect-ratio:4 / 5}
+html body .pg[data-view=grid] .pg-it:not(:nth-child(5n+1)) .pg-name{font-size:1.0625rem}
+html body .pg[data-view=grid] .pg-it:not(:nth-child(5n+1)) .pg-size{grid-row:5;grid-column:1 / -1;text-align:left}
+/* Clinic pages: the drawn-to-scale row at a readable size, swipe sideways */
+html body section.sx-scale .sc-fig{margin-top:var(--s-6,32px)}
+html body section.sx-scale .sc-row{position:relative;justify-content:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
+html body section.sx-scale .sc-row::-webkit-scrollbar{display:none}
+html body section.sx-scale .sq{width:calc(230px * var(--r))}
+html body section.sx-scale .sq .sq-n{display:block}
+/* 3D service pages: no breadcrumb across the model */
+html body .sv .sv-crumbs,html body .sv[data-mod=lab] .sv-kick{display:none}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+/* Projects: photos open sooner, no blank rows while scrolling */
+html.js body .pg[data-anim] .pg-it .pg-ph{clip-path:inset(10% 4% 10% 4% round var(--r-md));transition-duration:.7s;transition-delay:0s}
+html.js body .pg[data-anim] .pg-it.in .pg-ph{clip-path:inset(0 0 0 0 round var(--r-md))}
+html.js body .pg[data-anim] .pg-it .pg-ph picture{transform:scale(1.12);transition-duration:.9s;transition-delay:0s}
+html.js body .pg[data-anim] .pg-it.in .pg-ph picture{transform:none}
+html.js body .pg[data-anim] .pg-it .pg-name>span{transition-duration:.6s;transition-delay:.05s}
+html.js body .pg[data-anim] .pg-it :is(.pg-no,.pg-type,.pg-city,.pg-size){transition-duration:.5s;transition-delay:.1s}
+/* 3D service pages: the step rail, as slim bars under the header */
+html.js body .sv.sv.sv:not(.sv-static) .sv-rail{display:flex!important;position:absolute;z-index:4;top:86px;left:var(--gutter);right:var(--gutter);gap:5px;list-style:none;margin:0;padding:0}
+html.js body .sv.sv.sv:not(.sv-static) .sv-rail li{flex:1;font-size:0;line-height:0}
+html.js body .sv.sv.sv:not(.sv-static) .sv-rail li span{display:none}
+html.js body .sv.sv.sv:not(.sv-static) .sv-rail i{display:block;height:3px;border-radius:3px;background:rgb(255 255 255 / .22);overflow:hidden}
+html.js body .sv.sv.sv:not(.sv-static) .sv-rail b{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--f,0))}
+/* Clinic pages: the project sheets stack over each other, as on desktop */
+html.js body .sx-set .sheet{position:sticky;top:calc(84px + var(--i) * 10px)}
+html.js body .sx-set .sh-in{display:flex;flex-direction:column;height:min(76svh,600px)}
+html.js body .sx-set .sh-photo{flex:1;min-height:0;aspect-ratio:auto}
+html.js body .sx-set .sh-tb{padding:14px 18px 10px}
+html.js body .sx-set .sh-no{font-size:1.5rem;padding-bottom:10px}
+html.js body .sx-set .sh-tb h3{font-size:1.375rem;margin:12px 0 10px}
+html.js body .sx-set .sh-tb dl div{padding:6px 0}
+html.js body .sx-set .sh-go{margin-top:4px}
+}

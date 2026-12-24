@@ -1,0 +1,82 @@
+/* Home page on phones: the desktop scroll scenes with a phone layout (24 Dec 2026).
+   JS half: _astro/scenes.58XKSPjG.js adds html.ph when --ph is set. Built by _tools/phone-2026-12-24/home.py */
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+:root{--ph:1}
+
+/* 1. Every kind of clinic: pinned photo, the list turns under it */
+html.ph .tix{height:calc(10 * 30svh + 100svh);padding:0;margin-top:-55svh;background:transparent}
+html.ph .ti-stick{position:sticky;top:0;height:100svh;max-width:none;overflow:hidden;background:var(--ground);border-radius:28px 28px 0 0;border-top:1px solid var(--line);box-shadow:0 -30px 60px -30px #0c1a2c24}
+html.ph .ti-head{position:absolute;z-index:3;top:92px;left:var(--gutter);right:var(--gutter)}
+html.ph .ti-head h2{margin:0;max-width:none;font-size:1.5rem;line-height:1.1}
+html.ph .ti-band{display:block;position:absolute;z-index:1;left:var(--gutter);right:var(--gutter);top:158px;height:calc(56svh - 158px);border-radius:20px;overflow:hidden;background:var(--ground-2)}
+html.ph .ti-m{position:absolute;inset:0;overflow:hidden;opacity:var(--o,0);visibility:hidden}
+html.ph .ti-m .ti-full,html.ph .ti-m .ti-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.ph .ti-m .ti-full{transform:scale(calc(1.08 - .08 * var(--o,0)))}
+html.ph .ti-win{position:absolute;inset:0;z-index:2;-webkit-mask-image:linear-gradient(transparent 57%,#000 67%,#000 84%,transparent 97%);mask-image:linear-gradient(transparent 57%,#000 67%,#000 84%,transparent 97%)}
+html.ph .ti-list{position:absolute;top:0;left:var(--gutter);right:var(--gutter);will-change:transform}
+html.ph .ti-row{border:0;--a:0}
+html.ph .ti-row a{padding:7px 0;gap:14px;color:color-mix(in oklab,var(--fg) calc(var(--a) * 100%),#c3cad3)}
+html.ph .ti-name{font-size:clamp(2rem,10.4vw,2.75rem);line-height:1;letter-spacing:-.04em;transform:scale(calc(.8 + .2 * var(--a)));transform-origin:0 50%}
+html.ph .ti-ico{color:color-mix(in oklab,var(--accent) calc(var(--a) * 100%),#c3cad3)}
+html.ph .ti-rm{display:none}
+html.ph .ti-meta{display:block;position:absolute;z-index:3;left:calc(var(--gutter) + 10px);top:calc(56svh - 40px);max-width:calc(100% - 2 * var(--gutter) - 20px);margin:0;padding:7px 12px;border-radius:999px;background:#ffffffeb;color:var(--ink);font:600 .75rem/1.2 var(--display)}
+
+/* 2. Clinics we've built: opens from a window to full screen, then each clinic wipes up and pans */
+html.ph .rooms{height:calc(11.2 * 46svh + 100svh);padding:0}
+html.ph .rm-stick{position:sticky;top:0;height:100svh;max-width:none;overflow:hidden}
+html.ph .rm-title{position:absolute;z-index:4;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;font-size:17vw;line-height:.92;pointer-events:none}
+html.ph .rm-scatter{display:block;position:absolute;inset:0;z-index:1}
+html.ph .rm-th,html.ph .rm-win{position:absolute;aspect-ratio:4 / 5;border-radius:12px;overflow:hidden}
+html.ph .rm-th{width:34vw!important;will-change:transform,opacity}
+html.ph .rm-th:nth-child(1){left:5%!important;top:15%!important}
+html.ph .rm-th:nth-child(2){left:60%!important;top:19%!important}
+html.ph .rm-th:nth-child(3){left:62%!important;top:69%!important}
+html.ph .rm-th:nth-child(4){left:6%!important;top:73%!important}
+html.ph .rm-th picture,html.ph .rm-th img{display:block;width:100%;height:100%;object-fit:cover}
+html.ph .rm-win{visibility:hidden;left:32%!important;top:60%!important;width:36vw!important}
+html.ph .rm-list{display:block;position:absolute;inset:0;z-index:2}
+html.ph .rm-slide{position:absolute;inset:0;visibility:hidden}
+html.ph .rm-slide.on{visibility:visible}
+html.ph.js .rooms .rm-slide a,html.ph.js .rooms .rm-slide.in a{height:100%;border-radius:0;background:transparent;clip-path:none;transition:none}
+html.ph .rm-img{position:absolute;inset:0;overflow:hidden}
+html.ph .rm-img picture,html.ph .wk-img picture{position:absolute;top:0;left:0;height:100%;width:max(100vw,150svh);max-width:none;aspect-ratio:auto;transform:translate3d(calc(var(--pan,.5) * (100vw - max(100vw,150svh))),0,0);will-change:transform}
+html.ph.js .rooms .rm-slide .rm-img img,html.ph .wk-img img{width:100%;max-width:none;height:100%;aspect-ratio:auto;object-fit:cover;transform:none;transition:none}
+html.ph .rm-cap{padding:30svh var(--gutter) calc(4svh + 74px);gap:12px;opacity:var(--cap,1)}
+html.ph .rm-name{font-size:clamp(2.5rem,12.4vw,3.5rem);line-height:.95}
+html.ph .rm-w>span{transform:translateY(105%);transition:transform 0ms}
+html.ph .rm-slide.up .rm-w>span{transform:none;transition:transform .8s var(--ease-out) calc(var(--j) * 70ms + 60ms)}
+html.ph .rm-meta{font-size:1rem}
+html.ph .rm-top{display:flex;position:absolute;z-index:4;left:var(--gutter);right:var(--gutter);top:92px;opacity:var(--ui,0)}
+html.ph .rm-bar{flex:1;display:flex;gap:5px}
+html.ph .rm-bar i{flex:1;height:3px;border-radius:3px;background:rgb(255 255 255 / .45);box-shadow:0 0 6px rgb(0 0 0 / .18);overflow:hidden}
+html.ph .rm-bar b{display:block;height:100%;transform-origin:left;transform:scaleX(var(--f,0))}
+html.ph .rooms .rm-all{position:absolute;z-index:5;left:var(--gutter);bottom:4svh;margin:0;max-width:none}
+html.ph .rooms .rm-all .btn-ghost{min-height:44px;background:#fff;color:var(--ink);border-color:#fff;text-decoration:none}
+
+/* 3. Picture your clinic, room by room: each room opens through an arch over the last one */
+html.ph .walk{height:calc(5 * 78svh + 60svh);padding:0}
+html.ph .wk-stick{position:sticky;top:0;height:100svh;max-width:none;overflow:hidden}
+html.ph .wk-head{position:absolute;z-index:20;left:var(--gutter);right:var(--gutter);top:96px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+html.ph .wk-head h2{font-size:1.75rem;margin-bottom:8px}
+html.ph .walk .wk-head p{margin:0;color:#fff;opacity:1;text-shadow:0 1px 10px rgba(0,0,0,.75);font-weight:500;font-size:.9375rem;line-height:1.4}
+html.ph .wk-rooms{display:block;position:absolute;inset:0}
+html.ph.js .walk .wk-room,html.ph.js .walk .wk-room.in{position:absolute;inset:0;border-radius:0;z-index:var(--i);transition:none;clip-path:inset(var(--t,0%) var(--x,0%) 0 var(--x,0%) round var(--rr,0px) var(--rr,0px) 0 0);visibility:var(--v,visible)}
+html.ph .walk .wk-img{position:absolute;inset:0;overflow:hidden}
+html.ph .walk .wk-img,html.ph .walk .wk-img picture,html.ph .walk .wk-img img{aspect-ratio:auto!important;height:100%!important}
+html.ph .wk-room:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,14,20,.72),transparent 42%),linear-gradient(180deg,rgba(8,14,20,.86) 12%,rgba(8,14,20,.55) 30%,transparent 48%);pointer-events:none}
+html.ph .wk-card{z-index:1;left:var(--gutter);bottom:calc(4svh + 62px);font-size:clamp(2.75rem,14vw,4rem);line-height:.92;opacity:var(--c,1);transform:translateY(calc((1 - var(--c,1)) * 32px))}
+html.ph .wk-all{position:absolute;z-index:20;left:var(--gutter);bottom:4svh;min-height:44px;margin:0;color:#fff}
+
+/* 4. 100+: every clinic lands on the wall, then the number */
+html.ph .wall{height:260svh;padding:0}
+html.ph .wl-stick{position:sticky;top:0;height:100svh;max-width:none;display:block;overflow:hidden}
+html.ph .wl-tiles{display:block;position:absolute;inset:0}
+html.ph .wl-tiles li{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);aspect-ratio:auto;border-radius:4px;will-change:transform,opacity}
+html.ph .wl-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:var(--s-6);padding:84px var(--gutter) var(--s-6);pointer-events:none}
+html.ph .wl-big{font-size:43vw;margin-left:-.04em;opacity:var(--bo,0);transform:translateY(calc(var(--bx,0) * .8svh)) scale(calc(1.25 - .25 * var(--bs,0)));transform-origin:50% 60%}
+html.ph .wl-text{opacity:var(--to,0);transform:translateY(calc((1 - var(--to,0)) * 40px));pointer-events:auto}
+html.ph .wl-proof{margin:var(--s-5) 0}
+
+/* 5. Photo tunnel: no captions running under the heading on a small screen */
+html.ph .tn-card figcaption{display:none!important}
+}
