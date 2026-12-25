@@ -57,11 +57,11 @@ for f in allf:
     s=rd(f)
     s=re.sub(r'(?i)(what to look for when choosing your medical clinic builder)\?',r'\1',s)
     s=re.sub(r'(?i)(infection control is important during healthcare design (?:&amp;|&|and|&#x26;|\\u0026) construction in canada)\?',r'\1',s)
-    s=re.sub(r'(/innovative-medical-office/" data-astro-cid-vuhfnwai>.*?<h3[^>]*>)[^<]*',r'\1Innovative Medical office design that puts patients at ease',s,flags=re.S) if 'br-title' in s else s
+    s=re.sub(r'(/innovative-medical-office/" data-astro-cid-vuhfnwai>.*?<h3[^>]*>)[^<]*',r'\1Innovative Medical Office Design That Puts Patients at Ease',s,flags=re.S) if 'br-title' in s else s
     if f.startswith('innovative-medical-office'):
-        s=re.sub('(?i)How Good Design Contributes To Patient Experience','Innovative Medical office design that puts patients at ease',s)
-    if f=='llms.txt': s=re.sub(r'\[[^]]*\](\(https://themedicogroup.com/innovative-medical-office/\))',r'[Innovative Medical office design that puts patients at ease]\1',s)
-    if f=='llms-full.txt': s=re.sub(r'## [^\n]*(\n+URL: https://themedicogroup.com/innovative-medical-office/)',r'## Innovative Medical office design that puts patients at ease\1',s)
+        s=re.sub('(?i)How Good Design Contributes To Patient Experience','Innovative Medical Office Design That Puts Patients at Ease',s)
+    if f=='llms.txt': s=re.sub(r'\[[^]]*\](\(https://themedicogroup.com/innovative-medical-office/\))',r'[Innovative Medical Office Design That Puts Patients at Ease]\1',s)
+    if f=='llms-full.txt': s=re.sub(r'## [^\n]*(\n+URL: https://themedicogroup.com/innovative-medical-office/)',r'## Innovative Medical Office Design That Puts Patients at Ease\1',s)
     # 9 sentences without a verb, in the infection article
     s=s.replace('Materials that have antimicrobial properties such as copper alloys used','Choose materials with antimicrobial properties, such as copper alloys,').replace('Choose materials with antimicrobial properties, such as copper alloys, for high-touch','Choose materials with antimicrobial properties, such as copper alloys, for high-touch')
     s=re.sub(r'Physical barriers such as single-patient rooms( ?)(\([^)]*\)) as per CSA Z8000\.',r'Use physical barriers such as single-patient rooms \2, as CSA Z8000 asks.',s)

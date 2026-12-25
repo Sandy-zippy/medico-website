@@ -4,7 +4,7 @@ Each plan is a simple floor plan drawn in code. Each variant highlights the room
 and adds the marks one detail line talks about. Output: SVG files in out/svg,
 rendered to PNG by render.js, then to avif/jpg by pack.py.
 """
-import os, json, html
+import re, os, json, html
 
 OUT = os.path.join(os.path.dirname(__file__), 'out', 'svg')
 os.makedirs(OUT, exist_ok=True)
@@ -15,8 +15,15 @@ INK = '#0d1b2e'; NAVY = '#0c4379'; BLUE = '#1a73bb'; MUTED = '#5d6877'
 WALL = '#24364d'; HL = '#dcebf8'; HL2 = '#bcd9f2'; COR = '#eef2f6'; LEAD = '#7a8796'
 
 
+SMALL = set('and or nor but of the a an to for in on at by with from per vs as'.split())
+
+
 def esc(s):
-    return html.escape(s, quote=True)
+    """Every word drawn on a plan starts with a capital (Dal, 25 Dec), small words apart."""
+    ws = s.split(' ')
+    ws = [w if w in ('and', 'or') or (w in SMALL and i and not ws[i - 1].endswith(':') and i < len(ws) - 1)
+          else re.sub(r'(^|-)([a-z])', lambda m: m[1] + m[2].upper(), w) for i, w in enumerate(ws)]
+    return html.escape(' '.join(ws), quote=True)
 
 
 def room(r, hl):
@@ -116,7 +123,7 @@ def svg(plan, var):
                  f'{esc(plan["kicker"].upper())}</text>')
     parts.append(f'<text x="60" y="102" font-size="40" font-weight="700" fill="{INK}">{esc(var["title"])}</text>')
     parts.append(f'<text x="{W - 60}" y="58" text-anchor="end" font-size="24" font-weight="600" fill="{MUTED}">'
-                 f'Plan diagram, not to scale</text>')
+                 f'Plan Diagram, Not to Scale</text>')
     for m in var.get('under', []):
         parts.append(mark(m))
     for r in plan['rooms']:

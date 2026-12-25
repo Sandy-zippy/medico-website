@@ -34,7 +34,7 @@
     TRACK.forEach(k => { const v = now.get(k) || q.get(k); if (v) d[k] = v; });
     const button = form.querySelector('[type="submit"]'), label = button && button.innerHTML;
     form.dataset.sending = '1'; if (button) button.disabled = true;
-    note.textContent = 'Sending your details…';
+    note.textContent = 'Sending Your Details…';
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
       if (!r.ok || !(await r.json()).success) throw new Error('not saved');

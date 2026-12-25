@@ -162,7 +162,7 @@ export function createBuild(canvas, opts = {}) {
   addSys(run(X(573), Z(215), X(573), Z(720), 2.22, 0.06, 0.06, M.elec), 'x'); addSys(run(X(573), Z(380), X(940), Z(380), 2.22, 0.06, 0.06, M.elec), 'x');
   sys.forEach((s, i) => { s.t = (i / sys.length) * 0.55; });
   // 5 Permits: the sheet comes back up, stamped, and each room is checked
-  const permit = decal(stampTex(['ISSUED FOR PERMIT', 'City review set'], '#c8372d'), 4.2, 1.45, X(560), Z(880), 0.12);
+  const permit = decal(stampTex(['ISSUED FOR PERMIT', 'City Review Set'], '#c8372d'), 4.2, 1.45, X(560), Z(880), 0.12);
   const approved = decal(stampTex(['APPROVED', 'CSA Z8000 · BC Building Code'], '#17936a', 640, 220), 3.6, 1.24, X(880), Z(880), -0.1);
   const checks = [...EXAMS.map(([a, b, c, d]) => [(a + c) / 2, (b + d) / 2]), [884, 262], [672, 246], [476, 746]].map(([px, py], i) => {
     const g = new Group(); g.position.set(X(px), 2.8, Z(py));

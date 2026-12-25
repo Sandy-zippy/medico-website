@@ -97,7 +97,7 @@ const ROOMS = [
   ['5', 1058, 403, 1262, 614], ['4', 1058, 619, 1262, 830],
 ];
 const PA = { 1: 5, 2: 12.5, 3: 20, 4: -7.5, 5: -15, 6: 5, 7: -7.5 };
-const RNAME = { 1: 'Garbing', 2: 'Anteroom', 3: 'Clean room', 4: 'Anteroom', 5: 'Clean room' };
+const RNAME = { 1: 'Garbing', 2: 'Anteroom', 3: 'Clean Room', 4: 'Anteroom', 5: 'Clean Room' };
 const LIT = [['1'], ['1', '2', '3'], ['1', '4', '5']];
 const PATHS = [
   [[950, 905], [950, 760]],
@@ -355,7 +355,7 @@ export function building(stage, { reduced = false } = {}) {
 
   // tags for the selected part
   const tagsEl = stage.querySelector('.lx-btags');
-  const NAMES = { slab: 'Slab and drains', structure: 'New steel', support: 'Washrooms and staff room', power: 'Power', air: 'Exhaust and fresh air', roof: 'Rooftop unit and condenser' };
+  const NAMES = { slab: 'Slab and Drains', structure: 'New Steel', support: 'Washrooms and Staff Room', power: 'Power', air: 'Exhaust and Fresh Air', roof: 'Rooftop Unit and Condenser' };
   const tags = Object.entries(parts).map(([k, grp]) => {
     const node = document.createElement('div'); node.className = 'lx-tag'; node.innerHTML = `<b>${NAMES[k]}</b>`;
     tagsEl.appendChild(node);

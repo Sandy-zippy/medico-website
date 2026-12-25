@@ -2,7 +2,7 @@
 // each of the six points in "What makes a room work on camera" lights the part of the room it is about as you scroll.
 import * as THREE from '/vendor/three-0.170.0.module.min.js';
 
-const TAGS = ['STC 50 wall, built to the structure', 'Gaskets and a drop seal', 'CAC 40 ceiling tiles', 'Soft light in front', 'Network point at the desk', 'Exam room down the hall'];
+const TAGS = ['STC 50 Wall, Built to the Structure', 'Gaskets and a Drop Seal', 'CAC 40 Ceiling Tiles', 'Soft Light in Front', 'Network Point at the Desk', 'Exam Room Down the Hall'];
 // camera per point: [target x, y, z, azimuth, polar from vertical, distance]; index 0 = the opening view
 const CAMS = [[1.6, 0.8, 0.2, -0.5, 0.86, 17], [1.75, 1.6, 0, -0.25, 0.95, 15], [0.2, 0.9, 0.8, -0.15, 0.95, 12.5], [0.4, 1.6, 0, -0.5, 0.7, 15], [-0.2, 1.1, -0.6, -0.3, 0.95, 11], [0.2, 0.7, -0.9, -0.1, 0.95, 10], [2.6, 0.9, 0, -0.2, 0.85, 14]];
 const lerp = (a, b, t) => a + (b - a) * t;

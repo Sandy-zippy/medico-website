@@ -97,6 +97,16 @@ F=[
 ('*','<b>Dispensary</b><span>and pharmacy</span>','<b>Dispensary</b><span>and Pharmacy</span>'),
 ('*','a projecting pharmacy sign','a projecting Pharmacy sign'),
 ('*','building a new dental practice','building a new Dental practice'),
+# Sandy, 25 Dec: he is a doctor
+('*','Ravinder Sarai','Dr. Ravinder Sarai'),
+# Dal, 23 Dec: construction management and sub-trade management are the exact same thing
+('*','<li data-astro-cid-qzaukqrv>Sub-Trade Management</li>',''),
+# Dal, 5 Dec: add millwork to the build-out line; sub-trades have years of experience and are accredited
+('construction','Drywall, Flooring and Finishes.</span>','Drywall, Flooring, Finishes and Millwork.</span>'),
+('construction','drywall, flooring and finishes, in that order','drywall, flooring, finishes and millwork, in that order'),
+('construction','every sub-trade we use is accredited. You','every sub-trade we use is accredited, with years of healthcare experience. You'),
+# Dal, 5 Dec: "the team that created it", not "drew it"
+('*','Managed by the Firm That Drew It','Managed by the Team That Created It'),
 # walk-through photos are cropped tall on phones, so ask for a wider file than the screen
 ('*','sizes="(min-width: 768px) 80vw, 100vw"','sizes="(min-width: 768px) 80vw, 140vw"'),
 ]

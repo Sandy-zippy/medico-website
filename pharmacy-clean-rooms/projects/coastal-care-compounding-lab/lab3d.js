@@ -10,7 +10,7 @@ const PARTS = [                                      // [room, x1, y1, x2, y2]
   ['5', 1058, 403, 1262, 614], ['4', 1058, 619, 1262, 830],
 ];
 const PA = { 1: 5, 2: 12.5, 3: 20, 4: -7.5, 5: -15, 6: 5, 7: -7.5 };
-const NAME = { 1: 'Garbing', 2: 'Non-haz anteroom', 3: 'Non-haz clean room', 4: 'Haz anteroom', 5: 'Haz clean room', 6: 'Non-haz non-sterile', 7: 'Haz non-sterile' };
+const NAME = { 1: 'Garbing', 2: 'Non-Haz Anteroom', 3: 'Non-Haz Clean Room', 4: 'Haz Anteroom', 5: 'Haz Clean Room', 6: 'Non-Haz Non-Sterile', 7: 'Haz Non-Sterile' };
 const TAG_AT = { 6: [262, 716] };
 // air transfers on M150: [from, to, srcPx, edgePx, dstPx]
 const FLOWS = [

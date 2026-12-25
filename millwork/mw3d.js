@@ -4,8 +4,8 @@ import * as THREE from '/vendor/three-0.170.0.module.min.js';
 
 const CAMS = [[0, 0.8, -0.5, 0.5, 1.0, 13.5], [0.2, 1.5, 0, 0.5, 1.0, 16], [0, 1.1, -0.7, 0.32, 0.86, 14.5], [0, 0.8, -0.3, 0.38, 1.05, 12]];
 // tag text, the step it belongs to, anchor [x,y,z] and the part it rides with
-const TAGS = [['Solid surface top', 1, [-0.5, 1.15, 0.85], 'ttop'], ['Laminate front', 1, [-0.9, 0.35, 0.95], 'front'], ['Cabinet boxes', 1, [-1.6, 0.55, 0.3], 'carc'], ['Lower check-in counter', 1, [1.75, 0.7, 1.0], 'ltop'],
-  ['Outlets and data inside the desk', 2, [0, 0.75, 0.5]], ['Sink drain set by the drawing', 2, [0.7, 0.7, -2.05]], ['Backing in the wall', 2, [-0.4, 2.2, -2.1]], ['Sealed, adjusted and checked', 3, [-0.4, 1.55, 0.85]]];
+const TAGS = [['Solid Surface Top', 1, [-0.5, 1.15, 0.85], 'ttop'], ['Laminate Front', 1, [-0.9, 0.35, 0.95], 'front'], ['Cabinet Boxes', 1, [-1.6, 0.55, 0.3], 'carc'], ['Lower Check-In Counter', 1, [1.75, 0.7, 1.0], 'ltop'],
+  ['Outlets and Data Inside the Desk', 2, [0, 0.75, 0.5]], ['Sink Drain Set by the Drawing', 2, [0.7, 0.7, -2.05]], ['Backing in the Wall', 2, [-0.4, 2.2, -2.1]], ['Sealed, Adjusted and Checked', 3, [-0.4, 1.55, 0.85]]];
 const lerp = (a, b, t) => a + (b - a) * t;
 function radial(c0, c1) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, c0); r.addColorStop(1, c1); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
