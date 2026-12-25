@@ -66,7 +66,7 @@ def titlecase(pieces):
         prev=full[k-1] if k else None
         u=re.sub(r'&(?:rsquo|#39|#x27|apos);','’',w)
         ent=re.match(r'^&(amp|middot|nbsp|ndash|mdash|times|rarr|larr|bull);$',w)
-        if ent or w.strip('(,')=='s.' or (w=='in.' and prev and prev[3][-1:].isdigit()): nw=w
+        if ent or w.strip('(,').lower() in('s.','ss.','vs.') or (w=='in.' and prev and prev[3][-1:].isdigit()): nw=w
         else:
             nw=re.sub(r'^((?:&[a-z#0-9]+;|[^\w&])*)(.*)$',lambda m:m[1]+word(m[2],brk,k==n-1 or re.search(r'[.?!]$',m[2])),w,flags=re.S)
         out[pi].append((s,e,nw)); brk=bool(re.search(r'[.?!:](?:&[a-z]+;|["”’)])*$',w)) and not w.lower() in('vs.','st.','dr.') or w in('·','|','/','&middot;','–','—')

@@ -1,0 +1,68 @@
+dental-clinic | Medico designs and builds Dental offices in BC and Alberta that work well for the team and give patients privacy and comfort.
+medical-clinic | The Medico Group designs and builds Medical clinics in BC and Alberta: comfortable, welcoming spaces that promote healing and keep patients moving.
+optometry-clinic | The Medico Group designs and builds Optometry clinics in BC and Alberta that look good, stay accessible and work well for patients and staff.
+pharmacy-clinic | Team Medico designs and builds pharmacies in BC and Alberta, with task-specific areas and shelving planned around your products.
+veterinary-clinic-construction | Team Medico designs and builds Veterinary clinics in BC: low-stress spaces planned around how you work, finished in antimicrobial materials.
+privacy-policy | How The Medico Group collects, uses and protects your personal information.
+category/medico-construction | News from The Medico Group: planning, designing and building healthcare clinics in BC and Alberta.
+marketing/studio | Bring in more pre-qualified patients without compromising on quality. Medico’s marketing studio works with healthcare clinics.
+leasing-vs-buying-medical-office-space | Compare leasing vs. buying for your Medical clinic to make the best decision based on your budget, needs and long-term goals.
+portfolio-2/axis-primary-care | Axis Primary Care in Surrey, BC is the first nurse practitioner care clinic to open in the Lower Mainland. Designed and built by The Medico Group.
+portfolio-2/babylon-by-telus-health-victoria | Our second clinic for Babylon by TELUS Health: a 1,475 sq ft Medical clinic in downtown Victoria, BC, designed and built by The Medico Group.
+portfolio-2/babylon-by-telus-health | Babylon by TELUS Health in downtown Vancouver: a 900 sq ft Medical clinic built around the brand’s own colours by The Medico Group.
+portfolio-2/canadian-pain-regenerative-institute-vancouver-bc | CPRI is a comprehensive multidisciplinary pain management clinic in Vancouver, BC. The Medico Group freshened up and modernized the space.
+portfolio-2/cc2-medical-clinic | CC2 Medical Clinic is a 2,050 sq ft Ophthalmology and Gynecology practice in Surrey, BC, laid out to suit both types of care.
+portfolio-2/chilliwack-dental | Chilliwack Dental is a 2,500 sq ft full renovation in Chilliwack, BC, with a full lab, an X-ray room and a kitchen.
+portfolio-2/city-centre-optical | City Centre Optical is an 800 sq ft clinic in Surrey, BC, with a dispensary that can hold over 700 frames.
+portfolio-2/clear-light-eyecare | ClearLight Eyecare is a 900 sq ft Optometry clinic in North Vancouver, BC, proudly serving the North Shore community.
+portfolio-2/coastal-care-pharmacy | Coastal Care Pharmacy in Surrey, BC is a 1,950 sq ft full-service Pharmacy with an equipped lab, designed and built with productivity in mind.
+portfolio-2/colebrook-eye-clinic | Colebrook Eye Clinic is a 1,500 sq ft clinic in the Panorama Ridge neighbourhood of South Surrey, BC, with a large dispensary.
+portfolio-2/coquitlam-animal-hospital-bc | Coquitlam Animal Hospital in Coquitlam, BC: a 3,229 sq ft Veterinary hospital designed and built by The Medico Group for high-quality care.
+portfolio-2/cornerstone-pediatric-langley-bc | Cornerstone Pediatric in Langley, BC is designed to put young patients and their parents at ease from the moment they walk in.
+portfolio-2/delta-eye-care-delta-bc | With a clean, modern design and soft wooden tones, Delta Eye Care is warm and inviting for patients and efficient for staff.
+portfolio-2/divine-pharmacy-and-medical-clinic-burnaby | Divine Pharmacy and Medical Clinic is a 2,300 sq ft clinic in Burnaby, BC, planned for smooth patient flow.
+portfolio-2/dr-sarai-optometry | Dr. Sarai Optometry is an 880 sq ft eye exam clinic in Surrey, BC, with two full exam lanes and a pre-test room.
+portfolio-2/dr-tony-lin-medical-clinic-surrey-bc | An Ophthalmology clinic in Surrey, BC, built for efficient patient flow without sacrificing comfort, around a large L-shaped reception counter.
+portfolio-2/faculty-optometry-surrey-bc | Faculty Optometry is a 2,100 sq ft full-scope Optometry clinic and boutique optical in Surrey, BC, designed and built by The Medico Group.
+portfolio-2/harvard-place-medical-clinic | The design and build of Harvard Place Medical Clinic in Vancouver, BC goes beyond the typical healthcare setting, with high standards of care in mind.
+portfolio-2/humble-compounding-pharmacy-langley-bc | Humble Compounding Pharmacy is a modern 1,600 sq ft compounding Pharmacy serving Langley, BC and the surrounding area.
+portfolio-2/icollab-healthcare-surrey-bc | My Health Centre in Surrey, BC is a modern clinic with a modular layout, offering family and walk-in care in a calm, efficient setting.
+portfolio-2/integra-eyecare-centre | Integra Eyecare Centre is a state-of-the-art Eye Care clinic in Vancouver, BC that is modern, crisp and clean, yet still inviting and warm.
+portfolio-2/legend-physiotherapy-and-wellness-surrey-bc | Legend Physiotherapy and Wellness is a 2,345 sq ft clinic in Surrey, BC, with an effective floor plan and neutral colours throughout.
+portfolio-2/marine-drive-vet-clinic | Marine Drive Vet Clinic is a 1,400 sq ft Veterinary clinic in Vancouver, BC, equipped with state-of-the-art diagnostic equipment.
+portfolio-2/meadowcure-pharmacy-coffee-victoria-bc | Meadowcure Pharmacy + Coffee is a 2,854 sq ft community Pharmacy in Victoria, BC with a coffee bar inside.
+portfolio-2/metrotown-optometry | Metrotown Optometry is a 1,750 sq ft contemporary clinic in Burnaby, BC, with two exam lanes, a full lab and a full kitchen.
+portfolio-2/mishe-optometry-surrey-bc | Mishe Optometry is a 1,000 sq ft Optometry clinic in Surrey, BC that is anything but ordinary, designed around a unique customer experience.
+portfolio-2/mt-pleasant-optometry-vancouver-bc | Mt. Pleasant Optometry is a state-of-the-art Eye Care clinic in Vancouver, BC that is modern, crisp and clean, yet still inviting and warm.
+portfolio-2/nanaimo-optometry | Nanaimo Optometry has a 1,000 sq ft dispensary that can hold over 2,500 frames, two full labs, three exam lanes and two pre-test rooms.
+portfolio-2/neurofocus-physiotherapy-surrey-bc | Neurofocus Physiotherapy is a 2,343 sq ft clinic in Surrey, BC, designed for performance, comfort and recovery.
+portfolio-2/optima-pharmacy-surrey-bc | Optima Pharmacy in Surrey, BC is a 1,450 sq ft retail Pharmacy designed for efficiency and care, with a streamlined layout and defined zones.
+portfolio-2/opto-mization-neurovisual-vision-therapy-victoria | Opto-mization is a 6,600 sq ft vision therapy and neuro-Optometry clinic in Victoria, BC, designed and built by The Medico Group.
+portfolio-2/paws-on-fraser-veterinary-hospital-vancouver-bc | Paws on Fraser is a full-service Veterinary hospital in Vancouver, BC offering wellness exams, thorough diagnostics and treatment.
+portfolio-2/pediatric-clinic-construction | A 1,100 sq ft pediatrician’s office in Surrey, BC, with material finishes chosen to create a bright and inviting space.
+portfolio-2/pulse-medical-clinic-surrey-bc | Pulse Medical is a multidisciplinary healthcare clinic in Surrey, BC, designed and built by The Medico Group.
+portfolio-2/pure-integrative-pharmacy | Pure Integrative Pharmacy in Victoria, BC is built around task-specific areas that increase productivity and make the most of product placement.
+portfolio-2/restore-sports-medicine | Restore Sports Medicine is an integrated multidisciplinary practice in Burnaby, BC, providing sport, exercise and musculoskeletal care.
+portfolio-2/shangyee-wellness-vancouver-bc | Shangyee Wellness in Vancouver, BC blends Eastern healing traditions with contemporary West Coast design.
+portfolio-2/smile-plus-dentistry-surrey-bc | Smile Plus Dentistry is a 2,840 sq ft Dental clinic in Surrey, BC, designed and built to redefine the patient experience.
+portfolio-2/surrey-eye-care | Surrey Eye Care is a traditionally designed Ophthalmology clinic steps away from Surrey Memorial Hospital in Surrey, BC.
+portfolio-2/surrey-ophthalmic-surgeons-clinic-white-rock-bc | Surrey Ophthalmic Surgeons in White Rock, BC: a carefully designed clinic where every element is planned around the patient.
+portfolio-2/the-motion-lab-surrey-bc | The Motion Lab in Surrey, BC is a modern Physiotherapy and rehab centre with custom treatment rooms and performance-focused design.
+portfolio-2/vancouver-optometry | A 900 sq ft Optometry clinic in Vancouver, BC with a 500 sq ft dispensary, two full eye exam lanes and a pre-test room.
+portfolio-2/vancouver-veterinary | A full renovation of a 1,500 sq ft Veterinary clinic in Vancouver, BC, with a new ceiling, flooring, Millwork and paint.
+portfolio-2/west-airdrie-dental | West Airdrie Dental is a 2,000 sq ft Dental clinic in Airdrie, AB with a fresh, inviting and professional feel.
+portfolio-2/white-rock-optometry | A complete interior demolition and rebuild of White Rock Optometry into a modern, functional and good-looking practice in White Rock, BC.
+portfolio-2/woodland-veterinary-clinic-vancouver-bc | Woodland Veterinary Clinic is a contemporary 2,200 sq ft Veterinary clinic in Vancouver, BC, designed and built by The Medico Group.
+portfolio-category/chiro | Chiropractic clinics designed and built by The Medico Group: seamless spaces for wellness and pain management.
+portfolio-category/dental-clinic | Dental clinics designed and built by The Medico Group in BC and Alberta, with patient privacy and comfort in mind.
+portfolio-category/med-spa | Med spas designed and built by The Medico Group: elegant treatment rooms and soothing lounges that feel both clinical and comforting.
+portfolio-category/medical-clinic | Medical clinics designed and built by The Medico Group in BC and Alberta: comfortable, welcoming spaces that promote healing.
+portfolio-category/medical-lab | Medical lab projects designed and built by The Medico Group in BC and Alberta.
+portfolio-category/optometry-clinic | Optometry clinics designed and built by The Medico Group: good-looking, accessible and functional.
+portfolio-category/pediatrics | Pediatric clinic projects designed and built by The Medico Group in BC and Alberta.
+portfolio-category/pharmacy | Pharmacies designed and built by The Medico Group, with task-specific areas and shelving planned around the products.
+portfolio-category/physio | Physiotherapy clinics designed and built by The Medico Group: healing spaces that reduce stress and support recovery.
+portfolio-category/veterinary | Veterinary clinics designed and built by The Medico Group: low-stress spaces finished in antimicrobial materials.
+veterinary-clinic-in-canada | Looking to open a Veterinary clinic in Canada? Essential tips for starting your practice, from layout to safety and equipment.
+what-to-consider-when-building-a-new-optometry-clinic | Thinking of building a new Optometry clinic? Essential tips to design a modern, efficient space and attract more patients.
+what-to-look-for-when-choosing-your-medical-clinic-builder | Essential tips for choosing a Medical clinic builder, so your project is on time, within budget and meets all the necessary standards.
