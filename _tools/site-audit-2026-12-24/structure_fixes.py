@@ -24,7 +24,7 @@ for f in ('portfolio','portfolio-category/medical-clinic'):
         b=m[0]
         return b.replace('data-types="medical-clinic"','data-types="medical-clinic pharmacy"').replace('>Medical Clinic<','>Medical Clinic, Pharmacy<') if '/portfolio-2/pulse-medical' in b else b
     wr(f,re.sub(r'<div class="pg-it"(?:(?!<div class="pg-it").)*',g,s,flags=re.S))
-f='portfolio-2/pulse-medical-clinic-surrey-bc/index.html'; wr(f,rd(f).replace(f'<dd {A}>Medical Clinic</dd>',f'<dd {A}>Medical Clinic and Pharmacy</dd>'))
+f='portfolio-2/pulse-medical-clinic-surrey-bc/index.html'; wr(f,rd(f).replace(f'<dd {A}>Medical Clinic</dd>',f'<dd {A}>Medical Clinic And Pharmacy</dd>'))
 # 3 counts say what the page lists
 for f in ['portfolio/index.html']+glob.glob('portfolio-category/*/index.html'):
     s=rd(f); n=len(re.findall('class="pg-it"',s))
@@ -57,11 +57,11 @@ for f in allf:
     s=rd(f)
     s=re.sub(r'(?i)(what to look for when choosing your medical clinic builder)\?',r'\1',s)
     s=re.sub(r'(?i)(infection control is important during healthcare design (?:&amp;|&|and|&#x26;|\\u0026) construction in canada)\?',r'\1',s)
-    s=re.sub(r'(/innovative-medical-office/" data-astro-cid-vuhfnwai>.*?<h3[^>]*>)[^<]*',r'\1Innovative Medical Office Design That Puts Patients at Ease',s,flags=re.S) if 'br-title' in s else s
+    s=re.sub(r'(/innovative-medical-office/" data-astro-cid-vuhfnwai>.*?<h3[^>]*>)[^<]*',r'\1Innovative Medical Office Design That Puts Patients At Ease',s,flags=re.S) if 'br-title' in s else s
     if f.startswith('innovative-medical-office'):
-        s=re.sub('(?i)How Good Design Contributes To Patient Experience','Innovative Medical Office Design That Puts Patients at Ease',s)
-    if f=='llms.txt': s=re.sub(r'\[[^]]*\](\(https://themedicogroup.com/innovative-medical-office/\))',r'[Innovative Medical Office Design That Puts Patients at Ease]\1',s)
-    if f=='llms-full.txt': s=re.sub(r'## [^\n]*(\n+URL: https://themedicogroup.com/innovative-medical-office/)',r'## Innovative Medical Office Design That Puts Patients at Ease\1',s)
+        s=re.sub('(?i)How Good Design Contributes To Patient Experience','Innovative Medical Office Design That Puts Patients At Ease',s)
+    if f=='llms.txt': s=re.sub(r'\[[^]]*\](\(https://themedicogroup.com/innovative-medical-office/\))',r'[Innovative Medical Office Design That Puts Patients At Ease]\1',s)
+    if f=='llms-full.txt': s=re.sub(r'## [^\n]*(\n+URL: https://themedicogroup.com/innovative-medical-office/)',r'## Innovative Medical Office Design That Puts Patients At Ease\1',s)
     # 9 sentences without a verb, in the infection article
     s=s.replace('Materials that have antimicrobial properties such as copper alloys used','Choose materials with antimicrobial properties, such as copper alloys,').replace('Choose materials with antimicrobial properties, such as copper alloys, for high-touch','Choose materials with antimicrobial properties, such as copper alloys, for high-touch')
     s=re.sub(r'Physical barriers such as single-patient rooms( ?)(\([^)]*\)) as per CSA Z8000\.',r'Use physical barriers such as single-patient rooms \2, as CSA Z8000 asks.',s)
@@ -73,7 +73,7 @@ for f in allf:
     for o,n in (('Pharmacy Cleanroom Certification','Pharmacy Clean Room Certification'),('NAPRA Cleanroom Requirements','NAPRA Clean Room Requirements'),('NAPRA cleanroom requirements','NAPRA Clean Room requirements'),('How long does cleanroom certification take?','How long does Clean Room certification take?'),('US cleanroom design','US Clean Room design'),('much of the Cleanroom content','much of the Clean Room content'),('Most commercial Cleanroom content','Most commercial Clean Room content'),('Pharmacy Cleanroom searches','Pharmacy Clean Room searches'),('a compounding Cleanroom.','a compounding Clean Room.'),('of a Cleanroom budget','of a Clean Room budget'),('Modular Cleanroom Pharmacy','Modular Clean Room Pharmacy'),('Modular cleanroom pharmacy','Modular Clean Room Pharmacy'),('See pharmacy cleanroom certification','See Pharmacy Clean Room certification'),('What pharmacy cleanroom certification','What Pharmacy Clean Room certification')): s=s.replace(o,n)
     wr(f,s)
 # 11 Babylon heading, Motion Lab facts row
-f='portfolio-2/babylon-by-telus-health/index.html'; s=rd(f); wr(f,s.replace(f'{A}>By</span>',f'{A}>by</span>').replace(f'{A}>Telus</span>',f'{A}>TELUS</span>'))
+f='portfolio-2/babylon-by-telus-health/index.html'; s=rd(f); wr(f,s.replace(f'{A}>Telus</span>',f'{A}>TELUS</span>'))
 f='portfolio-2/the-motion-lab-surrey-bc/index.html'; s=rd(f); 
 if '>Size</dt>' not in s: s=s.replace(f'<dt {A}>Design</dt>',f'<dt {A}>Size</dt><dd {A}>1,000 sq ft</dd></div><div style="--n:2" {A}><dt {A}>Design</dt>',1)
 m=re.search(r'<dl class="cs-spec wrap".*?</dl>',s,re.S)[0]; n=[-1]
@@ -136,7 +136,7 @@ for f in glob.glob('portfolio-2/*/index.html'):
     loc=m[1].strip()
     if 'class="cs-place"' in s: s=re.sub(r'(<span class="cs-place"[^>]*><span class="sr-only"[^>]*>, </span>)[^<]*',lambda k:k[1]+loc,s,count=1)
     else: s=re.sub(r'(<span class="cs-big".*?</span></span></span>)\s*</h1>',lambda k:f'{k[1]} <span class="cs-place" {A}><span class="sr-only" {A}>, </span>{loc}</span> </h1>',s,count=1,flags=re.S)
-    s=s.replace(f'{A}>By</span>',f'{A}>by</span>').replace(f'{A}>Telus</span>',f'{A}>TELUS</span>')
+    s=s.replace(f'{A}>Telus</span>',f'{A}>TELUS</span>')
     wr(f,s)
 # 21 Canadian spelling in the visible words only
 CA={'color':'colour','Color':'Colour','colors':'colours','Colors':'Colours','colored':'coloured','centers':'centres','labor':'labour','favorable':'favourable','odors':'odours','neighborhood':'neighbourhood'}

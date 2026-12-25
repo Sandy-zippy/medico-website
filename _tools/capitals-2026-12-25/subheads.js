@@ -1,0 +1,9 @@
+// After a build: every visible heading-size or bold text whose words start small. node subheads.js <width> <pages list> <out> (site served on :8124)
+const {chromium}=require('playwright'),fs=require('fs');const [,,W,list,out]=process.argv;const P=fs.readFileSync(list,'utf8').trim().split('\n');
+(async()=>{const b=await chromium.launch();const R={};let k=0;
+await Promise.all([0,1,2,3].map(async()=>{const c=await b.newContext({viewport:{width:+W,height:900}});while(k<P.length){const u=P[k++];const p=await c.newPage();try{await p.goto('http://localhost:8124/'+u,{waitUntil:'load',timeout:45000});
+await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=1200){scrollTo(0,y);await new Promise(r=>setTimeout(r,40))}});
+const r=await p.evaluate(()=>{const o=[];const seen=new Set();const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const e=n.parentElement;if(!n.data.trim()||e.closest('script,style,noscript,textarea'))continue;const s=getComputedStyle(e);if(s.display=='none'||s.textTransform=='uppercase')continue;const f=parseFloat(s.fontSize),g=+s.fontWeight;
+if(!(f>=19||g>=600||e.closest('h1,h2,h3,h4,h5,h6,button,summary,figcaption,label,th,dt')))continue;const t=n.data.replace(/\s+/g,' ').trim();const m=t.match(/(^|[\s(“"\-\/])[a-z][\w’']*/g);if(!m)continue;const q=t.slice(0,140);if(seen.has(q))continue;seen.add(q);o.push([f,g,s.fontFamily.split(',')[0],e.tagName.toLowerCase()+'.'+(e.className.baseVal??e.className).toString().split(' ')[0]+' <'+(e.parentElement?.className||e.parentElement?.tagName),q])}return o});
+for(const x of r){const key=x.slice(0).join(' | ');(R[key]=R[key]||[]).push(u)}}catch(e){console.log('ERR',u,e.message.slice(0,80))}await p.close()}}));
+fs.writeFileSync(out,Object.entries(R).map(([a,b])=>b.length+' | '+a+' | '+b[0]).sort().join('\n'));console.log(Object.keys(R).length);await b.close()})()

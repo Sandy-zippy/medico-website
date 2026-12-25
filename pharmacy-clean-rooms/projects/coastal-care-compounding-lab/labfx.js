@@ -355,7 +355,7 @@ export function building(stage, { reduced = false } = {}) {
 
   // tags for the selected part
   const tagsEl = stage.querySelector('.lx-btags');
-  const NAMES = { slab: 'Slab and Drains', structure: 'New Steel', support: 'Washrooms and Staff Room', power: 'Power', air: 'Exhaust and Fresh Air', roof: 'Rooftop Unit and Condenser' };
+  const NAMES = { slab: 'Slab And Drains', structure: 'New Steel', support: 'Washrooms And Staff Room', power: 'Power', air: 'Exhaust And Fresh Air', roof: 'Rooftop Unit And Condenser' };
   const tags = Object.entries(parts).map(([k, grp]) => {
     const node = document.createElement('div'); node.className = 'lx-tag'; node.innerHTML = `<b>${NAMES[k]}</b>`;
     tagsEl.appendChild(node);

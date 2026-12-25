@@ -48,7 +48,6 @@ F=[
 ('*','standards for Mechanical and electrical systems','standards for mechanical and electrical systems'),
 ('*','ceiling space and Mechanical system','ceiling space and mechanical system'),
 ('*','>Enter medical','>Enter Medical'),
-('*','Comments Or Questions','Comments or questions'),
 ('*','What decides cost','What Decides Cost'),('*','What decides time','What Decides Time'),
 ('*','local anesthesia','local anaesthesia'),
 ('*','\u200b',''),

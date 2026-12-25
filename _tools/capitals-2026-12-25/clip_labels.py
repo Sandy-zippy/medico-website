@@ -11,10 +11,10 @@ def fit(t,font,w):
     return ImageFont.truetype(F+font,lo)
 SB='Inter-SemiBold.otf'
 CLIPS={
-'construction/con-build-hd':(8/3,[(0,'Day One: Coquitlam Animal Hospital, an Empty Shell'),(39,'Steel Studs Cut on Site'),(72,'Framing Every New Wall'),(114,'Plumbing and Electrical Rough-In'),(174,'Drywall Closed and Touched Up'),(201,'Walls Painted, Ceiling In'),(255,'Finished: Coquitlam Animal Hospital')]),
-'construction/con-mill-hd':(8/3,[(0,'Medical-Grade Laminates: Axis Primary Care'),(30,'Instrument Cabinets: CU Vision'),(87,'Pull-Out Drawers for Each Instrument'),(147,'Levelled and Installed with the Build'),(186,'Exam Room Counters: Apra')]),
+'construction/con-build-hd':(8/3,[(0,'Day One: Coquitlam Animal Hospital, An Empty Shell'),(39,'Steel Studs Cut On Site'),(72,'Framing Every New Wall'),(114,'Plumbing And Electrical Rough-In'),(174,'Drywall Closed And Touched Up'),(201,'Walls Painted, Ceiling In'),(255,'Finished: Coquitlam Animal Hospital')]),
+'construction/con-mill-hd':(8/3,[(0,'Medical-Grade Laminates: Axis Primary Care'),(30,'Instrument Cabinets: CU Vision'),(87,'Pull-Out Drawers For Each Instrument'),(147,'Levelled And Installed With The Build'),(186,'Exam Room Counters: Apra')]),
 'construction/con-trades-hd':(8/3,None),
-'design/des-arch':(1,[(0,'Every Wall Drawn, Then Modelled in 3D'),(-1,'Built as Designed: The Reception'),(-2,'Built as Designed: The Waiting Room')]),
+'design/des-arch':(1,[(0,'Every Wall Drawn, Then Modelled In 3D'),(-1,'Built As Designed: The Reception'),(-2,'Built As Designed: The Waiting Room')]),
 }
 def cuts(src,n):  # frames where the picture changes completely
     d=[Image.open(f'{src}/{i:04d}.png').convert('L').resize((36,24)) for i in range(n)]

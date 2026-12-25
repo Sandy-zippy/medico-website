@@ -6,8 +6,8 @@ python3 capitals.py --roles   show which kinds of text are treated as titles and
 import re,glob,os,sys,html,collections
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.join(HERE,'../..'))
 CHECK='--check' in sys.argv; ROLES='--roles' in sys.argv
-SMALL=set('and or nor but of the a an to for in on at by with from per vs as via'.split())
-KEEP=set('qathet sq ft pm am pa mm cm cfm Opto-mization iHealth iCollab e.g. i.e. et al'.split())
+SMALL=set()  # Sandy, 25 Dec 18:27Z: every word in headings and subheadings starts with a capital, "To", "The" and "And" too
+KEEP=set('h qathet sq ft pm am pa mm cm cfm Opto-mization iHealth iCollab e.g. i.e. et al'.split())
 VOID=set('img br input source meta link hr wbr area base col embed track param'.split())
 INLINE=set('span a b strong em i small sup sub mark u time cite abbr q'.split())
 HEAD=set('h1 h2 h3 h4 h5 h6 summary button dt th legend label option title figcaption'.split())
@@ -53,7 +53,7 @@ def word(w,first,last):
     core=re.sub(r'^[^\w]+|[^\w.]+$','',w); bare=core.rstrip('.')
     if not core or core in KEEP or bare in KEEP or '@' in w or re.search(r'\w\.(com|org|ca|net|gov)\b',w) or re.match(r'^[-+]?\d|^[vs]\.?\d',core): 
         return re.sub(r'(?<=\d-)[a-z]',lambda m:m[0].upper(),w) if re.match(r'^\d+-[a-z]',core) else w
-    if bare in('and','or') or (first and last and bare in SMALL): return w
+    if first and last and bare in SMALL: return w
     if bare in SMALL and not first and not last and not (bare in('in','on','by') and w.endswith(',')): return w
     parts=re.split(r'([-/\u2011])',w); return ''.join(p if (p in SMALL and i and i<len(parts)-1) else cap1(p) for i,p in enumerate(parts))
 def titlecase(pieces):
@@ -66,7 +66,7 @@ def titlecase(pieces):
         prev=full[k-1] if k else None
         u=re.sub(r'&(?:rsquo|#39|#x27|apos);','’',w)
         ent=re.match(r'^&(amp|middot|nbsp|ndash|mdash|times|rarr|larr|bull);$',w)
-        if ent or w.strip('(,').lower() in('s.','ss.','vs.') or (w=='in.' and prev and prev[3][-1:].isdigit()): nw=w
+        if ent or (re.fullmatch(r'[mh][).,]*',w) and prev and prev[3][-1:].isdigit()) or w.strip('(,').lower() in('s.','ss.') or (w=='in.' and prev and prev[3][-1:].isdigit()): nw=w
         else:
             nw=re.sub(r'^((?:&[a-z#0-9]+;|[^\w&])*)(.*)$',lambda m:m[1]+word(m[2],brk,k==n-1 or re.search(r'[.?!]$',m[2])),w,flags=re.S)
         out[pi].append((s,e,nw)); brk=bool(re.search(r'[.?!:](?:&[a-z]+;|["”’)])*$',w)) and not w.lower() in('vs.','st.','dr.') or w in('·','|','/','&middot;','–','—')
@@ -88,6 +88,7 @@ def lines(h):
     return toks,list(G.values())
 def frozen(u): return any(x.cls in FROZEN or x.tag in('blockquote','address') or key(x) in FROZEN for x in anc(u))
 def lead(toks,i): return i and re.match(r'<(b|strong)\b',toks[i-1]) is not None
+def label(toks,i): return i and re.match(r'<a\b[^>]*class="link"|<strong\b(?=[^>]*>[^<]{3,30}:$)',toks[i-1]+(toks[i].rstrip() if toks[i-1].startswith('<strong') else '')) is not None
 def main():
     pages=list(files()); st=collections.defaultdict(list); P={}; SIB=collections.defaultdict(list); TXT={}; SUB=collections.defaultdict(list)
     dot=lambda t: re.sub(r'(^\d+|\b(?:Mt|Dr|St|in|s))\. ',r'\1 ',t)
@@ -101,8 +102,10 @@ def main():
             if key(u)=='span <span.sc-t': SUB[f].append(t)
     def role(u):
         k=key(u)
-        # the line under each accordion title: a tag line on most pages, a full answer on the guide pages
-        if k=='span <span.sc-t': return sum(len(t.split())<=14 for t in SUB[u.q])>=.85*len(SUB[u.q])
+        # the line under each accordion title is a subheading on every page
+        if k=='span <span.sc-t': return True
+        if k in('p <header.sc-head','p <div.wrap'): return len(TXT[id(u)].split())<=40
+        if u.tag=='dd' and any(x.cls=='dd-dl' for x in anc(u)) or k=='p <div.' and any(x.cls=='eq-list' for x in anc(u)): return True
         if u.tag=='td' and re.search('["“]',TXT[id(u)]): return False
         if u.tag not in HEAD and any(x.cls=='prose' for x in anc(u)): return False
         if k in FORCE and FORCE[k]: return True
@@ -128,6 +131,10 @@ def main():
             first=False
             if not role(u):
                 # a bold label that opens a line of running copy ("Privacy: ...") is a title too
+                for i in idx:  # a link or "Label:" inside running copy
+                    if label(toks,i) and not frozen(u):
+                        t=titlecase([toks[i]])[0]
+                        if t!=toks[i]: ch=True; bad.setdefault((key(u),toks[i],t),[]).append(f); toks[i]=t
                 b=[i for i in idx if lead(toks,i)] if not frozen(u) else []
                 if b and b[0]==idx[0] and len(''.join(toks[i] for i in b[:1]).split())<=9: idx=b[:1]
                 elif u.tag in('li','td','dd','p') and not frozen(u) and key(u)!='p.job-s' and re.match(r'\s*[a-z]',toks[idx[0]]) and re.match(r'\s*(\S+)',toks[idx[0]])[1] not in KEEP|{'mm','cm'}:
@@ -144,6 +151,7 @@ def main():
             if t!=m[3]: bad.setdefault((m[1],m[3],t),[]).append(f)
             return m[1]+m[2]+t+m[4]
         n2=re.sub(r'\b(data-(?:label|name|cap|ab|alt-cap)=|placeholder=)(")([^"<>]*)(")',at,n)
+        n2=re.sub(r'(<meta[^>]*(?:og|twitter):title"[^>]*content=)(")([^"]*)(")',at,n2)
         n2=re.sub(r'(<text\b[^>]*)(>)([^<]+)(</text>)',at,n2)  # words inside drawings
         if n2!=n:
             ch=True; toks=[n2]
@@ -154,8 +162,11 @@ def main():
         h=n=open(f,encoding='utf-8').read()
         for w in words:
             t=titlecase([w])[0]
-            for q in '\'"`':
-                if q+w+q in n: bad.setdefault((f,w,t),[]).append(f); n=n.replace(q+w+q,q+t+q)
+            for q,e in ("''",'""','``','><'):
+                def sw(m):
+                    if m[0]!=q+t+e: bad.setdefault((f,m[0],t),[]).append(f)
+                    return q+t+e
+                n=re.sub(re.escape(q+w+e),sw,n,flags=re.I)
         if n!=h and not CHECK: open(f,'w',encoding='utf-8').write(n)
     for (k,o,n),fs in bad.items(): print(f'{len(fs)}\t{k}\t{o}\t{n}')
     print(len(bad),'lines',len({x for v in bad.values() for x in v}),'pages')

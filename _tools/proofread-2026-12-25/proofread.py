@@ -1,4 +1,4 @@
-"""25 Dec proofread of every page: grammar, spelling, punctuation, small words in titles, Canadian spelling, full search descriptions.
+"""25 Dec proofread of every page: grammar, spelling, punctuation, Canadian spelling, full search descriptions.
 rules.txt = "old => new" wording fixes, metas.txt = "page | search description".
 python3 proofread.py           fix every page (safe to run again)
 python3 proofread.py --check   exit 1 and list anything that slipped back"""
@@ -18,16 +18,6 @@ for l in open(os.path.join(HERE,'rules.txt')):
 METAS=dict(l.rstrip('\n').split(' | ',1) for l in open(os.path.join(HERE,'metas.txt')) if ' | ' in l)
 TOK=re.compile(r'<!--.*?-->|<(script|style|textarea)\b.*?</\1\s*>|<!?/?[a-zA-Z][^>]*>|[^<]+|<',re.S)
 ATTR=re.compile(r'(\s(?:alt|placeholder|aria-label|title|content|data-alt|data-cap|data-title|data-label)=")([^"]*)(")')
-SM='To The A An In Of For And Or At By On From With'.split()
-SW=re.compile(r"(?<=[\w’'&%)] )("+'|'.join(SM)+r")(?= (?!\|)\S)")
-def small(t):
-    def r(m):
-        w=m[1]; rest=t[m.end():].lstrip(); prev=t[:m.start()].split()[-1]
-        if w=='The' and re.match(r'(Medico|Motion|Jim|College)\b',rest): return w
-        if w=='A' and (prev in('Level','Levels','Vitamin','Type','Part') or not re.match(r'[A-Za-z]',rest)): return w
-        if w=='In' and prev in('Check','Sign','Built','Drop','Walk'): return w
-        return w.lower()
-    return words(SW.sub(r,t),[],True)
 def curly(t):
     t=re.sub(r"(?:&#39;|&rsquo;)","’",t)
     t=re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])","’",t); t=re.sub(r"(?<=s)'(?=\s)","’",t)
@@ -67,13 +57,9 @@ for f in sorted(glob.glob('**/*.html',recursive=True)):
             mm=re.match(r'<(/?)([a-zA-Z0-9]+)',t)
             if mm and mm[2]=='title': stack='title' if not mm[1] else None
             def at(mm):
-                v=words(mm[2],log,True); s=v
-                if re.search(r'(og|twitter):title',t) or ' alt=' in mm[1]: s=small(v)
-                if s!=v: log.append('small: '+v)
-                return mm[1]+s+mm[3]
+                return mm[1]+words(mm[2],log,True)+mm[3]
             t=ATTR.sub(at,t); out.append(t); continue
-        n=words(t,log,True); s=small(n)
-        if s!=n: log.append('small: '+' '.join(n.split())[:110])
+        s=words(t,log,True)
         c=curly(s)
         if c!=s: log.append('quotes: '+' '.join(s.split())[:80])
         out.append(c)
